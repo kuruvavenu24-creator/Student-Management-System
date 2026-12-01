@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic department directory and management structure in the Student Management System.">
+  <meta name="author" content="Student Management System Internship Project">
+  <title>Departments | Student Management System</title>
+</head>
+<body id="page-departments" class="app-body">
+  <a href="#main-heading" class="skip-link">Skip to main content</a>
+
+  <!-- Top Application Header -->
+  <header id="app-header" class="site-header">
+    <div class="header-brand">
+      <a href="../index.html" class="brand-link">
+        <strong>Student Management System</strong>
+      </a>
+      <span class="brand-subtitle">Enterprise CRUD System</span>
+    </div>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a href="students.html" class="nav-link">Students</a>
+        </li>
+        <li class="nav-item">
+          <a href="add-student.html" class="nav-link">Add Student</a>
+        </li>
+        <li class="nav-item">
+          <a href="departments.html" class="nav-link is-active" aria-current="page">Departments</a>
+        </li>
+        <li class="nav-item">
+          <a href="courses.html" class="nav-link">Courses</a>
+        </li>
+        <li class="nav-item">
+          <a href="login.html" class="nav-link">Admin Login</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div id="app-layout" class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <p id="sidebar-heading" class="sidebar-title"><strong>Workspace Modules</strong></p>
+      <nav id="sidebar-nav" class="sidebar-nav" aria-labelledby="sidebar-heading">
+        <ul class="sidebar-list">
+          <li class="sidebar-item">
+            <a href="../index.html" class="sidebar-link">Dashboard Overview</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="students.html" class="sidebar-link">Student Directory</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="add-student.html" class="sidebar-link">Register New Student</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="edit-student.html" class="sidebar-link">Update Student Record</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="departments.html" class="sidebar-link is-active" aria-current="page">Manage Departments</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="courses.html" class="sidebar-link">Manage Courses</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="login.html" class="sidebar-link">Admin Sign In</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Department Information Content -->
+    <main id="main-content" class="main-content">
+      <section id="departments-overview" class="page-header" aria-labelledby="main-heading">
+        <h1 id="main-heading" class="page-title" tabindex="-1">Academic Departments</h1>
+        <p class="page-subtitle">
+          Overview of academic departments, department leadership, and enrollment metrics.
+        </p>
+      </section>
+
+      <!-- Department Statistics Placeholders -->
+      <section id="department-statistics" class="stats-section" aria-labelledby="dept-stats-heading">
+        <h2 id="dept-stats-heading" class="section-title">Department Summary</h2>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <h3 class="stat-label">Total Departments</h3>
+            <p class="stat-value" data-stat="total-departments">6</p>
+          </article>
+          <article class="stat-card">
+            <h3 class="stat-label">Total Faculty</h3>
+            <p class="stat-value" data-stat="total-faculty">98</p>
+          </article>
+          <article class="stat-card">
+            <h3 class="stat-label">Courses Offered</h3>
+            <p class="stat-value" data-stat="courses-offered">24</p>
+          </article>
+          <article class="stat-card">
+            <h3 class="stat-label">Enrolled Students</h3>
+            <p class="stat-value" data-stat="enrolled-students">1,248</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Department Directory Table -->
+      <section id="departments-table-section" class="table-section" aria-labelledby="dept-table-heading">
+        <h2 id="dept-table-heading" class="section-title">Department Directory</h2>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="departments-table-caption">
+          <table id="departments-table" class="data-table">
+            <caption id="departments-table-caption">
+              Institutional academic departments and contact directory (placeholder data)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Department Code</th>
+                <th scope="col">Department Name</th>
+                <th scope="col">Head of Department</th>
+                <th scope="col">Office Email</th>
+                <th scope="col">Courses</th>
+                <th scope="col">Enrolled Students</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">CSE</th>
+                <td>Computer Science &amp; Engineering</td>
+                <td>Dr. Rajeshwari Menon</td>
+                <td>cse.office@university.edu</td>
+                <td>6</td>
+                <td>420</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="courses.html?department=CSE" class="action-link" aria-label="View courses in Computer Science &amp; Engineering">Courses</a>
+                  <a href="students.html?department=CSE" class="action-link" aria-label="View students in Computer Science &amp; Engineering">Students</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">IT</th>
+                <td>Information Technology</td>
+                <td>Prof. Arvind Subramanian</td>
+                <td>it.office@university.edu</td>
+                <td>4</td>
+                <td>265</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="courses.html?department=IT" class="action-link" aria-label="View courses in Information Technology">Courses</a>
+                  <a href="students.html?department=IT" class="action-link" aria-label="View students in Information Technology">Students</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">ECE</th>
+                <td>Electronics &amp; Communication</td>
+                <td>Dr. Kavita Rao</td>
+                <td>ece.office@university.edu</td>
+                <td>4</td>
+                <td>210</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="courses.html?department=ECE" class="action-link" aria-label="View courses in Electronics &amp; Communication">Courses</a>
+                  <a href="students.html?department=ECE" class="action-link" aria-label="View students in Electronics &amp; Communication">Students</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">ME</th>
+                <td>Mechanical Engineering</td>
+                <td>Dr. Suresh Verma</td>
+                <td>me.office@university.edu</td>
+                <td>4</td>
+                <td>158</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="courses.html?department=ME" class="action-link" aria-label="View courses in Mechanical Engineering">Courses</a>
+                  <a href="students.html?department=ME" class="action-link" aria-label="View students in Mechanical Engineering">Students</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">CE</th>
+                <td>Civil Engineering</td>
+                <td>Prof. Nandini Joshi</td>
+                <td>ce.office@university.edu</td>
+                <td>3</td>
+                <td>110</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="courses.html?department=CE" class="action-link" aria-label="View courses in Civil Engineering">Courses</a>
+                  <a href="students.html?department=CE" class="action-link" aria-label="View students in Civil Engineering">Students</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">MBA</th>
+                <td>Business Administration</td>
+                <td>Dr. Siddharth Kapoor</td>
+                <td>mba.office@university.edu</td>
+                <td>3</td>
+                <td>85</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="courses.html?department=MBA" class="action-link" aria-label="View courses in Business Administration">Courses</a>
+                  <a href="students.html?department=MBA" class="action-link" aria-label="View students in Business Administration">Students</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Add Department Placeholder Form -->
+      <section id="add-department-section" class="form-section" aria-labelledby="add-dept-heading">
+        <h2 id="add-dept-heading" class="section-title">Add New Department</h2>
+
+        <form id="department-form" class="entity-form" action="departments.html" method="POST">
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Department Details</legend>
+
+            <div class="form-group">
+              <label for="department-code">Department Code</label>
+              <input
+                type="text"
+                id="department-code"
+                name="department_code"
+                autocorrect="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="e.g., AI-DS"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="department-name">Department Name</label>
+              <input
+                type="text"
+                id="department-name"
+                name="department_name"
+                placeholder="e.g., Artificial Intelligence &amp; Data Science"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="department-head">Head of Department</label>
+              <input
+                type="text"
+                id="department-head"
+                name="department_head"
+                autocomplete="name"
+                placeholder="Enter faculty head name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="department-email">Office Email</label>
+              <input
+                type="email"
+                id="department-email"
+                name="department_email"
+                inputmode="email"
+                autocomplete="email"
+                spellcheck="false"
+                placeholder="dept.office@university.edu"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="department-status">Status</label>
+              <select id="department-status" name="status" required>
+                <option value="">-- Select Status --</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" id="save-department-btn" class="btn btn-primary">Save Department</button>
+            <button type="reset" id="reset-department-btn" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Application Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Week 1 HTML5 Foundation.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="courses.html">Courses</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

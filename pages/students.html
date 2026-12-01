@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student directory table with search, filtering, and CRUD actions in the Student Management System.">
+  <meta name="author" content="Student Management System Internship Project">
+  <title>Students | Student Management System</title>
+</head>
+<body id="page-students" class="app-body">
+  <a href="#main-heading" class="skip-link">Skip to main content</a>
+
+  <!-- Top Application Header -->
+  <header id="app-header" class="site-header">
+    <div class="header-brand">
+      <a href="../index.html" class="brand-link">
+        <strong>Student Management System</strong>
+      </a>
+      <span class="brand-subtitle">Enterprise CRUD System</span>
+    </div>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a href="students.html" class="nav-link is-active" aria-current="page">Students</a>
+        </li>
+        <li class="nav-item">
+          <a href="add-student.html" class="nav-link">Add Student</a>
+        </li>
+        <li class="nav-item">
+          <a href="departments.html" class="nav-link">Departments</a>
+        </li>
+        <li class="nav-item">
+          <a href="courses.html" class="nav-link">Courses</a>
+        </li>
+        <li class="nav-item">
+          <a href="login.html" class="nav-link">Admin Login</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div id="app-layout" class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <p id="sidebar-heading" class="sidebar-title"><strong>Workspace Modules</strong></p>
+      <nav id="sidebar-nav" class="sidebar-nav" aria-labelledby="sidebar-heading">
+        <ul class="sidebar-list">
+          <li class="sidebar-item">
+            <a href="../index.html" class="sidebar-link">Dashboard Overview</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="students.html" class="sidebar-link is-active" aria-current="page">Student Directory</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="add-student.html" class="sidebar-link">Register New Student</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="edit-student.html" class="sidebar-link">Update Student Record</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="departments.html" class="sidebar-link">Manage Departments</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="courses.html" class="sidebar-link">Manage Courses</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="login.html" class="sidebar-link">Admin Sign In</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Student Directory Content -->
+    <main id="main-content" class="main-content">
+      <section id="students-header-section" class="page-header" aria-labelledby="main-heading">
+        <h1 id="main-heading" class="page-title" tabindex="-1">Student Records</h1>
+        <p class="page-subtitle">
+          View, search, filter, and manage all student records across academic departments.
+        </p>
+        <div class="page-actions">
+          <a href="add-student.html" id="add-student-link" class="btn btn-primary">Add New Student</a>
+        </div>
+      </section>
+
+      <!-- Search and Filter Controls -->
+      <section id="students-filter-section" class="filter-section" aria-labelledby="filter-heading">
+        <h2 id="filter-heading" class="section-title">Search and Filter Records</h2>
+
+        <search>
+          <form id="student-search-form" class="filter-form" action="students.html" method="GET">
+            <div class="form-group">
+              <label for="student-search">Search Students</label>
+              <input
+                type="search"
+                id="student-search"
+                name="q"
+                spellcheck="false"
+                enterkeyhint="search"
+                placeholder="Search by ID, registration no., name, or email"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="filter-department">Department</label>
+              <select id="filter-department" name="department">
+                <option value="">All Departments</option>
+                <option value="CSE">Computer Science &amp; Engineering</option>
+                <option value="IT">Information Technology</option>
+                <option value="ECE">Electronics &amp; Communication</option>
+                <option value="ME">Mechanical Engineering</option>
+                <option value="CE">Civil Engineering</option>
+                <option value="MBA">Business Administration</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-course">Course</label>
+              <select id="filter-course" name="course">
+                <option value="">All Courses</option>
+                <option value="BTECH-CS">B.Tech Computer Science</option>
+                <option value="MTECH-DS">M.Tech Data Science</option>
+                <option value="BSC-IT">B.Sc Information Technology</option>
+                <option value="BTECH-EC">B.Tech Electronics</option>
+                <option value="BTECH-ME">B.Tech Mechanical</option>
+                <option value="BTECH-CE">B.Tech Civil</option>
+                <option value="MBA-TM">MBA Technology Management</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-status">Status</label>
+              <select id="filter-status" name="status">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Graduated">Graduated</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="apply-filters-btn" class="btn btn-primary">Apply Filters</button>
+              <button type="reset" id="reset-filters-btn" class="btn btn-secondary">Reset</button>
+            </div>
+          </form>
+        </search>
+      </section>
+
+      <!-- Student Records Data Table -->
+      <section id="students-table-section" class="table-section" aria-labelledby="students-table-heading">
+        <h2 id="students-table-heading" class="section-title">Student Directory Table</h2>
+        <p class="record-summary">Showing 1–8 of 1,248 student records (placeholder data).</p>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="students-table-caption">
+          <table id="students-table" class="data-table">
+            <caption id="students-table-caption">
+              Complete student enrollment records with CRUD action controls
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Student ID</th>
+                <th scope="col">Registration Number</th>
+                <th scope="col">Student Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Department</th>
+                <th scope="col">Course</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">STU-1001</th>
+                <td>REG-2026-0101</td>
+                <td>Aarav Sharma</td>
+                <td>aarav.sharma@university.edu</td>
+                <td>Computer Science &amp; Engineering</td>
+                <td>B.Tech Computer Science</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="edit-student.html?id=STU-1001&amp;mode=view" class="action-link action-view" aria-label="View Aarav Sharma">View</a>
+                  <a href="edit-student.html?id=STU-1001" class="action-link action-edit" aria-label="Edit Aarav Sharma">Edit</a>
+                  <button type="button" class="action-btn action-delete" data-student-id="STU-1001" aria-label="Delete Aarav Sharma">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">STU-1002</th>
+                <td>REG-2026-0102</td>
+                <td>Priya Nair</td>
+                <td>priya.nair@university.edu</td>
+                <td>Information Technology</td>
+                <td>B.Sc Information Technology</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="edit-student.html?id=STU-1002&amp;mode=view" class="action-link action-view" aria-label="View Priya Nair">View</a>
+                  <a href="edit-student.html?id=STU-1002" class="action-link action-edit" aria-label="Edit Priya Nair">Edit</a>
+                  <button type="button" class="action-btn action-delete" data-student-id="STU-1002" aria-label="Delete Priya Nair">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">STU-1003</th>
+                <td>REG-2026-0103</td>
+                <td>Rohan Deshmukh</td>
+                <td>rohan.deshmukh@university.edu</td>
+                <td>Electronics &amp; Communication</td>
+                <td>B.Tech Electronics</td>
+                <td>On Leave</td>
+                <td class="actions-cell">
+                  <a href="edit-student.html?id=STU-1003&amp;mode=view" class="action-link action-view" aria-label="View Rohan Deshmukh">View</a>
+                  <a href="edit-student.html?id=STU-1003" class="action-link action-edit" aria-label="Edit Rohan Deshmukh">Edit</a>
+                  <button type="button" class="action-btn action-delete" data-student-id="STU-1003" aria-label="Delete Rohan Deshmukh">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">STU-1004</th>
+                <td>REG-2026-0104</td>
+                <td>Ananya Iyer</td>
+                <td>ananya.iyer@university.edu</td>
+                <td>Computer Science &amp; Engineering</td>
+                <td>M.Tech Data Science</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="edit-student.html?id=STU-1004&amp;mode=view" class="action-link action-view" aria-label="View Ananya Iyer">View</a>
+                  <a href="edit-student.html?id=STU-1004" class="action-link action-edit" aria-label="Edit Ananya Iyer">Edit</a>
+                  <button type="button" class="action-btn action-delete" data-student-id="STU-1004" aria-label="Delete Ananya Iyer">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">STU-1005</th>
+                <td>REG-2026-0105</td>
+                <td>Vikram Malhotra</td>
+                <td>vikram.malhotra@university.edu</td>
+                <td>Business Administration</td>
+                <td>MBA Technology Management</td>
+                <td>Inactive</td>
+                <td class="actions-cell">
+                  <a href="edit-student.html?id=STU-1005&amp;mode=view" class="action-link action-view" aria-label="View Vikram Malhotra">View</a>
+                  <a href="edit-student.html?id=STU-1005" class="action-link action-edit" aria-label="Edit Vikram Malhotra">Edit</a>
+                  <button type="button" class="action-btn action-delete" data-student-id="STU-1005" aria-label="Delete Vikram Malhotra">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">STU-1006</th>
+                <td>REG-2026-0106</td>
+                <td>Sneha Kulkarni</td>
+                <td>sneha.kulkarni@university.edu</td>
+                <td>Mechanical Engineering</td>
+                <td>B.Tech Mechanical</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="edit-student.html?id=STU-1006&amp;mode=view" class="action-link action-view" aria-label="View Sneha Kulkarni">View</a>
+                  <a href="edit-student.html?id=STU-1006" class="action-link action-edit" aria-label="Edit Sneha Kulkarni">Edit</a>
+                  <button type="button" class="action-btn action-delete" data-student-id="STU-1006" aria-label="Delete Sneha Kulkarni">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">STU-1007</th>
+                <td>REG-2026-0107</td>
+                <td>Karthik Reddy</td>
+                <td>karthik.reddy@university.edu</td>
+                <td>Civil Engineering</td>
+                <td>B.Tech Civil</td>
+                <td>Graduated</td>
+                <td class="actions-cell">
+                  <a href="edit-student.html?id=STU-1007&amp;mode=view" class="action-link action-view" aria-label="View Karthik Reddy">View</a>
+                  <a href="edit-student.html?id=STU-1007" class="action-link action-edit" aria-label="Edit Karthik Reddy">Edit</a>
+                  <button type="button" class="action-btn action-delete" data-student-id="STU-1007" aria-label="Delete Karthik Reddy">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">STU-1008</th>
+                <td>REG-2026-0108</td>
+                <td>Meera Krishnan</td>
+                <td>meera.krishnan@university.edu</td>
+                <td>Information Technology</td>
+                <td>B.Sc Information Technology</td>
+                <td>Active</td>
+                <td class="actions-cell">
+                  <a href="edit-student.html?id=STU-1008&amp;mode=view" class="action-link action-view" aria-label="View Meera Krishnan">View</a>
+                  <a href="edit-student.html?id=STU-1008" class="action-link action-edit" aria-label="Edit Meera Krishnan">Edit</a>
+                  <button type="button" class="action-btn action-delete" data-student-id="STU-1008" aria-label="Delete Meera Krishnan">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Placeholder -->
+        <nav id="students-pagination" class="pagination" aria-label="Pagination">
+          <ol class="pagination-list">
+            <li><a href="students.html?page=1" class="page-link" aria-current="page">1</a></li>
+            <li><a href="students.html?page=2" class="page-link">2</a></li>
+            <li><a href="students.html?page=3" class="page-link">3</a></li>
+            <li><a href="students.html?page=2" class="page-link">Next</a></li>
+          </ol>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <!-- Application Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Week 1 HTML5 Foundation.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="courses.html">Courses</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

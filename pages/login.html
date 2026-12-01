@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Administrator login page for the Enterprise Student Management System.">
+  <meta name="author" content="Student Management System Internship Project">
+  <title>Admin Login | Student Management System</title>
+</head>
+<body id="page-login" class="auth-body">
+  <a href="#main-heading" class="skip-link">Skip to main content</a>
+
+  <!-- Top Application Header -->
+  <header id="app-header" class="site-header">
+    <div class="header-brand">
+      <a href="../index.html" class="brand-link">
+        <strong>Student Management System</strong>
+      </a>
+      <span class="brand-subtitle">Enterprise CRUD System</span>
+    </div>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a href="students.html" class="nav-link">Students</a>
+        </li>
+        <li class="nav-item">
+          <a href="add-student.html" class="nav-link">Add Student</a>
+        </li>
+        <li class="nav-item">
+          <a href="departments.html" class="nav-link">Departments</a>
+        </li>
+        <li class="nav-item">
+          <a href="courses.html" class="nav-link">Courses</a>
+        </li>
+        <li class="nav-item">
+          <a href="login.html" class="nav-link is-active" aria-current="page">Admin Login</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Authentication Area -->
+  <main id="main-content" class="auth-main">
+    <section id="admin-login-section" class="auth-section" aria-labelledby="main-heading">
+      <h1 id="main-heading" class="page-title" tabindex="-1">Admin Sign In</h1>
+      <p class="auth-subtitle">
+        Sign in with your administrator credentials to manage student, department, and course records.
+      </p>
+
+      <form id="admin-login-form" class="auth-form" action="../index.html" method="POST">
+        <fieldset class="form-fieldset">
+          <legend class="form-legend">Administrator Credentials</legend>
+
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              inputmode="email"
+              autocomplete="username"
+              spellcheck="false"
+              enterkeyhint="next"
+              placeholder="admin@university.edu"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <p id="login-password-hint" class="field-hint">
+              Enter your administrator password (minimum 8 characters).
+            </p>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              autocomplete="current-password"
+              minlength="8"
+              enterkeyhint="done"
+              aria-describedby="login-password-hint"
+              required
+            >
+          </div>
+
+          <div class="form-group form-checkbox-group">
+            <input
+              type="checkbox"
+              id="remember-session"
+              name="remember_session"
+              value="true"
+            >
+            <label for="remember-session">Keep me signed in on this device</label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" id="login-submit-btn" class="btn btn-primary">Sign In</button>
+          <button type="reset" id="login-reset-btn" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+
+      <p class="auth-help">
+        <a href="../index.html" class="back-link">Return to Admin Dashboard</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Application Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Week 1 HTML5 Foundation.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="courses.html">Courses</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

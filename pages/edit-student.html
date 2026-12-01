@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edit an existing student record in the Enterprise Student Management System.">
+  <meta name="author" content="Student Management System Internship Project">
+  <title>Edit Student | Student Management System</title>
+</head>
+<body id="page-edit-student" class="app-body">
+  <a href="#main-heading" class="skip-link">Skip to main content</a>
+
+  <!-- Top Application Header -->
+  <header id="app-header" class="site-header">
+    <div class="header-brand">
+      <a href="../index.html" class="brand-link">
+        <strong>Student Management System</strong>
+      </a>
+      <span class="brand-subtitle">Enterprise CRUD System</span>
+    </div>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a href="students.html" class="nav-link">Students</a>
+        </li>
+        <li class="nav-item">
+          <a href="add-student.html" class="nav-link">Add Student</a>
+        </li>
+        <li class="nav-item">
+          <a href="departments.html" class="nav-link">Departments</a>
+        </li>
+        <li class="nav-item">
+          <a href="courses.html" class="nav-link">Courses</a>
+        </li>
+        <li class="nav-item">
+          <a href="login.html" class="nav-link">Admin Login</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div id="app-layout" class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <p id="sidebar-heading" class="sidebar-title"><strong>Workspace Modules</strong></p>
+      <nav id="sidebar-nav" class="sidebar-nav" aria-labelledby="sidebar-heading">
+        <ul class="sidebar-list">
+          <li class="sidebar-item">
+            <a href="../index.html" class="sidebar-link">Dashboard Overview</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="students.html" class="sidebar-link">Student Directory</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="add-student.html" class="sidebar-link">Register New Student</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="edit-student.html" class="sidebar-link is-active" aria-current="page">Update Student Record</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="departments.html" class="sidebar-link">Manage Departments</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="courses.html" class="sidebar-link">Manage Courses</a>
+          </li>
+          <li class="sidebar-item">
+            <a href="login.html" class="sidebar-link">Admin Sign In</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Edit Student Form Content -->
+    <main id="main-content" class="main-content">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li aria-current="page">Edit Student (STU-1001)</li>
+        </ol>
+      </nav>
+
+      <section id="edit-student-section" class="form-section" aria-labelledby="main-heading">
+        <h1 id="main-heading" class="page-title" tabindex="-1">Edit Student Record</h1>
+        <p class="page-subtitle">
+          Modify details for student <strong>STU-1001 — Aarav Sharma</strong> (pre-filled placeholder record).
+        </p>
+
+        <form id="edit-student-form" class="student-form" action="students.html" method="POST">
+          <!-- Group 1: Identification & Personal Information -->
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Identification &amp; Personal Details</legend>
+
+            <div class="form-group">
+              <label for="edit-student-id">Student ID</label>
+              <p id="edit-student-id-hint" class="field-hint">
+                System primary identifier (read-only).
+              </p>
+              <input
+                type="text"
+                id="edit-student-id"
+                name="student_id"
+                value="STU-1001"
+                aria-describedby="edit-student-id-hint"
+                readonly
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="edit-registration-number">Registration Number</label>
+              <input
+                type="text"
+                id="edit-registration-number"
+                name="registration_number"
+                value="REG-2026-0101"
+                autocorrect="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="edit-full-name">Full Name</label>
+              <input
+                type="text"
+                id="edit-full-name"
+                name="full_name"
+                value="Aarav Sharma"
+                autocomplete="name"
+                maxlength="100"
+                required
+              >
+            </div>
+
+            <fieldset class="form-fieldset radio-group">
+              <legend class="form-legend">Gender</legend>
+
+              <div class="radio-option">
+                <input type="radio" id="edit-gender-male" name="gender" value="Male" checked required>
+                <label for="edit-gender-male">Male</label>
+              </div>
+
+              <div class="radio-option">
+                <input type="radio" id="edit-gender-female" name="gender" value="Female">
+                <label for="edit-gender-female">Female</label>
+              </div>
+
+              <div class="radio-option">
+                <input type="radio" id="edit-gender-non-binary" name="gender" value="Non-binary">
+                <label for="edit-gender-non-binary">Non-binary</label>
+              </div>
+
+              <div class="radio-option">
+                <input type="radio" id="edit-gender-prefer-not" name="gender" value="Prefer not to say">
+                <label for="edit-gender-prefer-not">Prefer not to say</label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="edit-date-of-birth">Date of Birth</label>
+              <input
+                type="date"
+                id="edit-date-of-birth"
+                name="date_of_birth"
+                value="2004-05-14"
+                autocomplete="bday"
+                required
+              >
+            </div>
+          </fieldset>
+
+          <!-- Group 2: Contact Information -->
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Contact Information</legend>
+
+            <div class="form-group">
+              <label for="edit-email-address">Email Address</label>
+              <input
+                type="email"
+                id="edit-email-address"
+                name="email"
+                value="aarav.sharma@university.edu"
+                inputmode="email"
+                autocomplete="email"
+                spellcheck="false"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="edit-phone-number">Phone Number</label>
+              <input
+                type="tel"
+                id="edit-phone-number"
+                name="phone"
+                value="+91 9876543210"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="edit-address">Address</label>
+              <textarea
+                id="edit-address"
+                name="address"
+                rows="3"
+                maxlength="300"
+                autocomplete="street-address"
+                required
+              >42 MG Road, Indiranagar, Bengaluru, Karnataka 560038</textarea>
+            </div>
+          </fieldset>
+
+          <!-- Group 3: Academic Enrollment -->
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Academic Enrollment Details</legend>
+
+            <div class="form-group">
+              <label for="edit-department">Department</label>
+              <select id="edit-department" name="department" required>
+                <option value="">-- Select Department --</option>
+                <option value="CSE" selected>Computer Science &amp; Engineering</option>
+                <option value="IT">Information Technology</option>
+                <option value="ECE">Electronics &amp; Communication</option>
+                <option value="ME">Mechanical Engineering</option>
+                <option value="CE">Civil Engineering</option>
+                <option value="MBA">Business Administration</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-course">Course</label>
+              <select id="edit-course" name="course" required>
+                <option value="">-- Select Course --</option>
+                <option value="BTECH-CS" selected>B.Tech Computer Science</option>
+                <option value="MTECH-DS">M.Tech Data Science</option>
+                <option value="BSC-IT">B.Sc Information Technology</option>
+                <option value="MCA">Master of Computer Applications</option>
+                <option value="BTECH-EC">B.Tech Electronics</option>
+                <option value="BTECH-ME">B.Tech Mechanical</option>
+                <option value="BTECH-CE">B.Tech Civil</option>
+                <option value="MBA-TM">MBA Technology Management</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-admission-date">Admission Date</label>
+              <input
+                type="date"
+                id="edit-admission-date"
+                name="admission_date"
+                value="2024-08-01"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="edit-student-status">Student Status</label>
+              <select id="edit-student-status" name="status" required>
+                <option value="">-- Select Status --</option>
+                <option value="Active" selected>Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Graduated">Graduated</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" id="update-student-btn" class="btn btn-primary">Update Student</button>
+            <button type="reset" id="reset-changes-btn" class="btn btn-secondary">Reset Changes</button>
+            <a href="students.html" id="back-to-students-link" class="btn btn-link">Back to Students</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Application Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Week 1 HTML5 Foundation.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="courses.html">Courses</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>
