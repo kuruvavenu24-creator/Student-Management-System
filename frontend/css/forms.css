@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Student Management System - Forms, Filters & Authentication Card
+   Scope: Form containers, fieldsets, inputs, selects, textareas,
+          radio/checkbox groups, search/filter bars, and login card.
+   Used by: pages/students.html, pages/add-student.html,
+            pages/edit-student.html, pages/departments.html,
+            pages/courses.html, pages/login.html
+   ========================================================================== */
+
+@layer components {
+  /* Form & Filter Card Containers */
+  .form-section,
+  .filter-section {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .form-section > .page-title {
+    margin-block-end: var(--space-2);
+  }
+
+  .form-section > .page-subtitle {
+    margin-block-end: var(--space-6);
+  }
+
+  .student-form,
+  .entity-form {
+    max-inline-size: 48rem;
+  }
+
+  /* Fieldsets & Legends */
+  .form-fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    margin-block-end: var(--space-6);
+    background-color: var(--color-surface-muted);
+  }
+
+  .form-legend {
+    padding-inline: var(--space-2);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    letter-spacing: -0.01em;
+  }
+
+  /* Form Groups, Labels & Field Hints (Gestalt Proximity) */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .form-group + .form-group,
+  .form-group + .radio-group,
+  .radio-group + .form-group {
+    margin-block-start: var(--space-5);
+  }
+
+  .form-group > label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.35;
+  }
+
+  /* Visual required marker hidden from screen readers (native required announces state) */
+  .form-group:has(> :is(input, select, textarea)[required]) > label::after {
+    content: " *";
+    content: " *" / "";
+    color: var(--color-danger);
+    font-weight: 700;
+  }
+
+  .field-hint {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  /* Input, Select & Textarea Controls */
+  .form-group input:not([type="checkbox"], [type="radio"]),
+  .form-group select,
+  .form-group textarea {
+    inline-size: 100%;
+    min-block-size: 46px;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: max(1rem, 1em);
+    line-height: 1.4;
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.85;
+  }
+
+  .form-group textarea {
+    min-block-size: 5.75rem;
+    resize: vertical;
+  }
+
+  .form-group select {
+    cursor: pointer;
+  }
+
+  .form-group :is(input, select, textarea):hover:not(:disabled, [readonly]) {
+    border-color: var(--color-primary);
+  }
+
+  .form-group :is(input, select, textarea):focus-visible {
+    outline: 3px solid rgb(37 99 235 / 0.25);
+    outline-offset: 0;
+    border-color: var(--color-primary);
+  }
+
+  /* Read-Only Primary Identifier (Edit Student) */
+  .form-group input[readonly] {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+    border-style: dashed;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    cursor: default;
+  }
+
+  /* Post-Interaction Validation State (:user-invalid only) */
+  .form-group :is(input, select, textarea):user-invalid {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-bg);
+  }
+
+  /* Radio & Checkbox Groups */
+  .form-fieldset.radio-group {
+    background-color: var(--color-surface);
+    border-color: var(--color-border-strong);
+    padding: var(--space-3) var(--space-4);
+    margin-block-end: 0;
+  }
+
+  .radio-group > .form-legend {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 40px;
+    padding: 0.35rem 0.75rem;
+    margin-inline-end: var(--space-2);
+    margin-block-start: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-muted);
+    cursor: pointer;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .radio-option:hover {
+    border-color: var(--color-primary-border);
+    background-color: var(--color-primary-subtle);
+  }
+
+  .radio-option:has(input:checked) {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-subtle);
+  }
+
+  .radio-option input[type="radio"] {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .radio-option label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .form-checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 44px;
+  }
+
+  .form-checkbox-group input[type="checkbox"] {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .form-checkbox-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  /* Form Actions */
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .student-form > .form-actions,
+  .entity-form > .form-actions,
+  .auth-form > .form-actions {
+    padding-block-start: var(--space-2);
+  }
+
+  /* Search & Filter Bar Forms */
+  .filter-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+    align-items: end;
+    gap: var(--space-4);
+  }
+
+  .filter-form .form-group + .form-group {
+    margin-block-start: 0;
+  }
+
+  .filter-form .form-actions {
+    align-self: end;
+  }
+
+  .filter-form .form-actions .btn {
+    min-block-size: 46px;
+  }
+
+  /* Admin Login Card */
+  .auth-section {
+    inline-size: min(100%, 29rem);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-block-start: 4px solid var(--color-primary);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .auth-section .page-title {
+    margin-block-end: var(--space-2);
+  }
+
+  .auth-subtitle {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    margin-block-end: var(--space-6);
+    text-wrap: pretty;
+  }
+
+  .auth-form .form-fieldset {
+    margin-block-end: var(--space-5);
+  }
+
+  .auth-form .form-actions .btn {
+    flex: 1 1 8rem;
+  }
+
+  .auth-help {
+    margin-block-start: var(--space-6);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  .back-link {
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--color-secondary);
+    text-decoration: underline;
+  }
+}

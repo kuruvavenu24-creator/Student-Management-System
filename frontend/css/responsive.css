@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Student Management System - Responsive & Accessibility Media Rules
+   Scope: Desktop, laptop, tablet, mobile breakpoints, coarse-pointer
+          touch targets, and Windows Forced Colors mode adaptations.
+   ========================================================================== */
+
+@layer responsive {
+  /* ------------------------------------------------------------------------
+     1. Desktop & Wide Laptop Grids (>= 1080px / 1120px)
+     ------------------------------------------------------------------------ */
+  @media (min-width: 1080px) {
+    #student-search-form .form-group:first-child,
+    #course-search-form .form-group:first-child {
+      grid-column: span 2;
+    }
+
+    #student-search-form .form-actions {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    #page-dashboard .stats-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #page-departments .stats-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Laptop / Tablet Workspace Collapse (<= 960px)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 960px) {
+    .app-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      padding: var(--space-4);
+    }
+
+    .sidebar {
+      position: static;
+      max-block-size: none;
+      overflow-y: visible;
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .sidebar-title {
+      padding-inline: 0;
+      margin-block-end: var(--space-2);
+    }
+
+    .sidebar-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .sidebar-link {
+      min-block-size: 38px;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--color-border);
+      font-size: 0.85rem;
+    }
+
+    .sidebar-link:is(.is-active, [aria-current="page"]) {
+      border-color: var(--color-primary-border);
+      box-shadow: inset 0 -2px 0 var(--color-primary);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Small Tablet Stack (<= 720px)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 720px) {
+    .site-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+
+    .page-header:has(> :is(.quick-actions, .page-actions)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-header > :is(.quick-actions, .page-actions) {
+      grid-column: 1;
+      grid-row: auto;
+      margin-block-start: var(--space-2);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Mobile Breakpoint (<= 540px)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 540px) {
+    .app-layout {
+      padding: var(--space-3);
+    }
+
+    .nav-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-1);
+    }
+
+    .nav-link {
+      inline-size: 100%;
+      font-size: 0.85rem;
+      padding-inline: var(--space-2);
+    }
+
+    .quick-actions,
+    .page-actions {
+      inline-size: 100%;
+    }
+
+    .quick-actions .btn,
+    .page-actions .btn,
+    .form-actions .btn {
+      flex: 1 1 100%;
+    }
+
+    .radio-option {
+      display: flex;
+      inline-size: 100%;
+      margin-inline-end: 0;
+    }
+
+    .summary-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .summary-list dt {
+      padding-block-end: var(--space-1);
+    }
+
+    .summary-list dd {
+      padding-block-start: 0;
+      text-align: start;
+      border-block-start: none;
+    }
+
+    .summary-list dt:not(:first-of-type) {
+      border-block-start: 1px solid var(--color-border);
+    }
+
+    .summary-list dd:not(:first-of-type) {
+      border-block-start: none;
+    }
+
+    .site-footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Accessibility Media Queries (Coarse Pointers & Forced Colors)
+     ------------------------------------------------------------------------ */
+  @media (pointer: coarse) {
+    .nav-link,
+    .sidebar-link,
+    .btn {
+      min-block-size: 44px;
+    }
+
+    .form-group input:not([type="checkbox"], [type="radio"]),
+    .form-group select,
+    .form-group textarea {
+      min-block-size: 50px;
+    }
+
+    .radio-option {
+      min-block-size: 46px;
+    }
+
+    .action-link,
+    .action-btn,
+    .page-link {
+      min-block-size: 40px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .site-header,
+    .sidebar,
+    .page-header,
+    .site-footer,
+    .btn,
+    .stat-card,
+    .summary-section,
+    .summary-list,
+    .form-section,
+    .filter-section,
+    .auth-section,
+    .form-fieldset,
+    .radio-option,
+    .table-section,
+    .table-wrapper,
+    .action-link,
+    .action-btn,
+    .page-link {
+      border: 1px solid CanvasText;
+    }
+
+    .nav-link:is(.is-active, [aria-current="page"]),
+    .sidebar-link:is(.is-active, [aria-current="page"]) {
+      border: 2px solid Highlight;
+      text-decoration: underline;
+    }
+
+    .btn-primary,
+    .page-link[aria-current="page"] {
+      background-color: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+}

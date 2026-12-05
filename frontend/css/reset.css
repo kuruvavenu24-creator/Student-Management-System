@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Student Management System - Reset & Base Typography
+   Scope: Element-scoped box-sizing/margin reset (no global * reset),
+          document base styles, link defaults, and focus-visible rings.
+   ========================================================================== */
+
+@layer reset {
+  html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body,
+  div,
+  span,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  li,
+  dl,
+  dt,
+  dd,
+  fieldset,
+  legend,
+  label,
+  table,
+  caption,
+  thead,
+  tbody,
+  tr,
+  th,
+  td,
+  a,
+  strong,
+  form,
+  header,
+  footer,
+  aside,
+  nav,
+  main,
+  section,
+  article,
+  search {
+    box-sizing: border-box;
+  }
+
+  header,
+  footer,
+  aside,
+  nav,
+  main,
+  section,
+  article,
+  search {
+    display: block;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dt,
+  dd,
+  fieldset {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    box-sizing: border-box;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  body {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    accent-color: var(--color-primary);
+    text-align: start;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-underline-offset: 0.2em;
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  a:hover {
+    color: var(--color-secondary);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  #main-heading[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  #main-heading[tabindex="-1"]:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+  }
+}
