@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Student Management System - Reports, Analytics & Print Stylesheet
+   Scope: Analytical summary layouts, CSS-only metric comparison bars,
+          report sheets, and accessible print-friendly styles.
+   Prepared in Phase 2 for Phase 4 analytics cards and Phase 10 Reports.
+   ========================================================================== */
+
+@layer components {
+  /* Analytical Metric Bars (zero external charting libraries) */
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-5);
+  }
+
+  .analytics-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.125rem, 2vw, 1.5rem);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .metric-bar-list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .metric-bar-item {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .metric-bar-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 0.875rem;
+  }
+
+  .metric-bar-label {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .metric-bar-value {
+    font-weight: 600;
+    color: var(--color-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .metric-bar-track {
+    block-size: 0.625rem;
+    border-radius: 999px;
+    background-color: var(--color-surface-hover);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  .metric-bar-fill {
+    block-size: 100%;
+    border-radius: inherit;
+    background-color: var(--color-primary);
+    transition: inline-size var(--transition-normal);
+  }
+
+  .metric-bar-fill--success {
+    background-color: var(--color-success);
+  }
+
+  .metric-bar-fill--warning {
+    background-color: var(--color-warning);
+  }
+
+  .metric-bar-fill--danger {
+    background-color: var(--color-danger);
+  }
+
+  /* Report Sheet Container */
+  .report-sheet {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .report-sheet-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block-end: var(--space-4);
+    border-block-end: 2px solid var(--color-border);
+  }
+
+  .report-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+  }
+
+  .report-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: var(--space-4);
+  }
+
+  .report-kpi-box {
+    background-color: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+
+  .report-kpi-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+  }
+
+  .report-kpi-value {
+    margin-block-start: var(--space-1);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   Print-Friendly Presentation (@media print)
+   ========================================================================== */
+@media print {
+  @page {
+    size: auto;
+    margin: 14mm 12mm;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .skip-link,
+  .site-header,
+  .sidebar,
+  .sidebar-backdrop,
+  .breadcrumb-nav,
+  .site-footer,
+  .quick-actions,
+  .page-actions,
+  .filter-section,
+  .pagination,
+  .actions-cell,
+  .data-table thead th:last-child,
+  .data-table tbody td:last-child,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-layout {
+    display: block !important;
+    max-inline-size: none !important;
+    padding: 0 !important;
+  }
+
+  .main-content {
+    gap: 12pt !important;
+  }
+
+  .page-header,
+  .stat-card,
+  .table-section,
+  .summary-section,
+  .analytics-card,
+  .report-sheet {
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .table-wrapper {
+    max-block-size: none !important;
+    overflow: visible !important;
+    border: 1px solid #CBD5E1 !important;
+  }
+
+  .data-table {
+    font-size: 9.5pt !important;
+  }
+
+  .data-table thead {
+    position: static !important;
+  }
+
+  .data-table thead th:first-child,
+  .data-table tbody th[scope="row"] {
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  .data-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .metric-bar-track,
+  .metric-bar-fill {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

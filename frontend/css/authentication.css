@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Student Management System - Authentication Design System
+   Scope: Dedicated, isolated authentication screens (login, forgot password,
+          reset password) decoupled from the admin sidebar/workspace shell.
+   Used by: pages/login.html, pages/forgot-password.html, pages/reset-password.html
+   ========================================================================== */
+
+@layer layout {
+  .skip-link {
+    position: fixed;
+    inset-block-start: -100%;
+    inset-inline-start: var(--space-4);
+    z-index: 1000;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    inset-block-start: var(--space-3);
+    color: var(--color-text-on-primary);
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+  }
+
+  .auth-body {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(circle at 12% 14%, rgb(37 99 235 / 0.08) 0%, transparent 42%),
+      radial-gradient(circle at 88% 82%, rgb(30 64 175 / 0.07) 0%, transparent 44%);
+  }
+
+  /* Minimal Auth Header (no admin primary-nav leak) */
+  .auth-topbar {
+    background-color: var(--color-surface);
+    border-block-start: 3px solid var(--color-primary);
+    border-block-end: 1px solid var(--color-border);
+    padding-block: var(--space-3);
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .auth-topbar .header-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-inline-size: 0;
+  }
+
+  .auth-topbar .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 1.05rem;
+    line-height: 1.2;
+    color: var(--color-text);
+    text-decoration: none;
+    letter-spacing: -0.015em;
+  }
+
+  .auth-topbar .brand-mark {
+    inline-size: 1.85rem;
+    block-size: 1.85rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .auth-topbar .brand-link:hover {
+    color: var(--color-primary);
+  }
+
+  .auth-topbar .brand-subtitle {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    padding-inline-start: calc(1.85rem + var(--space-2));
+    white-space: nowrap;
+  }
+
+  .auth-topbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+    text-decoration: none;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-muted);
+    min-block-size: 40px;
+  }
+
+  .auth-topbar-link:hover {
+    background-color: var(--color-primary-subtle);
+    border-color: var(--color-primary-border);
+    color: var(--color-primary);
+  }
+
+  .auth-main {
+    flex: 1 0 auto;
+    display: grid;
+    place-items: safe center;
+    padding: clamp(1.25rem, 4vw, 3rem) var(--space-4);
+  }
+
+  .auth-footer {
+    margin-block-start: auto;
+    padding: var(--space-4) clamp(1rem, 3vw, 2rem);
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    border-block-start: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+}
+
+@layer components {
+  .auth-section {
+    inline-size: min(100%, 29.5rem);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-block-start: 4px solid var(--color-primary);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.375rem, 4vw, 2.25rem);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .auth-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-block-end: var(--space-5);
+  }
+
+  .auth-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--color-primary-subtle);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .auth-section .page-title {
+    margin-block-end: 0;
+  }
+
+  .auth-subtitle {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    margin-block-end: 0;
+    text-wrap: pretty;
+  }
+
+  .auth-demo-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: 0.75rem 0.9rem;
+    margin-block-end: var(--space-5);
+    border-radius: var(--radius-md);
+    background-color: var(--color-info-bg);
+    border: 1px solid var(--color-info-border);
+    color: var(--color-info-text);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .auth-demo-notice svg {
+    flex-shrink: 0;
+    margin-block-start: 0.1rem;
+  }
+
+  .auth-form .form-fieldset {
+    margin-block-end: var(--space-5);
+  }
+
+  .auth-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-block-start: var(--space-4);
+  }
+
+  .auth-form-row .form-checkbox-group {
+    margin-block-start: 0;
+  }
+
+  .auth-inline-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    padding: 0.25rem 0.15rem;
+  }
+
+  .auth-inline-link:hover {
+    color: var(--color-secondary);
+    text-decoration: underline;
+  }
+
+  .auth-form .form-actions {
+    margin-block-start: var(--space-2);
+  }
+
+  .auth-form .form-actions .btn {
+    flex: 1 1 8.5rem;
+  }
+
+  .auth-requirements {
+    margin-block-start: var(--space-2);
+    padding-inline-start: 1.15rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .auth-help {
+    margin-block-start: var(--space-6);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2) var(--space-5);
+    text-align: center;
+    font-size: 0.875rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--color-secondary);
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-topbar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .auth-topbar .header-brand {
+    align-items: center;
+  }
+
+  .auth-topbar .brand-subtitle {
+    padding-inline-start: 0;
+  }
+
+  .auth-form-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (forced-colors: active) {
+  .auth-topbar,
+  .auth-section,
+  .auth-demo-notice,
+  .auth-topbar-link {
+    border: 1px solid CanvasText;
+  }
+}

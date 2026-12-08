@@ -3,61 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Administrator login page for the Enterprise Student Management System.">
+  <meta name="description" content="Administrator sign-in portal for the Enterprise Student Management System.">
   <meta name="author" content="Student Management System Internship Project">
-  <title>Admin Login | Student Management System</title>
+  <title>Admin Sign In | Student Management System</title>
+  <link rel="icon" type="image/svg+xml" href="../frontend/assets/favicon.svg">
   <link rel="stylesheet" href="../frontend/css/variables.css">
   <link rel="stylesheet" href="../frontend/css/reset.css">
-  <link rel="stylesheet" href="../frontend/css/layout.css">
   <link rel="stylesheet" href="../frontend/css/components.css">
   <link rel="stylesheet" href="../frontend/css/forms.css">
+  <link rel="stylesheet" href="../frontend/css/authentication.css">
   <link rel="stylesheet" href="../frontend/css/responsive.css">
+  <script src="../frontend/js/main.js" defer></script>
 </head>
 <body id="page-login" class="auth-body">
   <a href="#main-heading" class="skip-link">Skip to main content</a>
 
-  <!-- Top Application Header -->
-  <header id="app-header" class="site-header">
+  <!-- Minimal Authentication Header (decoupled from admin workspace navigation) -->
+  <header id="app-header" class="auth-topbar">
     <div class="header-brand">
       <a href="../index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
         <strong>Student Management System</strong>
       </a>
-      <span class="brand-subtitle">Enterprise CRUD System</span>
+      <span class="brand-subtitle">Enterprise Academic Portal</span>
     </div>
 
-    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
-      <ul class="nav-list">
-        <li class="nav-item">
-          <a href="../index.html" class="nav-link">Dashboard</a>
-        </li>
-        <li class="nav-item">
-          <a href="students.html" class="nav-link">Students</a>
-        </li>
-        <li class="nav-item">
-          <a href="add-student.html" class="nav-link">Add Student</a>
-        </li>
-        <li class="nav-item">
-          <a href="departments.html" class="nav-link">Departments</a>
-        </li>
-        <li class="nav-item">
-          <a href="courses.html" class="nav-link">Courses</a>
-        </li>
-        <li class="nav-item">
-          <a href="login.html" class="nav-link is-active" aria-current="page">Admin Login</a>
-        </li>
-      </ul>
-    </nav>
+    <a href="../index.html" class="auth-topbar-link">Return to Dashboard</a>
   </header>
 
-  <!-- Main Authentication Area -->
+  <!-- Main Authentication Card -->
   <main id="main-content" class="auth-main">
     <section id="admin-login-section" class="auth-section" aria-labelledby="main-heading">
-      <h1 id="main-heading" class="page-title" tabindex="-1">Admin Sign In</h1>
-      <p class="auth-subtitle">
-        Sign in with your administrator credentials to manage student, department, and course records.
-      </p>
+      <div class="auth-card-header">
+        <span class="auth-eyebrow">Administrator Access</span>
+        <h1 id="main-heading" class="page-title" tabindex="-1">Admin Sign In</h1>
+        <p class="auth-subtitle">
+          Sign in with your administrator credentials to manage student, department, and course records.
+        </p>
+      </div>
 
-      <form id="admin-login-form" class="auth-form" action="../index.html" method="POST">
+      <div class="auth-demo-notice" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4"/>
+          <path d="M12 8h.01"/>
+        </svg>
+        <span>
+          <strong>Frontend UI Preview:</strong> Demonstration authentication interface only. No server-side verification is connected in this phase.
+        </span>
+      </div>
+
+      <form id="admin-login-form" class="auth-form" action="../index.html" method="GET">
         <fieldset class="form-fieldset">
           <legend class="form-legend">Administrator Credentials</legend>
 
@@ -93,14 +94,18 @@
             >
           </div>
 
-          <div class="form-group form-checkbox-group">
-            <input
-              type="checkbox"
-              id="remember-session"
-              name="remember_session"
-              value="true"
-            >
-            <label for="remember-session">Keep me signed in on this device</label>
+          <div class="auth-form-row">
+            <div class="form-group form-checkbox-group">
+              <input
+                type="checkbox"
+                id="remember-session"
+                name="remember_session"
+                value="true"
+              >
+              <label for="remember-session">Keep me signed in</label>
+            </div>
+
+            <a href="forgot-password.html" id="forgot-password-link" class="auth-inline-link">Forgot password?</a>
           </div>
         </fieldset>
 
@@ -110,23 +115,16 @@
         </div>
       </form>
 
-      <p class="auth-help">
+      <div class="auth-help">
+        <a href="reset-password.html" class="auth-inline-link">Have a recovery token?</a>
         <a href="../index.html" class="back-link">Return to Admin Dashboard</a>
-      </p>
+      </div>
     </section>
   </main>
 
-  <!-- Application Footer -->
-  <footer id="app-footer" class="site-footer">
-    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Week 1 HTML5 Foundation.</p>
-    <nav class="footer-nav" aria-label="Footer">
-      <ul class="footer-links">
-        <li><a href="../index.html">Dashboard</a></li>
-        <li><a href="students.html">Students</a></li>
-        <li><a href="departments.html">Departments</a></li>
-        <li><a href="courses.html">Courses</a></li>
-      </ul>
-    </nav>
+  <!-- Minimal Authentication Footer -->
+  <footer id="app-footer" class="auth-footer">
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Academic Administration Portal.</p>
   </footer>
 </body>
 </html>

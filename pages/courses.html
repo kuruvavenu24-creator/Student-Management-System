@@ -6,6 +6,7 @@
   <meta name="description" content="Academic course catalog and curriculum overview in the Student Management System.">
   <meta name="author" content="Student Management System Internship Project">
   <title>Courses | Student Management System</title>
+  <link rel="icon" type="image/svg+xml" href="../frontend/assets/favicon.svg">
   <link rel="stylesheet" href="../frontend/css/variables.css">
   <link rel="stylesheet" href="../frontend/css/reset.css">
   <link rel="stylesheet" href="../frontend/css/layout.css">
@@ -13,17 +14,118 @@
   <link rel="stylesheet" href="../frontend/css/forms.css">
   <link rel="stylesheet" href="../frontend/css/tables.css">
   <link rel="stylesheet" href="../frontend/css/responsive.css">
+  <script src="../frontend/js/main.js" defer></script>
 </head>
 <body id="page-courses" class="app-body">
   <a href="#main-heading" class="skip-link">Skip to main content</a>
 
   <!-- Top Application Header -->
   <header id="app-header" class="site-header">
-    <div class="header-brand">
-      <a href="../index.html" class="brand-link">
-        <strong>Student Management System</strong>
-      </a>
-      <span class="brand-subtitle">Enterprise CRUD System</span>
+    <div class="header-inner">
+      <div class="header-start">
+        <button
+          type="button"
+          id="mobile-nav-toggle"
+          class="mobile-menu-btn"
+          aria-controls="sidebar"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <div class="header-brand">
+          <a href="../index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </span>
+            <strong>Student Management System</strong>
+          </a>
+          <span class="brand-subtitle">Enterprise Academic Admin</span>
+        </div>
+      </div>
+
+      <div class="header-utilities">
+        <form id="global-search-form" class="header-search" action="students.html" method="GET">
+          <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <label for="global-search-input" class="visually-hidden">Search student records</label>
+          <input
+            type="search"
+            id="global-search-input"
+            name="q"
+            class="header-search-input"
+            spellcheck="false"
+            enterkeyhint="search"
+            placeholder="Search students..."
+          >
+        </form>
+
+        <button
+          type="button"
+          id="notifications-trigger"
+          class="utility-btn"
+          popovertarget="notifications-popover"
+          aria-controls="notifications-popover"
+          aria-expanded="false"
+          aria-label="View notifications"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+          <span class="utility-dot" aria-hidden="true"></span>
+        </button>
+
+        <div id="notifications-popover" popover="auto" class="dropdown-panel" aria-label="Notifications panel">
+          <div class="dropdown-header">
+            <span class="dropdown-title">System Notifications</span>
+            <span class="dropdown-subtitle">Academic administration overview</span>
+          </div>
+          <ul class="dropdown-list">
+            <li class="dropdown-notice-item">
+              Academic cycle 2026 enrollment directory prepared.
+              <span class="dropdown-notice-meta">Directory Status &bull; Demo Data</span>
+            </li>
+            <li class="dropdown-notice-item">
+              6 active academic departments synced across student records.
+              <span class="dropdown-notice-meta">Departments &bull; Verified</span>
+            </li>
+          </ul>
+        </div>
+
+        <button
+          type="button"
+          id="profile-menu-trigger"
+          class="utility-btn"
+          popovertarget="profile-menu-popover"
+          aria-controls="profile-menu-popover"
+          aria-expanded="false"
+          aria-label="Administrator account menu"
+        >
+          <span class="profile-avatar" aria-hidden="true">AD</span>
+          <span class="profile-name">Admin</span>
+        </button>
+
+        <div id="profile-menu-popover" popover="auto" class="dropdown-panel" aria-label="Account menu">
+          <div class="dropdown-header">
+            <span class="dropdown-title">Academic Administrator</span>
+            <span class="dropdown-subtitle">admin@university.edu (Demo)</span>
+          </div>
+          <ul class="dropdown-list">
+            <li><a href="login.html" class="dropdown-item">Admin Sign In</a></li>
+            <li><a href="forgot-password.html" class="dropdown-item">Password Recovery</a></li>
+            <li><span class="dropdown-item">Settings <span class="badge badge-neutral">Planned</span></span></li>
+          </ul>
+        </div>
+      </div>
     </div>
 
     <nav id="primary-nav" class="primary-nav" aria-label="Primary">
@@ -52,38 +154,134 @@
 
   <!-- Main Workspace Layout -->
   <div id="app-layout" class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
     <!-- Sidebar Navigation -->
     <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-drawer-header">
+        <span class="sidebar-drawer-title">Workspace Navigation</span>
+        <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
       <p id="sidebar-heading" class="sidebar-title"><strong>Workspace Modules</strong></p>
       <nav id="sidebar-nav" class="sidebar-nav" aria-labelledby="sidebar-heading">
-        <ul class="sidebar-list">
-          <li class="sidebar-item">
-            <a href="../index.html" class="sidebar-link">Dashboard Overview</a>
-          </li>
-          <li class="sidebar-item">
-            <a href="students.html" class="sidebar-link">Student Directory</a>
-          </li>
-          <li class="sidebar-item">
-            <a href="add-student.html" class="sidebar-link">Register New Student</a>
-          </li>
-          <li class="sidebar-item">
-            <a href="edit-student.html" class="sidebar-link">Update Student Record</a>
-          </li>
-          <li class="sidebar-item">
-            <a href="departments.html" class="sidebar-link">Manage Departments</a>
-          </li>
-          <li class="sidebar-item">
-            <a href="courses.html" class="sidebar-link is-active" aria-current="page">Manage Courses</a>
-          </li>
-          <li class="sidebar-item">
-            <a href="login.html" class="sidebar-link">Admin Sign In</a>
-          </li>
-        </ul>
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Core Overview</p>
+          <ul class="sidebar-list">
+            <li class="sidebar-item">
+              <a href="../index.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                <span>Dashboard Overview</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Student &amp; Academics</p>
+          <ul class="sidebar-list">
+            <li class="sidebar-item">
+              <a href="students.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Student Directory</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a href="add-student.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                <span>Register New Student</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a href="edit-student.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <span>Update Student Record</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a href="departments.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                <span>Manage Departments</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a href="courses.html" class="sidebar-link is-active" aria-current="page">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span>Manage Courses</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Upcoming Modules</p>
+          <ul class="sidebar-list">
+            <li class="sidebar-item">
+              <span class="sidebar-link is-upcoming" aria-disabled="true">
+                <span class="sidebar-link-main">
+                  <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span>Enrollments</span>
+                </span>
+                <span class="badge badge-neutral">Planned</span>
+              </span>
+            </li>
+            <li class="sidebar-item">
+              <span class="sidebar-link is-upcoming" aria-disabled="true">
+                <span class="sidebar-link-main">
+                  <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  <span>Academic Records</span>
+                </span>
+                <span class="badge badge-neutral">Planned</span>
+              </span>
+            </li>
+            <li class="sidebar-item">
+              <span class="sidebar-link is-upcoming" aria-disabled="true">
+                <span class="sidebar-link-main">
+                  <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  <span>Reports &amp; Analytics</span>
+                </span>
+                <span class="badge badge-neutral">Planned</span>
+              </span>
+            </li>
+            <li class="sidebar-item">
+              <span class="sidebar-link is-upcoming" aria-disabled="true">
+                <span class="sidebar-link-main">
+                  <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  <span>Settings</span>
+                </span>
+                <span class="badge badge-neutral">Planned</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Account</p>
+          <ul class="sidebar-list">
+            <li class="sidebar-item">
+              <a href="login.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                <span>Admin Sign In</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </nav>
     </aside>
 
     <!-- Main Course Information Content -->
     <main id="main-content" class="main-content">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li aria-current="page">Courses</li>
+        </ol>
+      </nav>
+
       <section id="courses-overview" class="page-header" aria-labelledby="main-heading">
         <h1 id="main-heading" class="page-title" tabindex="-1">Courses &amp; Academic Programs</h1>
         <p class="page-subtitle">
@@ -170,7 +368,7 @@
                 <td>4 Years</td>
                 <td>160</td>
                 <td>310</td>
-                <td>Active</td>
+                <td><span class="badge badge-dot badge-active">Active</span></td>
                 <td class="actions-cell">
                   <a href="students.html?course=BTECH-CS" class="action-link" aria-label="View students enrolled in B.Tech Computer Science">Students</a>
                   <a href="add-student.html?course=BTECH-CS" class="action-link" aria-label="Enroll student in B.Tech Computer Science">Enroll</a>
@@ -184,7 +382,7 @@
                 <td>2 Years</td>
                 <td>80</td>
                 <td>110</td>
-                <td>Active</td>
+                <td><span class="badge badge-dot badge-active">Active</span></td>
                 <td class="actions-cell">
                   <a href="students.html?course=MTECH-DS" class="action-link" aria-label="View students enrolled in M.Tech Data Science">Students</a>
                   <a href="add-student.html?course=MTECH-DS" class="action-link" aria-label="Enroll student in M.Tech Data Science">Enroll</a>
@@ -198,7 +396,7 @@
                 <td>3 Years</td>
                 <td>120</td>
                 <td>185</td>
-                <td>Active</td>
+                <td><span class="badge badge-dot badge-active">Active</span></td>
                 <td class="actions-cell">
                   <a href="students.html?course=BSC-IT" class="action-link" aria-label="View students enrolled in B.Sc Information Technology">Students</a>
                   <a href="add-student.html?course=BSC-IT" class="action-link" aria-label="Enroll student in B.Sc Information Technology">Enroll</a>
@@ -212,7 +410,7 @@
                 <td>2 Years</td>
                 <td>84</td>
                 <td>80</td>
-                <td>Active</td>
+                <td><span class="badge badge-dot badge-active">Active</span></td>
                 <td class="actions-cell">
                   <a href="students.html?course=MCA" class="action-link" aria-label="View students enrolled in Master of Computer Applications">Students</a>
                   <a href="add-student.html?course=MCA" class="action-link" aria-label="Enroll student in Master of Computer Applications">Enroll</a>
@@ -226,7 +424,7 @@
                 <td>4 Years</td>
                 <td>160</td>
                 <td>210</td>
-                <td>Active</td>
+                <td><span class="badge badge-dot badge-active">Active</span></td>
                 <td class="actions-cell">
                   <a href="students.html?course=BTECH-EC" class="action-link" aria-label="View students enrolled in B.Tech Electronics">Students</a>
                   <a href="add-student.html?course=BTECH-EC" class="action-link" aria-label="Enroll student in B.Tech Electronics">Enroll</a>
@@ -240,7 +438,7 @@
                 <td>4 Years</td>
                 <td>160</td>
                 <td>158</td>
-                <td>Active</td>
+                <td><span class="badge badge-dot badge-active">Active</span></td>
                 <td class="actions-cell">
                   <a href="students.html?course=BTECH-ME" class="action-link" aria-label="View students enrolled in B.Tech Mechanical">Students</a>
                   <a href="add-student.html?course=BTECH-ME" class="action-link" aria-label="Enroll student in B.Tech Mechanical">Enroll</a>
@@ -254,7 +452,7 @@
                 <td>4 Years</td>
                 <td>160</td>
                 <td>110</td>
-                <td>Active</td>
+                <td><span class="badge badge-dot badge-active">Active</span></td>
                 <td class="actions-cell">
                   <a href="students.html?course=BTECH-CE" class="action-link" aria-label="View students enrolled in B.Tech Civil">Students</a>
                   <a href="add-student.html?course=BTECH-CE" class="action-link" aria-label="Enroll student in B.Tech Civil">Enroll</a>
@@ -268,7 +466,7 @@
                 <td>2 Years</td>
                 <td>90</td>
                 <td>85</td>
-                <td>Active</td>
+                <td><span class="badge badge-dot badge-active">Active</span></td>
                 <td class="actions-cell">
                   <a href="students.html?course=MBA-TM" class="action-link" aria-label="View students enrolled in MBA Technology Management">Students</a>
                   <a href="add-student.html?course=MBA-TM" class="action-link" aria-label="Enroll student in MBA Technology Management">Enroll</a>
@@ -287,87 +485,89 @@
           <fieldset class="form-fieldset">
             <legend class="form-legend">Course Specifications</legend>
 
-            <div class="form-group">
-              <label for="course-code">Course Code</label>
-              <input
-                type="text"
-                id="course-code"
-                name="course_code"
-                autocorrect="off"
-                autocapitalize="characters"
-                spellcheck="false"
-                placeholder="e.g., BTECH-AI"
-                required
-              >
-            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="course-code">Course Code</label>
+                <input
+                  type="text"
+                  id="course-code"
+                  name="course_code"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="e.g., BTECH-AI"
+                  required
+                >
+              </div>
 
-            <div class="form-group">
-              <label for="course-name">Course Name</label>
-              <input
-                type="text"
-                id="course-name"
-                name="course_name"
-                placeholder="e.g., B.Tech Artificial Intelligence"
-                required
-              >
-            </div>
+              <div class="form-group">
+                <label for="course-name">Course Name</label>
+                <input
+                  type="text"
+                  id="course-name"
+                  name="course_name"
+                  placeholder="e.g., B.Tech Artificial Intelligence"
+                  required
+                >
+              </div>
 
-            <div class="form-group">
-              <label for="course-department">Department</label>
-              <select id="course-department" name="department" required>
-                <option value="">-- Select Department --</option>
-                <option value="CSE">Computer Science &amp; Engineering</option>
-                <option value="IT">Information Technology</option>
-                <option value="ECE">Electronics &amp; Communication</option>
-                <option value="ME">Mechanical Engineering</option>
-                <option value="CE">Civil Engineering</option>
-                <option value="MBA">Business Administration</option>
-              </select>
-            </div>
+              <div class="form-group">
+                <label for="course-department">Department</label>
+                <select id="course-department" name="department" required>
+                  <option value="">-- Select Department --</option>
+                  <option value="CSE">Computer Science &amp; Engineering</option>
+                  <option value="IT">Information Technology</option>
+                  <option value="ECE">Electronics &amp; Communication</option>
+                  <option value="ME">Mechanical Engineering</option>
+                  <option value="CE">Civil Engineering</option>
+                  <option value="MBA">Business Administration</option>
+                </select>
+              </div>
 
-            <div class="form-group">
-              <label for="course-level">Program Level</label>
-              <select id="course-level" name="level" required>
-                <option value="">-- Select Level --</option>
-                <option value="Undergraduate">Undergraduate</option>
-                <option value="Postgraduate">Postgraduate</option>
-                <option value="Diploma">Diploma</option>
-              </select>
-            </div>
+              <div class="form-group">
+                <label for="course-level">Program Level</label>
+                <select id="course-level" name="level" required>
+                  <option value="">-- Select Level --</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Postgraduate">Postgraduate</option>
+                  <option value="Diploma">Diploma</option>
+                </select>
+              </div>
 
-            <div class="form-group">
-              <label for="course-duration">Duration (Years)</label>
-              <input
-                type="number"
-                id="course-duration"
-                name="duration_years"
-                min="1"
-                max="6"
-                placeholder="e.g., 4"
-                required
-              >
-            </div>
+              <div class="form-group">
+                <label for="course-duration">Duration (Years)</label>
+                <input
+                  type="number"
+                  id="course-duration"
+                  name="duration_years"
+                  min="1"
+                  max="6"
+                  placeholder="e.g., 4"
+                  required
+                >
+              </div>
 
-            <div class="form-group">
-              <label for="course-credits">Total Credits</label>
-              <input
-                type="number"
-                id="course-credits"
-                name="credits"
-                min="10"
-                max="300"
-                placeholder="e.g., 160"
-                required
-              >
-            </div>
+              <div class="form-group">
+                <label for="course-credits">Total Credits</label>
+                <input
+                  type="number"
+                  id="course-credits"
+                  name="credits"
+                  min="10"
+                  max="300"
+                  placeholder="e.g., 160"
+                  required
+                >
+              </div>
 
-            <div class="form-group">
-              <label for="course-status">Status</label>
-              <select id="course-status" name="status" required>
-                <option value="">-- Select Status --</option>
-                <option value="Active">Active</option>
-                <option value="Archived">Archived</option>
-              </select>
+              <div class="form-group">
+                <label for="course-status">Status</label>
+                <select id="course-status" name="status" required>
+                  <option value="">-- Select Status --</option>
+                  <option value="Active">Active</option>
+                  <option value="Archived">Archived</option>
+                </select>
+              </div>
             </div>
           </fieldset>
 
@@ -382,7 +582,7 @@
 
   <!-- Application Footer -->
   <footer id="app-footer" class="site-footer">
-    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Week 1 HTML5 Foundation.</p>
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Academic Administration Portal.</p>
     <nav class="footer-nav" aria-label="Footer">
       <ul class="footer-links">
         <li><a href="../index.html">Dashboard</a></li>

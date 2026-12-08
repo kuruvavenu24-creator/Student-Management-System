@@ -1,8 +1,8 @@
 /* ==========================================================================
    Student Management System - Data Tables & Pagination
-   Scope: Scrollable table containers, sticky column/row headers,
-          row striping and hover, action buttons/links, container-driven
-          mobile stacked cards, and pagination bar.
+   Scope: Table toolbars, sortable column headers, scrollable containers,
+          sticky column/row headers, status badges, action controls,
+          container-driven mobile cards, and pagination bar.
    Used by: index.html, pages/students.html,
             pages/departments.html, pages/courses.html
    ========================================================================== */
@@ -16,10 +16,41 @@
     box-shadow: var(--shadow-sm);
   }
 
+  /* Table Toolbar (Record Summary + Page Size Selector) */
+  .table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-block-end: var(--space-4);
+  }
+
   .record-summary {
     font-size: 0.875rem;
     color: var(--color-text-secondary);
-    margin-block-end: var(--space-4);
+    margin-block-end: 0;
+  }
+
+  .page-size-control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .page-size-select {
+    min-block-size: 36px;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
   }
 
   /* Scrollable Container & Container Query Context */
@@ -45,7 +76,7 @@
     border-collapse: separate;
     border-spacing: 0;
     text-align: start;
-    font-size: 0.85rem;
+    font-size: 0.825rem;
     line-height: 1.45;
   }
 
@@ -76,14 +107,44 @@
   .data-table thead th {
     background-color: var(--color-surface-muted);
     color: var(--color-text-secondary);
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 0.75rem;
+    letter-spacing: 0.03em;
+    padding: 0.68rem 0.6rem;
     border-block-end: 2px solid var(--color-border);
     white-space: nowrap;
     text-wrap: balance;
+  }
+
+  /* Sortable Header Button Foundation (Phase 3/5 Engine Hook) */
+  .sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+  }
+
+  .sort-btn:hover {
+    color: var(--color-primary);
+  }
+
+  .sort-indicator {
+    font-size: 0.7rem;
+    opacity: 0.55;
+  }
+
+  th[aria-sort="ascending"] .sort-indicator,
+  th[aria-sort="descending"] .sort-indicator {
+    opacity: 1;
+    color: var(--color-primary);
   }
 
   .data-table tbody tr {
@@ -101,11 +162,12 @@
 
   .data-table tbody th,
   .data-table tbody td {
-    padding: 0.72rem 0.75rem;
+    padding: 0.65rem 0.6rem;
     border-block-end: 1px solid var(--color-border);
     background-color: var(--row-bg);
     vertical-align: middle;
     color: var(--color-text);
+    overflow-wrap: break-word;
   }
 
   .data-table tbody tr:last-child th,
@@ -291,19 +353,20 @@
       background-color: var(--color-primary-subtle);
       border-block-end: 1px solid var(--color-primary-border);
       box-shadow: none;
-      padding: 0.65rem 0.9rem;
+      padding: 0.65rem 0.85rem;
       font-size: 0.875rem;
     }
 
     .data-table tbody td {
       display: grid;
-      grid-template-columns: minmax(6.25rem, 34%) minmax(0, 1fr);
+      grid-template-columns: minmax(5.75rem, 34%) minmax(0, 1fr);
       gap: var(--space-2);
       align-items: center;
       padding: 0.55rem 0.75rem;
       background-color: var(--color-surface);
       border-block-end: 1px solid var(--color-border);
-      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     #departments-table tbody td:nth-child(5),
@@ -314,7 +377,7 @@
     }
 
     .data-table tbody td::before {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
