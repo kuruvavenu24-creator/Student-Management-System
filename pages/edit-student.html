@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../frontend/css/components.css">
   <link rel="stylesheet" href="../frontend/css/forms.css">
   <link rel="stylesheet" href="../frontend/css/responsive.css">
+  <script src="../frontend/js/validators.js" defer></script>
   <script src="../frontend/js/main.js" defer></script>
 </head>
 <body id="page-edit-student" class="app-body">
@@ -80,22 +81,17 @@
             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
           </svg>
-          <span class="utility-dot" aria-hidden="true"></span>
         </button>
 
         <div id="notifications-popover" popover="auto" class="dropdown-panel" aria-label="Notifications panel">
           <div class="dropdown-header">
             <span class="dropdown-title">System Notifications</span>
-            <span class="dropdown-subtitle">Academic administration overview</span>
+            <span class="dropdown-subtitle">Activity updates</span>
           </div>
           <ul class="dropdown-list">
             <li class="dropdown-notice-item">
-              Academic cycle 2026 enrollment directory prepared.
-              <span class="dropdown-notice-meta">Directory Status &bull; Demo Data</span>
-            </li>
-            <li class="dropdown-notice-item">
-              6 active academic departments synced across student records.
-              <span class="dropdown-notice-meta">Departments &bull; Verified</span>
+              No notifications yet.
+              <span class="dropdown-notice-meta">System notifications will appear once backend integration is connected.</span>
             </li>
           </ul>
         </div>
@@ -107,16 +103,21 @@
           popovertarget="profile-menu-popover"
           aria-controls="profile-menu-popover"
           aria-expanded="false"
-          aria-label="Administrator account menu"
+          aria-label="Account session menu"
         >
-          <span class="profile-avatar" aria-hidden="true">AD</span>
-          <span class="profile-name">Admin</span>
+          <span class="profile-avatar" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <span class="profile-name">Account</span>
         </button>
 
         <div id="profile-menu-popover" popover="auto" class="dropdown-panel" aria-label="Account menu">
           <div class="dropdown-header">
-            <span class="dropdown-title">Academic Administrator</span>
-            <span class="dropdown-subtitle">admin@university.edu (Demo)</span>
+            <span class="dropdown-title">Account Session</span>
+            <span class="dropdown-subtitle">Not signed in (backend required)</span>
           </div>
           <ul class="dropdown-list">
             <li><a href="login.html" class="dropdown-item">Admin Sign In</a></li>
@@ -278,15 +279,27 @@
         <ol class="breadcrumb-list">
           <li><a href="../index.html">Dashboard</a></li>
           <li><a href="students.html">Students</a></li>
-          <li aria-current="page">Edit Student (STU-1001)</li>
+          <li aria-current="page">Edit Student</li>
         </ol>
       </nav>
 
       <section id="edit-student-section" class="form-section" aria-labelledby="main-heading">
         <h1 id="main-heading" class="page-title" tabindex="-1">Edit Student Record</h1>
         <p class="page-subtitle">
-          Modify details for student <strong>STU-1001 — Aarav Sharma</strong> (pre-filled placeholder record).
+          Load an existing student record from the directory once backend integration is connected.
         </p>
+
+        <div class="empty-state empty-state--compact">
+          <p class="empty-state-title">No student record selected.</p>
+          <p class="empty-state-description">
+            Student data cannot be preloaded until backend records are connected. Use the form below to test frontend field validation.
+          </p>
+          <div class="empty-state-actions">
+            <a href="students.html" class="btn btn-secondary btn-sm">Back to Student Directory</a>
+          </div>
+        </div>
+
+        <div id="edit-student-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
 
         <form id="edit-student-form" class="student-form" action="students.html" method="POST">
           <!-- Group 1: Identification & Personal Information -->
@@ -297,13 +310,13 @@
               <div class="form-group">
                 <label for="edit-student-id">Student ID</label>
                 <p id="edit-student-id-hint" class="field-hint">
-                  System primary identifier (read-only).
+                  System primary identifier (read-only when loaded from backend).
                 </p>
                 <input
                   type="text"
                   id="edit-student-id"
                   name="student_id"
-                  value="STU-1001"
+                  placeholder="Loaded from backend record"
                   aria-describedby="edit-student-id-hint"
                   readonly
                   required
@@ -316,10 +329,10 @@
                   type="text"
                   id="edit-registration-number"
                   name="registration_number"
-                  value="REG-2026-0101"
                   autocorrect="off"
                   autocapitalize="characters"
                   spellcheck="false"
+                  placeholder="Enter registration number"
                   required
                 >
               </div>
@@ -330,9 +343,9 @@
                   type="text"
                   id="edit-full-name"
                   name="full_name"
-                  value="Aarav Sharma"
                   autocomplete="name"
                   maxlength="100"
+                  placeholder="Enter student full name"
                   required
                 >
               </div>
@@ -343,7 +356,6 @@
                   type="date"
                   id="edit-date-of-birth"
                   name="date_of_birth"
-                  value="2004-05-14"
                   autocomplete="bday"
                   required
                 >
@@ -353,7 +365,7 @@
                 <legend class="form-legend">Gender</legend>
 
                 <div class="radio-option">
-                  <input type="radio" id="edit-gender-male" name="gender" value="Male" checked required>
+                  <input type="radio" id="edit-gender-male" name="gender" value="Male" required>
                   <label for="edit-gender-male">Male</label>
                 </div>
 
@@ -386,10 +398,10 @@
                   type="email"
                   id="edit-email-address"
                   name="email"
-                  value="aarav.sharma@university.edu"
                   inputmode="email"
                   autocomplete="email"
                   spellcheck="false"
+                  placeholder="Enter email address"
                   required
                 >
               </div>
@@ -400,9 +412,9 @@
                   type="tel"
                   id="edit-phone-number"
                   name="phone"
-                  value="+91 9876543210"
                   inputmode="tel"
                   autocomplete="tel"
+                  placeholder="Enter phone number"
                   required
                 >
               </div>
@@ -415,8 +427,9 @@
                   rows="3"
                   maxlength="300"
                   autocomplete="street-address"
+                  placeholder="House/street number, locality, city, state, postal code"
                   required
-                >42 MG Road, Indiranagar, Bengaluru, Karnataka 560038</textarea>
+                ></textarea>
               </div>
             </div>
           </fieldset>
@@ -430,12 +443,6 @@
                 <label for="edit-department">Department</label>
                 <select id="edit-department" name="department" required>
                   <option value="">-- Select Department --</option>
-                  <option value="CSE" selected>Computer Science &amp; Engineering</option>
-                  <option value="IT">Information Technology</option>
-                  <option value="ECE">Electronics &amp; Communication</option>
-                  <option value="ME">Mechanical Engineering</option>
-                  <option value="CE">Civil Engineering</option>
-                  <option value="MBA">Business Administration</option>
                 </select>
               </div>
 
@@ -443,14 +450,6 @@
                 <label for="edit-course">Course</label>
                 <select id="edit-course" name="course" required>
                   <option value="">-- Select Course --</option>
-                  <option value="BTECH-CS" selected>B.Tech Computer Science</option>
-                  <option value="MTECH-DS">M.Tech Data Science</option>
-                  <option value="BSC-IT">B.Sc Information Technology</option>
-                  <option value="MCA">Master of Computer Applications</option>
-                  <option value="BTECH-EC">B.Tech Electronics</option>
-                  <option value="BTECH-ME">B.Tech Mechanical</option>
-                  <option value="BTECH-CE">B.Tech Civil</option>
-                  <option value="MBA-TM">MBA Technology Management</option>
                 </select>
               </div>
 
@@ -460,7 +459,6 @@
                   type="date"
                   id="edit-admission-date"
                   name="admission_date"
-                  value="2024-08-01"
                   required
                 >
               </div>
@@ -469,7 +467,7 @@
                 <label for="edit-student-status">Student Status</label>
                 <select id="edit-student-status" name="status" required>
                   <option value="">-- Select Status --</option>
-                  <option value="Active" selected>Active</option>
+                  <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
                   <option value="On Leave">On Leave</option>
                   <option value="Graduated">Graduated</option>

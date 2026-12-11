@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../frontend/css/components.css">
   <link rel="stylesheet" href="../frontend/css/forms.css">
   <link rel="stylesheet" href="../frontend/css/responsive.css">
+  <script src="../frontend/js/validators.js" defer></script>
   <script src="../frontend/js/main.js" defer></script>
 </head>
 <body id="page-add-student" class="app-body">
@@ -80,22 +81,17 @@
             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
           </svg>
-          <span class="utility-dot" aria-hidden="true"></span>
         </button>
 
         <div id="notifications-popover" popover="auto" class="dropdown-panel" aria-label="Notifications panel">
           <div class="dropdown-header">
             <span class="dropdown-title">System Notifications</span>
-            <span class="dropdown-subtitle">Academic administration overview</span>
+            <span class="dropdown-subtitle">Activity updates</span>
           </div>
           <ul class="dropdown-list">
             <li class="dropdown-notice-item">
-              Academic cycle 2026 enrollment directory prepared.
-              <span class="dropdown-notice-meta">Directory Status &bull; Demo Data</span>
-            </li>
-            <li class="dropdown-notice-item">
-              6 active academic departments synced across student records.
-              <span class="dropdown-notice-meta">Departments &bull; Verified</span>
+              No notifications yet.
+              <span class="dropdown-notice-meta">System notifications will appear once backend integration is connected.</span>
             </li>
           </ul>
         </div>
@@ -107,16 +103,21 @@
           popovertarget="profile-menu-popover"
           aria-controls="profile-menu-popover"
           aria-expanded="false"
-          aria-label="Administrator account menu"
+          aria-label="Account session menu"
         >
-          <span class="profile-avatar" aria-hidden="true">AD</span>
-          <span class="profile-name">Admin</span>
+          <span class="profile-avatar" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <span class="profile-name">Account</span>
         </button>
 
         <div id="profile-menu-popover" popover="auto" class="dropdown-panel" aria-label="Account menu">
           <div class="dropdown-header">
-            <span class="dropdown-title">Academic Administrator</span>
-            <span class="dropdown-subtitle">admin@university.edu (Demo)</span>
+            <span class="dropdown-title">Account Session</span>
+            <span class="dropdown-subtitle">Not signed in (backend required)</span>
           </div>
           <ul class="dropdown-list">
             <li><a href="login.html" class="dropdown-item">Admin Sign In</a></li>
@@ -288,6 +289,8 @@
           Enter the student's identification, personal, contact, and academic enrollment information.
         </p>
 
+        <div id="add-student-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
         <form id="add-student-form" class="student-form" action="students.html" method="POST">
           <!-- Group 1: Identification & Personal Information -->
           <fieldset class="form-fieldset">
@@ -297,7 +300,7 @@
               <div class="form-group">
                 <label for="student-id">Student ID</label>
                 <p id="student-id-hint" class="field-hint">
-                  Unique system identifier (e.g., STU-1009).
+                  Unique institutional student identifier.
                 </p>
                 <input
                   type="text"
@@ -306,7 +309,7 @@
                   autocorrect="off"
                   autocapitalize="characters"
                   spellcheck="false"
-                  placeholder="STU-1009"
+                  placeholder="Enter student ID"
                   aria-describedby="student-id-hint"
                   required
                 >
@@ -315,7 +318,7 @@
               <div class="form-group">
                 <label for="registration-number">Registration Number</label>
                 <p id="reg-number-hint" class="field-hint">
-                  Official academic registration code (e.g., REG-2026-0109).
+                  Official academic registration code.
                 </p>
                 <input
                   type="text"
@@ -324,7 +327,7 @@
                   autocorrect="off"
                   autocapitalize="characters"
                   spellcheck="false"
-                  placeholder="REG-2026-0109"
+                  placeholder="Enter registration number"
                   aria-describedby="reg-number-hint"
                   required
                 >
@@ -394,7 +397,7 @@
                   inputmode="email"
                   autocomplete="email"
                   spellcheck="false"
-                  placeholder="student@university.edu"
+                  placeholder="Enter email address"
                   required
                 >
               </div>
@@ -402,7 +405,7 @@
               <div class="form-group">
                 <label for="phone-number">Phone Number</label>
                 <p id="phone-hint" class="field-hint">
-                  Include country code if applicable (e.g., +91 9876543210).
+                  Include country code if applicable.
                 </p>
                 <input
                   type="tel"
@@ -410,7 +413,7 @@
                   name="phone"
                   inputmode="tel"
                   autocomplete="tel"
-                  placeholder="+91 9876543210"
+                  placeholder="Enter phone number"
                   aria-describedby="phone-hint"
                   required
                 >
@@ -438,29 +441,21 @@
             <div class="form-grid">
               <div class="form-group">
                 <label for="department">Department</label>
-                <select id="department" name="department" required>
+                <p id="department-hint" class="field-hint">
+                  Departments load automatically once backend data is connected.
+                </p>
+                <select id="department" name="department" aria-describedby="department-hint" required>
                   <option value="">-- Select Department --</option>
-                  <option value="CSE">Computer Science &amp; Engineering</option>
-                  <option value="IT">Information Technology</option>
-                  <option value="ECE">Electronics &amp; Communication</option>
-                  <option value="ME">Mechanical Engineering</option>
-                  <option value="CE">Civil Engineering</option>
-                  <option value="MBA">Business Administration</option>
                 </select>
               </div>
 
               <div class="form-group">
                 <label for="course">Course</label>
-                <select id="course" name="course" required>
+                <p id="course-hint" class="field-hint">
+                  Courses load automatically once backend data is connected.
+                </p>
+                <select id="course" name="course" aria-describedby="course-hint" required>
                   <option value="">-- Select Course --</option>
-                  <option value="BTECH-CS">B.Tech Computer Science</option>
-                  <option value="MTECH-DS">M.Tech Data Science</option>
-                  <option value="BSC-IT">B.Sc Information Technology</option>
-                  <option value="MCA">Master of Computer Applications</option>
-                  <option value="BTECH-EC">B.Tech Electronics</option>
-                  <option value="BTECH-ME">B.Tech Mechanical</option>
-                  <option value="BTECH-CE">B.Tech Civil</option>
-                  <option value="MBA-TM">MBA Technology Management</option>
                 </select>
               </div>
 

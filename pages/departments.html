@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../frontend/css/forms.css">
   <link rel="stylesheet" href="../frontend/css/tables.css">
   <link rel="stylesheet" href="../frontend/css/responsive.css">
+  <script src="../frontend/js/validators.js" defer></script>
   <script src="../frontend/js/main.js" defer></script>
 </head>
 <body id="page-departments" class="app-body">
@@ -82,22 +83,17 @@
             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
           </svg>
-          <span class="utility-dot" aria-hidden="true"></span>
         </button>
 
         <div id="notifications-popover" popover="auto" class="dropdown-panel" aria-label="Notifications panel">
           <div class="dropdown-header">
             <span class="dropdown-title">System Notifications</span>
-            <span class="dropdown-subtitle">Academic administration overview</span>
+            <span class="dropdown-subtitle">Activity updates</span>
           </div>
           <ul class="dropdown-list">
             <li class="dropdown-notice-item">
-              Academic cycle 2026 enrollment directory prepared.
-              <span class="dropdown-notice-meta">Directory Status &bull; Demo Data</span>
-            </li>
-            <li class="dropdown-notice-item">
-              6 active academic departments synced across student records.
-              <span class="dropdown-notice-meta">Departments &bull; Verified</span>
+              No notifications yet.
+              <span class="dropdown-notice-meta">System notifications will appear once backend integration is connected.</span>
             </li>
           </ul>
         </div>
@@ -109,16 +105,21 @@
           popovertarget="profile-menu-popover"
           aria-controls="profile-menu-popover"
           aria-expanded="false"
-          aria-label="Administrator account menu"
+          aria-label="Account session menu"
         >
-          <span class="profile-avatar" aria-hidden="true">AD</span>
-          <span class="profile-name">Admin</span>
+          <span class="profile-avatar" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <span class="profile-name">Account</span>
         </button>
 
         <div id="profile-menu-popover" popover="auto" class="dropdown-panel" aria-label="Account menu">
           <div class="dropdown-header">
-            <span class="dropdown-title">Academic Administrator</span>
-            <span class="dropdown-subtitle">admin@university.edu (Demo)</span>
+            <span class="dropdown-title">Account Session</span>
+            <span class="dropdown-subtitle">Not signed in (backend required)</span>
           </div>
           <ul class="dropdown-list">
             <li><a href="login.html" class="dropdown-item">Admin Sign In</a></li>
@@ -288,27 +289,30 @@
         <p class="page-subtitle">
           Overview of academic departments, department leadership, and enrollment metrics.
         </p>
+        <div class="page-actions">
+          <a href="#add-department-section" class="btn btn-primary">Add Department</a>
+        </div>
       </section>
 
-      <!-- Department Statistics Placeholders -->
+      <!-- Department Statistics Empty Placeholders -->
       <section id="department-statistics" class="stats-section" aria-labelledby="dept-stats-heading">
         <h2 id="dept-stats-heading" class="section-title">Department Summary</h2>
         <div class="stats-grid">
           <article class="stat-card">
             <h3 class="stat-label">Total Departments</h3>
-            <p class="stat-value" data-stat="total-departments">6</p>
+            <p class="stat-value stat-value--empty" data-stat="total-departments">No data available yet</p>
           </article>
           <article class="stat-card">
             <h3 class="stat-label">Total Faculty</h3>
-            <p class="stat-value" data-stat="total-faculty">98</p>
+            <p class="stat-value stat-value--empty" data-stat="total-faculty">No data available yet</p>
           </article>
           <article class="stat-card">
             <h3 class="stat-label">Courses Offered</h3>
-            <p class="stat-value" data-stat="courses-offered">24</p>
+            <p class="stat-value stat-value--empty" data-stat="courses-offered">No data available yet</p>
           </article>
           <article class="stat-card">
             <h3 class="stat-label">Enrolled Students</h3>
-            <p class="stat-value" data-stat="enrolled-students">1,248</p>
+            <p class="stat-value stat-value--empty" data-stat="enrolled-students">No data available yet</p>
           </article>
         </div>
       </section>
@@ -320,7 +324,7 @@
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="departments-table-caption">
           <table id="departments-table" class="data-table">
             <caption id="departments-table-caption">
-              Institutional academic departments and contact directory (placeholder data)
+              Institutional academic departments directory
             </caption>
             <thead>
               <tr>
@@ -335,82 +339,20 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">CSE</th>
-                <td>Computer Science &amp; Engineering</td>
-                <td>Dr. Rajeshwari Menon</td>
-                <td>cse.office@university.edu</td>
-                <td>6</td>
-                <td>420</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="courses.html?department=CSE" class="action-link" aria-label="View courses in Computer Science &amp; Engineering">Courses</a>
-                  <a href="students.html?department=CSE" class="action-link" aria-label="View students in Computer Science &amp; Engineering">Students</a>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">IT</th>
-                <td>Information Technology</td>
-                <td>Prof. Arvind Subramanian</td>
-                <td>it.office@university.edu</td>
-                <td>4</td>
-                <td>265</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="courses.html?department=IT" class="action-link" aria-label="View courses in Information Technology">Courses</a>
-                  <a href="students.html?department=IT" class="action-link" aria-label="View students in Information Technology">Students</a>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">ECE</th>
-                <td>Electronics &amp; Communication</td>
-                <td>Dr. Kavita Rao</td>
-                <td>ece.office@university.edu</td>
-                <td>4</td>
-                <td>210</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="courses.html?department=ECE" class="action-link" aria-label="View courses in Electronics &amp; Communication">Courses</a>
-                  <a href="students.html?department=ECE" class="action-link" aria-label="View students in Electronics &amp; Communication">Students</a>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">ME</th>
-                <td>Mechanical Engineering</td>
-                <td>Dr. Suresh Verma</td>
-                <td>me.office@university.edu</td>
-                <td>4</td>
-                <td>158</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="courses.html?department=ME" class="action-link" aria-label="View courses in Mechanical Engineering">Courses</a>
-                  <a href="students.html?department=ME" class="action-link" aria-label="View students in Mechanical Engineering">Students</a>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">CE</th>
-                <td>Civil Engineering</td>
-                <td>Prof. Nandini Joshi</td>
-                <td>ce.office@university.edu</td>
-                <td>3</td>
-                <td>110</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="courses.html?department=CE" class="action-link" aria-label="View courses in Civil Engineering">Courses</a>
-                  <a href="students.html?department=CE" class="action-link" aria-label="View students in Civil Engineering">Students</a>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">MBA</th>
-                <td>Business Administration</td>
-                <td>Dr. Siddharth Kapoor</td>
-                <td>mba.office@university.edu</td>
-                <td>3</td>
-                <td>85</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="courses.html?department=MBA" class="action-link" aria-label="View courses in Business Administration">Courses</a>
-                  <a href="students.html?department=MBA" class="action-link" aria-label="View students in Business Administration">Students</a>
+              <tr class="empty-table-row">
+                <td colspan="8">
+                  <div class="empty-state">
+                    <span class="empty-state-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                    </span>
+                    <p class="empty-state-title">No departments available.</p>
+                    <p class="empty-state-description">
+                      Academic department records will appear here once added and connected to the backend database.
+                    </p>
+                    <div class="empty-state-actions">
+                      <a href="#add-department-section" class="btn btn-primary btn-sm">Add Department</a>
+                    </div>
+                  </div>
                 </td>
               </tr>
             </tbody>
@@ -418,9 +360,11 @@
         </div>
       </section>
 
-      <!-- Add Department Placeholder Form -->
+      <!-- Add Department Form -->
       <section id="add-department-section" class="form-section" aria-labelledby="add-dept-heading">
         <h2 id="add-dept-heading" class="section-title">Add New Department</h2>
+
+        <div id="department-form-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
 
         <form id="department-form" class="entity-form" action="departments.html" method="POST">
           <fieldset class="form-fieldset">
@@ -436,7 +380,7 @@
                   autocorrect="off"
                   autocapitalize="characters"
                   spellcheck="false"
-                  placeholder="e.g., AI-DS"
+                  placeholder="Enter department code"
                   required
                 >
               </div>
@@ -447,7 +391,7 @@
                   type="text"
                   id="department-name"
                   name="department_name"
-                  placeholder="e.g., Artificial Intelligence &amp; Data Science"
+                  placeholder="Enter department name"
                   required
                 >
               </div>
@@ -473,7 +417,7 @@
                   inputmode="email"
                   autocomplete="email"
                   spellcheck="false"
-                  placeholder="dept.office@university.edu"
+                  placeholder="Enter office email address"
                   required
                 >
               </div>

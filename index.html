@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="frontend/css/tables.css">
   <link rel="stylesheet" href="frontend/css/reports.css">
   <link rel="stylesheet" href="frontend/css/responsive.css">
+  <script src="frontend/js/validators.js" defer></script>
   <script src="frontend/js/main.js" defer></script>
 </head>
 <body id="page-dashboard" class="app-body">
@@ -82,22 +83,17 @@
             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
           </svg>
-          <span class="utility-dot" aria-hidden="true"></span>
         </button>
 
         <div id="notifications-popover" popover="auto" class="dropdown-panel" aria-label="Notifications panel">
           <div class="dropdown-header">
             <span class="dropdown-title">System Notifications</span>
-            <span class="dropdown-subtitle">Academic administration overview</span>
+            <span class="dropdown-subtitle">Activity updates</span>
           </div>
           <ul class="dropdown-list">
             <li class="dropdown-notice-item">
-              Academic cycle 2026 enrollment directory prepared.
-              <span class="dropdown-notice-meta">Directory Status &bull; Demo Data</span>
-            </li>
-            <li class="dropdown-notice-item">
-              6 active academic departments synced across student records.
-              <span class="dropdown-notice-meta">Departments &bull; Verified</span>
+              No notifications yet.
+              <span class="dropdown-notice-meta">System notifications will appear once backend integration is connected.</span>
             </li>
           </ul>
         </div>
@@ -109,16 +105,21 @@
           popovertarget="profile-menu-popover"
           aria-controls="profile-menu-popover"
           aria-expanded="false"
-          aria-label="Administrator account menu"
+          aria-label="Account session menu"
         >
-          <span class="profile-avatar" aria-hidden="true">AD</span>
-          <span class="profile-name">Admin</span>
+          <span class="profile-avatar" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <span class="profile-name">Account</span>
         </button>
 
         <div id="profile-menu-popover" popover="auto" class="dropdown-panel" aria-label="Account menu">
           <div class="dropdown-header">
-            <span class="dropdown-title">Academic Administrator</span>
-            <span class="dropdown-subtitle">admin@university.edu (Demo)</span>
+            <span class="dropdown-title">Account Session</span>
+            <span class="dropdown-subtitle">Not signed in (backend required)</span>
           </div>
           <ul class="dropdown-list">
             <li><a href="pages/login.html" class="dropdown-item">Admin Sign In</a></li>
@@ -293,45 +294,45 @@
         </div>
       </section>
 
-      <!-- Student Statistics Placeholders -->
+      <!-- Student Statistics Empty Placeholders (Awaiting Backend Data) -->
       <section id="student-statistics" class="stats-section" aria-labelledby="stats-heading">
         <h2 id="stats-heading" class="section-title">Student Statistics</h2>
 
         <div id="stats-grid" class="stats-grid">
           <article id="stat-total-students" class="stat-card">
             <h3 class="stat-label">Total Students</h3>
-            <p class="stat-value" data-stat="total-students">1,248</p>
-            <p class="stat-meta">Registered across all academic terms</p>
+            <p class="stat-value stat-value--empty" data-stat="total-students">No data available yet</p>
+            <p class="stat-meta">Metrics will update once backend records are connected</p>
           </article>
 
           <article id="stat-active-students" class="stat-card">
             <h3 class="stat-label">Active Students</h3>
-            <p class="stat-value" data-stat="active-students">1,142</p>
-            <p class="stat-meta">Currently enrolled for the active semester</p>
+            <p class="stat-value stat-value--empty" data-stat="active-students">No data available yet</p>
+            <p class="stat-meta">Active semester counts require backend integration</p>
           </article>
 
           <article id="stat-total-departments" class="stat-card">
             <h3 class="stat-label">Departments</h3>
-            <p class="stat-value" data-stat="total-departments">6</p>
-            <p class="stat-meta">Academic and engineering divisions</p>
+            <p class="stat-value stat-value--empty" data-stat="total-departments">No data available yet</p>
+            <p class="stat-meta">Department totals will load from database records</p>
           </article>
 
           <article id="stat-active-courses" class="stat-card">
             <h3 class="stat-label">Active Courses</h3>
-            <p class="stat-value" data-stat="active-courses">24</p>
-            <p class="stat-meta">Undergraduate and postgraduate programs</p>
+            <p class="stat-value stat-value--empty" data-stat="active-courses">No data available yet</p>
+            <p class="stat-meta">Course counts will populate when programs are added</p>
           </article>
 
           <article id="stat-new-admissions" class="stat-card">
             <h3 class="stat-label">New Admissions</h3>
-            <p class="stat-value" data-stat="new-admissions">184</p>
-            <p class="stat-meta">Admitted during current academic cycle</p>
+            <p class="stat-value stat-value--empty" data-stat="new-admissions">No data available yet</p>
+            <p class="stat-meta">Cycle admissions appear once records are stored</p>
           </article>
 
           <article id="stat-inactive-students" class="stat-card">
             <h3 class="stat-label">Inactive / On Leave</h3>
-            <p class="stat-value" data-stat="inactive-students">106</p>
-            <p class="stat-meta">Pending re-enrollment or graduated</p>
+            <p class="stat-value stat-value--empty" data-stat="inactive-students">No data available yet</p>
+            <p class="stat-meta">Enrollment status counts await backend data</p>
           </article>
         </div>
       </section>
@@ -346,7 +347,7 @@
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="recent-students-caption">
           <table id="recent-students-table" class="data-table">
             <caption id="recent-students-caption">
-              Recently registered and updated student records (placeholder data)
+              Recently registered and updated student records
             </caption>
             <thead>
               <tr>
@@ -361,74 +362,20 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">STU-1001</th>
-                <td>REG-2026-0101</td>
-                <td>Aarav Sharma</td>
-                <td>aarav.sharma@university.edu</td>
-                <td>Computer Science &amp; Engineering</td>
-                <td>B.Tech Computer Science</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="pages/edit-student.html?id=STU-1001&amp;mode=view" class="action-link action-view" aria-label="View Aarav Sharma">View</a>
-                  <a href="pages/edit-student.html?id=STU-1001" class="action-link action-edit" aria-label="Edit Aarav Sharma">Edit</a>
-                  <button type="button" class="action-btn action-delete" data-student-id="STU-1001" aria-label="Delete Aarav Sharma">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">STU-1002</th>
-                <td>REG-2026-0102</td>
-                <td>Priya Nair</td>
-                <td>priya.nair@university.edu</td>
-                <td>Information Technology</td>
-                <td>B.Sc Information Technology</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="pages/edit-student.html?id=STU-1002&amp;mode=view" class="action-link action-view" aria-label="View Priya Nair">View</a>
-                  <a href="pages/edit-student.html?id=STU-1002" class="action-link action-edit" aria-label="Edit Priya Nair">Edit</a>
-                  <button type="button" class="action-btn action-delete" data-student-id="STU-1002" aria-label="Delete Priya Nair">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">STU-1003</th>
-                <td>REG-2026-0103</td>
-                <td>Rohan Deshmukh</td>
-                <td>rohan.deshmukh@university.edu</td>
-                <td>Electronics &amp; Communication</td>
-                <td>B.Tech Electronics</td>
-                <td><span class="badge badge-dot badge-leave">On Leave</span></td>
-                <td class="actions-cell">
-                  <a href="pages/edit-student.html?id=STU-1003&amp;mode=view" class="action-link action-view" aria-label="View Rohan Deshmukh">View</a>
-                  <a href="pages/edit-student.html?id=STU-1003" class="action-link action-edit" aria-label="Edit Rohan Deshmukh">Edit</a>
-                  <button type="button" class="action-btn action-delete" data-student-id="STU-1003" aria-label="Delete Rohan Deshmukh">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">STU-1004</th>
-                <td>REG-2026-0104</td>
-                <td>Ananya Iyer</td>
-                <td>ananya.iyer@university.edu</td>
-                <td>Computer Science &amp; Engineering</td>
-                <td>M.Tech Data Science</td>
-                <td><span class="badge badge-dot badge-active">Active</span></td>
-                <td class="actions-cell">
-                  <a href="pages/edit-student.html?id=STU-1004&amp;mode=view" class="action-link action-view" aria-label="View Ananya Iyer">View</a>
-                  <a href="pages/edit-student.html?id=STU-1004" class="action-link action-edit" aria-label="Edit Ananya Iyer">Edit</a>
-                  <button type="button" class="action-btn action-delete" data-student-id="STU-1004" aria-label="Delete Ananya Iyer">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">STU-1005</th>
-                <td>REG-2026-0105</td>
-                <td>Vikram Malhotra</td>
-                <td>vikram.malhotra@university.edu</td>
-                <td>Business Administration</td>
-                <td>MBA Technology Management</td>
-                <td><span class="badge badge-dot badge-inactive">Inactive</span></td>
-                <td class="actions-cell">
-                  <a href="pages/edit-student.html?id=STU-1005&amp;mode=view" class="action-link action-view" aria-label="View Vikram Malhotra">View</a>
-                  <a href="pages/edit-student.html?id=STU-1005" class="action-link action-edit" aria-label="Edit Vikram Malhotra">Edit</a>
-                  <button type="button" class="action-btn action-delete" data-student-id="STU-1005" aria-label="Delete Vikram Malhotra">Delete</button>
+              <tr class="empty-table-row">
+                <td colspan="8">
+                  <div class="empty-state">
+                    <span class="empty-state-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <p class="empty-state-title">No students found.</p>
+                    <p class="empty-state-description">
+                      Recent student records will appear here once added and connected to the backend database.
+                    </p>
+                    <div class="empty-state-actions">
+                      <a href="pages/add-student.html" class="btn btn-primary btn-sm">Add New Student</a>
+                    </div>
+                  </div>
                 </td>
               </tr>
             </tbody>
@@ -436,32 +383,23 @@
         </div>
       </section>
 
-      <!-- Academic Summary & Distribution Overview -->
+      <!-- Academic Summary & Distribution Empty States -->
       <div class="dashboard-grid">
         <section id="department-summary" class="summary-section" aria-labelledby="summary-heading">
           <div class="section-header">
             <h2 id="summary-heading" class="section-title">Enrollment Summary by Department</h2>
             <a href="pages/departments.html" class="section-link">Departments</a>
           </div>
-          <dl id="department-summary-list" class="summary-list">
-            <dt>Computer Science &amp; Engineering</dt>
-            <dd>420 students enrolled</dd>
-
-            <dt>Information Technology</dt>
-            <dd>265 students enrolled</dd>
-
-            <dt>Electronics &amp; Communication</dt>
-            <dd>210 students enrolled</dd>
-
-            <dt>Mechanical Engineering</dt>
-            <dd>158 students enrolled</dd>
-
-            <dt>Civil Engineering</dt>
-            <dd>110 students enrolled</dd>
-
-            <dt>Business Administration</dt>
-            <dd>85 students enrolled</dd>
-          </dl>
+          <dl id="department-summary-list" class="summary-list" hidden></dl>
+          <div class="empty-state empty-state--compact">
+            <p class="empty-state-title">No data available yet.</p>
+            <p class="empty-state-description">
+              Department enrollment breakdowns will appear here once departments and students are loaded from the backend.
+            </p>
+            <div class="empty-state-actions">
+              <a href="pages/departments.html" class="btn btn-secondary btn-sm">Manage Departments</a>
+            </div>
+          </div>
         </section>
 
         <section id="status-distribution" class="analytics-card" aria-labelledby="distribution-heading">
@@ -469,35 +407,12 @@
             <h2 id="distribution-heading" class="section-title">Student Status Overview</h2>
             <a href="pages/students.html" class="section-link">Directory</a>
           </div>
-          <ul class="metric-bar-list">
-            <li class="metric-bar-item">
-              <div class="metric-bar-header">
-                <span class="metric-bar-label">Active Students</span>
-                <span class="metric-bar-value">1,142 (91.5%)</span>
-              </div>
-              <div class="metric-bar-track" aria-hidden="true">
-                <div class="metric-bar-fill metric-bar-fill--success" style="inline-size: 91.5%"></div>
-              </div>
-            </li>
-            <li class="metric-bar-item">
-              <div class="metric-bar-header">
-                <span class="metric-bar-label">On Leave / Pending</span>
-                <span class="metric-bar-value">62 (5.0%)</span>
-              </div>
-              <div class="metric-bar-track" aria-hidden="true">
-                <div class="metric-bar-fill metric-bar-fill--warning" style="inline-size: 5%"></div>
-              </div>
-            </li>
-            <li class="metric-bar-item">
-              <div class="metric-bar-header">
-                <span class="metric-bar-label">Inactive / Graduated</span>
-                <span class="metric-bar-value">44 (3.5%)</span>
-              </div>
-              <div class="metric-bar-track" aria-hidden="true">
-                <div class="metric-bar-fill" style="inline-size: 3.5%"></div>
-              </div>
-            </li>
-          </ul>
+          <div class="empty-state empty-state--compact">
+            <p class="empty-state-title">No data available yet.</p>
+            <p class="empty-state-description">
+              Status analytics will display automatically once live student records are connected.
+            </p>
+          </div>
         </section>
       </div>
     </main>

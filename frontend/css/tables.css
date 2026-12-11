@@ -175,6 +175,20 @@
     border-block-end: none;
   }
 
+  .data-table tbody tr.empty-table-row:hover {
+    --row-bg: var(--color-surface);
+  }
+
+  .data-table tbody tr.empty-table-row td {
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border-block-end: none;
+  }
+
+  .data-table tbody tr.empty-table-row .empty-state {
+    inline-size: 100%;
+  }
+
   /* Sticky Identifier Column */
   .data-table tbody th[scope="row"] {
     position: sticky;
@@ -407,6 +421,23 @@
 
     .data-table tbody td.actions-cell::before {
       inline-size: 100%;
+    }
+
+    .data-table tbody tr.empty-table-row {
+      border: none;
+      box-shadow: none;
+      background-color: transparent;
+    }
+
+    .data-table tbody tr.empty-table-row td {
+      display: block;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0;
+      border-block-end: none;
+    }
+
+    .data-table tbody tr.empty-table-row td::before {
+      content: none;
     }
   }
 

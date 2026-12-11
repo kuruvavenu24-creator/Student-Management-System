@@ -82,6 +82,13 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .stat-value--empty {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    letter-spacing: 0;
+  }
+
   .stat-meta {
     font-size: 0.8125rem;
     color: var(--color-text-secondary);
