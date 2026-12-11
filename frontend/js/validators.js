@@ -2,6 +2,7 @@
 
 (() => {
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const USERNAME_PATTERN = /^[A-Za-z0-9._-]{3,64}$/;
   const PHONE_PATTERN = /^\+?[0-9\s()-]{7,20}$/;
   const CODE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{1,31}$/;
 
@@ -20,6 +21,27 @@
    * @returns {boolean}
    */
   const isValidEmail = (value) => isRequired(value) && EMAIL_PATTERN.test(value.trim());
+
+  /**
+   * Validate an institutional username (3-64 letters, digits, dots, hyphens, underscores).
+   * @param {string} value
+   * @returns {boolean}
+   */
+  const isValidUsername = (value) => isRequired(value) && USERNAME_PATTERN.test(value.trim());
+
+  /**
+   * Validate a login identifier as either an email address or username.
+   * @param {string} value
+   * @returns {boolean}
+   */
+  const isValidEmailOrUsername = (value) => {
+    if (!isRequired(value)) {
+      return false;
+    }
+
+    const trimmed = value.trim();
+    return trimmed.includes('@') ? isValidEmail(trimmed) : isValidUsername(trimmed);
+  };
 
   /**
    * Validate a phone number format (7 to 20 digits/separators).
@@ -237,6 +259,8 @@
   window.SMSValidation = Object.freeze({
     isRequired,
     isValidEmail,
+    isValidUsername,
+    isValidEmailOrUsername,
     isValidPhone,
     isValidCode,
     isValidIntegerInRange,

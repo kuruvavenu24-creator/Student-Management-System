@@ -89,7 +89,7 @@
   }
 
   /* Visual required marker hidden from screen readers */
-  .form-group:has(> :is(input, select, textarea)[required]) > label::after {
+  .form-group:has(> :is(input, select, textarea)[required], > .password-input-wrap > input[required]) > label::after {
     content: " *";
     content: " *" / "";
     color: var(--color-danger);
@@ -144,6 +144,44 @@
     outline: 3px solid rgb(37 99 235 / 0.25);
     outline-offset: 0;
     border-color: var(--color-primary);
+  }
+
+  /* Password Input Wrapper & Visibility Toggle */
+  .password-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .form-group .password-input-wrap input:not([type="checkbox"], [type="radio"]) {
+    padding-inline-end: 4.75rem;
+  }
+
+  .password-toggle-btn {
+    position: absolute;
+    inset-inline-end: 0.35rem;
+    inset-block: 50%;
+    transform: translateY(-50%);
+    min-block-size: 36px;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .password-toggle-btn:hover {
+    background-color: var(--color-primary-subtle);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
   }
 
   /* Read-Only Primary Identifier (Edit Student) */

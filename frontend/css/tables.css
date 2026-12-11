@@ -132,8 +132,10 @@
     cursor: pointer;
   }
 
-  .sort-btn:hover {
+  .sort-btn:hover,
+  .sort-btn:focus-visible {
     color: var(--color-primary);
+    border-radius: var(--radius-sm);
   }
 
   .sort-indicator {

@@ -1,221 +1,108 @@
 'use strict';
 
 (() => {
-  /**
-   * Architectural boundary marker: all CRUD, auth, and lookup operations remain
-   * disconnected until a backend API (e.g., Node.js/Express/MySQL) is added.
-   */
-  const BACKEND_STATUS = Object.freeze({
-    connected: false,
-    mode: 'pure-frontend',
-  });
+  const dom = window.SMSDom;
+  const config = window.SMSConfig;
+  const dataService = window.SMSDataService;
+  const validation = window.SMSValidation;
 
-  const PAGE_REGISTRY = Object.freeze({
-    'page-dashboard': Object.freeze({
-      key: 'dashboard',
-      id: 'page-dashboard',
-      label: 'Admin Dashboard',
-    }),
-    'page-students': Object.freeze({
-      key: 'students',
-      id: 'page-students',
-      label: 'Student Directory',
-    }),
-    'page-add-student': Object.freeze({
-      key: 'addStudent',
-      id: 'page-add-student',
-      label: 'Add New Student',
-    }),
-    'page-edit-student': Object.freeze({
-      key: 'editStudent',
-      id: 'page-edit-student',
-      label: 'Edit Student Record',
-    }),
-    'page-departments': Object.freeze({
-      key: 'departments',
-      id: 'page-departments',
-      label: 'Academic Departments',
-    }),
-    'page-courses': Object.freeze({
-      key: 'courses',
-      id: 'page-courses',
-      label: 'Courses & Academic Programs',
-    }),
-    'page-login': Object.freeze({
-      key: 'login',
-      id: 'page-login',
-      label: 'Admin Sign In',
-    }),
-    'page-forgot-password': Object.freeze({
-      key: 'forgotPassword',
-      id: 'page-forgot-password',
-      label: 'Forgot Password',
-    }),
-    'page-reset-password': Object.freeze({
-      key: 'resetPassword',
-      id: 'page-reset-password',
-      label: 'Reset Password',
-    }),
-  });
+  if (!dom || !config || !dataService || !validation) {
+    console.error('[SMS] Required core modules failed to load before main.js.');
+    return;
+  }
 
-  const PATH_TO_PAGE_ID = Object.freeze({
-    'index.html': 'page-dashboard',
-    'students.html': 'page-students',
-    'add-student.html': 'page-add-student',
-    'edit-student.html': 'page-edit-student',
-    'departments.html': 'page-departments',
-    'courses.html': 'page-courses',
-    'login.html': 'page-login',
-    'forgot-password.html': 'page-forgot-password',
-    'reset-password.html': 'page-reset-password',
-  });
-
-  const registeredListeners = new WeakMap();
   let isAppInitialized = false;
-
-  const elementExists = (target) =>
-    target instanceof Element || target instanceof Document || target instanceof Window;
-
-  const selectOne = (selector, root = document) => {
-    if (typeof selector !== 'string' || selector.trim() === '' || !root?.querySelector) {
-      return null;
-    }
-
-    try {
-      return root.querySelector(selector);
-    } catch (error) {
-      console.error(`[SMS] Invalid CSS selector "${selector}":`, error);
-      return null;
-    }
-  };
-
-  const selectAll = (selector, root = document) => {
-    if (typeof selector !== 'string' || selector.trim() === '' || !root?.querySelectorAll) {
-      return [];
-    }
-
-    try {
-      return Array.from(root.querySelectorAll(selector));
-    } catch (error) {
-      console.error(`[SMS] Invalid CSS selector "${selector}":`, error);
-      return [];
-    }
-  };
-
-  const onEvent = (target, eventType, handler, options) => {
-    if (!elementExists(target) || typeof eventType !== 'string' || eventType.trim() === '') {
-      return false;
-    }
-
-    if (typeof handler !== 'function') {
-      console.warn(`[SMS] Expected a function handler for "${eventType}" event.`);
-      return false;
-    }
-
-    let eventMap = registeredListeners.get(target);
-    if (!eventMap) {
-      eventMap = new Map();
-      registeredListeners.set(target, eventMap);
-    }
-
-    let handlers = eventMap.get(eventType);
-    if (!handlers) {
-      handlers = new WeakSet();
-      eventMap.set(eventType, handlers);
-    }
-
-    if (handlers.has(handler)) {
-      return false;
-    }
-
-    target.addEventListener(eventType, handler, options);
-    handlers.add(handler);
-    return true;
-  };
 
   const detectCurrentPage = () => {
     const bodyId = document.body?.id ?? '';
-    if (Object.hasOwn(PAGE_REGISTRY, bodyId)) {
-      return PAGE_REGISTRY[bodyId];
+    if (Object.hasOwn(config.PAGE_REGISTRY, bodyId)) {
+      return config.PAGE_REGISTRY[bodyId];
     }
 
     const fileName = window.location.pathname.split('/').pop() || 'index.html';
-    const fallbackId = Object.hasOwn(PATH_TO_PAGE_ID, fileName) ? PATH_TO_PAGE_ID[fileName] : '';
-    return Object.hasOwn(PAGE_REGISTRY, fallbackId) ? PAGE_REGISTRY[fallbackId] : null;
+    const fallbackId = Object.hasOwn(config.PATH_TO_PAGE_ID, fileName)
+      ? config.PATH_TO_PAGE_ID[fileName]
+      : '';
+
+    return Object.hasOwn(config.PAGE_REGISTRY, fallbackId)
+      ? config.PAGE_REGISTRY[fallbackId]
+      : null;
   };
 
-  const getValidator = () => window.SMSValidation ?? null;
-
   /**
-   * Bind clear-on-input feedback cleanup to controls in a form.
+   * Bind live error clearing on input/change events across a form.
    * @param {HTMLFormElement} form
    * @param {Element | null} alertEl
    */
   const bindLiveErrorClear = (form, alertEl) => {
-    const v = getValidator();
-    if (!v || !(form instanceof HTMLFormElement)) {
-      return;
-    }
+    const controls = dom.selectAll('input, select, textarea', form);
 
-    const controls = selectAll('input, select, textarea', form);
     for (const control of controls) {
       const clearHandler = () => {
         if (control.getAttribute('type') === 'radio' && control.getAttribute('name')) {
-          const groupRadios = selectAll(`input[type="radio"][name="${control.getAttribute('name')}"]`, form);
+          const groupRadios = dom.selectAll(
+            `input[type="radio"][name="${control.getAttribute('name')}"]`,
+            form
+          );
           for (const radio of groupRadios) {
-            v.clearFieldError(radio);
+            validation.clearFieldError(radio);
           }
         } else {
-          v.clearFieldError(control);
+          validation.clearFieldError(control);
         }
 
         if (alertEl?.classList.contains('form-alert--error')) {
-          v.setFormAlert(alertEl, '', '');
+          validation.setFormAlert(alertEl, '', '');
         }
       };
 
-      onEvent(control, 'input', clearHandler);
-      onEvent(control, 'change', clearHandler);
+      dom.onEvent(control, 'input', clearHandler);
+      dom.onEvent(control, 'change', clearHandler);
     }
   };
 
   /**
-   * Shared validation binder for HTML5 forms awaiting backend API integration.
-   * Prevents unimplemented POST submissions and reports honest status feedback.
+   * Shared HTML5 + JS validation binder that stops unimplemented form submissions
+   * and delegates to the backend service adapter for honest status messaging.
+   * @param {string} formSelector
+   * @param {string} alertSelector
+   * @param {(form: HTMLFormElement) => Array} buildRules
+   * @param {() => { ok: boolean, message: string }} serviceAction
    */
-  const bindValidatedForm = (formId, alertId, buildRules, backendNotice) => {
-    const form = selectOne(formId);
-    const alertEl = selectOne(alertId);
-    const v = getValidator();
+  const bindValidatedForm = (formSelector, alertSelector, buildRules, serviceAction) => {
+    const form = dom.selectOne(formSelector);
+    const alertEl = dom.selectOne(alertSelector);
 
-    if (!elementExists(form) || !v) {
+    if (!dom.elementExists(form)) {
       return null;
     }
 
     form.setAttribute('novalidate', '');
     bindLiveErrorClear(form, alertEl);
 
-    onEvent(form, 'submit', (event) => {
+    dom.onEvent(form, 'submit', (event) => {
       event.preventDefault();
 
-      const { valid, firstInvalidControl } = v.validateRules(buildRules(form, v));
-
+      const { valid, firstInvalidControl } = validation.validateRules(buildRules(form));
       if (!valid) {
-        v.setFormAlert(alertEl, 'error', 'Please correct the highlighted validation errors before continuing.');
+        validation.setFormAlert(
+          alertEl,
+          'error',
+          'Please correct the highlighted validation errors before continuing.'
+        );
         if (firstInvalidControl && typeof firstInvalidControl.focus === 'function') {
           firstInvalidControl.focus();
         }
         return;
       }
 
-      if (!BACKEND_STATUS.connected) {
-        v.setFormAlert(alertEl, 'info', backendNotice);
-      }
+      const result = serviceAction();
+      validation.setFormAlert(alertEl, result.ok ? 'success' : 'info', result.message);
     });
 
-    onEvent(form, 'reset', () => {
+    dom.onEvent(form, 'reset', () => {
       window.requestAnimationFrame(() => {
-        v.clearFormFeedback(form, alertEl);
+        validation.clearFormFeedback(form, alertEl);
       });
     });
 
@@ -223,94 +110,40 @@
   };
 
   /**
-   * Responsive mobile sidebar drawer toggle & keyboard/Escape handling.
+   * Bind sortable table column buttons so they remain interactive and provide
+   * honest feedback while backend data is unconnected.
+   * @param {string} tableSelector
+   * @param {string} alertSelector
+   * @param {string} resourceKey
    */
-  const initResponsiveDrawer = () => {
-    const toggleBtn = selectOne('#mobile-nav-toggle');
-    const closeBtn = selectOne('#sidebar-close-btn');
-    const sidebar = selectOne('#sidebar');
-    const backdrop = selectOne('#sidebar-backdrop');
+  const bindSortableTableHeaders = (tableSelector, alertSelector, resourceKey) => {
+    const table = dom.selectOne(tableSelector);
+    const alertEl = dom.selectOne(alertSelector);
 
-    if (!elementExists(toggleBtn) || !elementExists(sidebar)) {
+    if (!dom.elementExists(table)) {
       return;
     }
 
-    const drawerMedia = window.matchMedia('(max-width: 1024px)');
-
-    const setDrawerState = (isOpen, restoreFocus = false) => {
-      sidebar.classList.toggle('is-open', isOpen);
-      if (elementExists(backdrop)) {
-        backdrop.classList.toggle('is-visible', isOpen);
-      }
-      toggleBtn.setAttribute('aria-expanded', String(isOpen));
-
-      if (isOpen && elementExists(closeBtn) && typeof closeBtn.focus === 'function') {
-        closeBtn.focus();
-      } else if (!isOpen && restoreFocus && typeof toggleBtn.focus === 'function') {
-        toggleBtn.focus();
-      }
-    };
-
-    onEvent(toggleBtn, 'click', () => {
-      setDrawerState(!sidebar.classList.contains('is-open'), false);
-    });
-
-    if (elementExists(closeBtn)) {
-      onEvent(closeBtn, 'click', () => setDrawerState(false, true));
-    }
-
-    if (elementExists(backdrop)) {
-      onEvent(backdrop, 'click', () => setDrawerState(false, true));
-    }
-
-    onEvent(document, 'keydown', (event) => {
-      if (event.key === 'Escape' && sidebar.classList.contains('is-open')) {
-        setDrawerState(false, true);
-      }
-    });
-
-    const handleViewportChange = (event) => {
-      if (!event.matches && sidebar.classList.contains('is-open')) {
-        setDrawerState(false, false);
-      }
-    };
-
-    if (typeof drawerMedia.addEventListener === 'function') {
-      onEvent(drawerMedia, 'change', handleViewportChange);
-    }
-  };
-
-  /**
-   * Synchronize aria-expanded on topbar popover triggers.
-   */
-  const initPopoverTriggerAria = () => {
-    const triggers = selectAll('[popovertarget]');
-
-    for (const trigger of triggers) {
-      const targetId = trigger.getAttribute('popovertarget');
-      if (!targetId) {
-        continue;
-      }
-
-      const panel = document.getElementById(targetId);
-      if (!elementExists(panel)) {
-        continue;
-      }
-
-      onEvent(panel, 'toggle', (event) => {
-        trigger.setAttribute('aria-expanded', String(event.newState === 'open'));
+    const sortButtons = dom.selectAll('.sort-btn', table);
+    for (const button of sortButtons) {
+      dom.onEvent(button, 'click', () => {
+        const columnLabel = button.dataset.sortLabel || button.textContent?.trim() || 'column';
+        const result = dataService.sortTable(resourceKey);
+        const notice = `Cannot sort by ${columnLabel}: ${result.message}`;
+        validation.setFormAlert(alertEl, 'info', notice);
       });
     }
   };
 
   /**
-   * Global search header bar: requires non-empty input or redirects to students filter.
+   * Synchronize global search header bar behavior across workspace pages.
+   * @param {string} currentPageKey
    */
   const initGlobalSearch = (currentPageKey) => {
-    const globalSearchForm = selectOne('#global-search-form');
-    const globalSearchInput = selectOne('#global-search-input');
+    const globalSearchForm = dom.selectOne('#global-search-form');
+    const globalSearchInput = dom.selectOne('#global-search-input');
 
-    if (!elementExists(globalSearchForm) || !elementExists(globalSearchInput)) {
+    if (!dom.elementExists(globalSearchForm) || !dom.elementExists(globalSearchInput)) {
       return;
     }
 
@@ -320,7 +153,7 @@
       globalSearchInput.value = queryParam;
     }
 
-    onEvent(globalSearchForm, 'submit', (event) => {
+    dom.onEvent(globalSearchForm, 'submit', (event) => {
       const term = globalSearchInput.value.trim();
 
       if (!term) {
@@ -331,48 +164,45 @@
 
       if (currentPageKey === 'students') {
         event.preventDefault();
-        const directorySearch = selectOne('#student-search');
-        const filterAlert = selectOne('#student-filter-alert');
-        const v = getValidator();
+        const directorySearch = dom.selectOne('#student-search');
+        const filterAlert = dom.selectOne('#student-filter-alert');
 
-        if (elementExists(directorySearch)) {
+        if (dom.elementExists(directorySearch)) {
           directorySearch.value = term;
         }
-        if (v && elementExists(filterAlert)) {
-          v.setFormAlert(
-            filterAlert,
-            'info',
-            `No student records are loaded yet for "${term}". Search filtering activates once backend data is connected.`
-          );
-        }
+        validation.setFormAlert(
+          filterAlert,
+          'info',
+          `No student records are loaded yet for "${term}". Search filtering activates once backend data is connected.`
+        );
       }
     });
   };
 
-  const buildStudentRules = (prefix, form, v) => {
-    const studentId = selectOne(`#${prefix}student-id`, form);
-    const regNo = selectOne(`#${prefix}registration-number`, form);
-    const fullName = selectOne(`#${prefix}full-name`, form);
-    const dob = selectOne(`#${prefix}date-of-birth`, form);
-    const genderPrimary = selectOne(`#${prefix}gender-male`, form);
-    const checkedGender = selectOne('input[name="gender"]:checked', form);
-    const email = selectOne(`#${prefix}email-address`, form);
-    const phone = selectOne(`#${prefix}phone-number`, form);
-    const address = selectOne(`#${prefix}address`, form);
-    const department = selectOne(`#${prefix}department`, form);
-    const course = selectOne(`#${prefix}course`, form);
-    const admissionDate = selectOne(`#${prefix}admission-date`, form);
-    const status = selectOne(`#${prefix}student-status`, form);
+  const buildStudentRules = (prefix, form) => {
+    const studentId = dom.selectOne(`#${prefix}student-id`, form);
+    const regNo = dom.selectOne(`#${prefix}registration-number`, form);
+    const fullName = dom.selectOne(`#${prefix}full-name`, form);
+    const dob = dom.selectOne(`#${prefix}date-of-birth`, form);
+    const genderPrimary = dom.selectOne(`#${prefix}gender-male`, form);
+    const checkedGender = dom.selectOne('input[name="gender"]:checked', form);
+    const email = dom.selectOne(`#${prefix}email-address`, form);
+    const phone = dom.selectOne(`#${prefix}phone-number`, form);
+    const address = dom.selectOne(`#${prefix}address`, form);
+    const department = dom.selectOne(`#${prefix}department`, form);
+    const course = dom.selectOne(`#${prefix}course`, form);
+    const admissionDate = dom.selectOne(`#${prefix}admission-date`, form);
+    const status = dom.selectOne(`#${prefix}student-status`, form);
 
     return [
       {
         control: studentId,
         validate: () => {
-          if (studentId?.hasAttribute('readonly') && !v.isRequired(studentId.value)) {
+          if (studentId?.hasAttribute('readonly') && !validation.isRequired(studentId.value)) {
             return 'A student record must be loaded from the backend before editing.';
           }
-          if (!v.isRequired(studentId?.value)) return 'Student ID is required.';
-          return v.isValidCode(studentId.value)
+          if (!validation.isRequired(studentId?.value)) return 'Student ID is required.';
+          return validation.isValidCode(studentId.value)
             ? ''
             : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
         },
@@ -380,8 +210,8 @@
       {
         control: regNo,
         validate: () => {
-          if (!v.isRequired(regNo?.value)) return 'Registration Number is required.';
-          return v.isValidCode(regNo.value)
+          if (!validation.isRequired(regNo?.value)) return 'Registration Number is required.';
+          return validation.isValidCode(regNo.value)
             ? ''
             : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
         },
@@ -389,15 +219,15 @@
       {
         control: fullName,
         validate: () => {
-          if (!v.isRequired(fullName?.value)) return 'Full Name is required.';
+          if (!validation.isRequired(fullName?.value)) return 'Full Name is required.';
           return fullName.value.trim().length >= 2 ? '' : 'Full Name must be at least 2 characters.';
         },
       },
       {
         control: dob,
         validate: () => {
-          if (!v.isRequired(dob?.value)) return 'Date of Birth is required.';
-          return v.isValidDateString(dob.value) ? '' : 'Enter a valid Date of Birth.';
+          if (!validation.isRequired(dob?.value)) return 'Date of Birth is required.';
+          return validation.isValidDateString(dob.value) ? '' : 'Enter a valid Date of Birth.';
         },
       },
       {
@@ -407,22 +237,26 @@
       {
         control: email,
         validate: () => {
-          if (!v.isRequired(email?.value)) return 'Email Address is required.';
-          return v.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
+          if (!validation.isRequired(email?.value)) return 'Email Address is required.';
+          return validation.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
         },
       },
       {
         control: phone,
         validate: () => {
-          if (!v.isRequired(phone?.value)) return 'Phone Number is required.';
-          return v.isValidPhone(phone.value) ? '' : 'Enter a valid phone number (7–15 digits).';
+          if (!validation.isRequired(phone?.value)) return 'Phone Number is required.';
+          return validation.isValidPhone(phone.value)
+            ? ''
+            : 'Enter a valid phone number (7–15 digits).';
         },
       },
       {
         control: address,
         validate: () => {
-          if (!v.isRequired(address?.value)) return 'Address is required.';
-          return address.value.trim().length >= 5 ? '' : 'Enter a complete residential address.';
+          if (!validation.isRequired(address?.value)) return 'Address is required.';
+          return address.value.trim().length >= 5
+            ? ''
+            : 'Enter a complete residential address.';
         },
       },
       {
@@ -431,7 +265,7 @@
           if (department && department.options.length <= 1) {
             return 'Department options will populate once backend data is connected.';
           }
-          return v.isRequired(department?.value) ? '' : 'Please select a department.';
+          return validation.isRequired(department?.value) ? '' : 'Please select a department.';
         },
       },
       {
@@ -440,15 +274,17 @@
           if (course && course.options.length <= 1) {
             return 'Course options will populate once backend data is connected.';
           }
-          return v.isRequired(course?.value) ? '' : 'Please select a course.';
+          return validation.isRequired(course?.value) ? '' : 'Please select a course.';
         },
       },
       {
         control: admissionDate,
         validate: () => {
-          if (!v.isRequired(admissionDate?.value)) return 'Admission Date is required.';
-          if (!v.isValidDateString(admissionDate.value)) return 'Enter a valid Admission Date.';
-          if (v.isValidDateString(dob?.value) && admissionDate.value <= dob.value) {
+          if (!validation.isRequired(admissionDate?.value)) return 'Admission Date is required.';
+          if (!validation.isValidDateString(admissionDate.value)) {
+            return 'Enter a valid Admission Date.';
+          }
+          if (validation.isValidDateString(dob?.value) && admissionDate.value <= dob.value) {
             return 'Admission Date must be later than Date of Birth.';
           }
           return '';
@@ -456,61 +292,56 @@
       },
       {
         control: status,
-        validate: () => (v.isRequired(status?.value) ? '' : 'Please select a student status.'),
+        validate: () => (validation.isRequired(status?.value) ? '' : 'Please select a student status.'),
       },
     ];
   };
 
   const initDashboardPage = () => {
-    const statsCards = selectAll('#stats-grid .stat-card');
-    const recentStudentsTable = selectOne('#recent-students-table');
+    const statsCards = dom.selectAll('#stats-grid .stat-card');
+    const recentStudentsTable = dom.selectOne('#recent-students-table');
 
-    if (statsCards.length === 0 || !elementExists(recentStudentsTable)) {
+    if (statsCards.length === 0 || !dom.elementExists(recentStudentsTable)) {
       console.warn('[SMS] Dashboard containers were not found.');
+      return;
     }
+
+    bindSortableTableHeaders('#recent-students-table', '#recent-students-alert', 'students');
   };
 
   const initStudentsPage = () => {
-    const searchForm = selectOne('#student-search-form');
-    const studentsTable = selectOne('#students-table');
-    const filterAlert = selectOne('#student-filter-alert');
-    const searchInput = selectOne('#student-search');
-    const v = getValidator();
+    const searchForm = dom.selectOne('#student-search-form');
+    const studentsTable = dom.selectOne('#students-table');
+    const filterAlert = dom.selectOne('#student-filter-alert');
+    const searchInput = dom.selectOne('#student-search');
 
-    if (!elementExists(searchForm) || !elementExists(studentsTable)) {
+    if (!dom.elementExists(searchForm) || !dom.elementExists(studentsTable)) {
       console.warn('[SMS] Student directory sections were not found.');
       return;
     }
 
+    bindSortableTableHeaders('#students-table', '#student-filter-alert', 'students');
+
     const params = new URLSearchParams(window.location.search);
     const queryParam = params.get('q');
-    if (queryParam && elementExists(searchInput)) {
+    if (queryParam && dom.elementExists(searchInput)) {
       searchInput.value = queryParam;
-      if (v) {
-        v.setFormAlert(
-          filterAlert,
-          'info',
-          `No student records are loaded yet for "${queryParam}". Search filtering activates once backend data is connected.`
-        );
-      }
+      validation.setFormAlert(
+        filterAlert,
+        'info',
+        `No student records are loaded yet for "${queryParam}". Search filtering activates once backend data is connected.`
+      );
     }
 
-    onEvent(searchForm, 'submit', (event) => {
+    dom.onEvent(searchForm, 'submit', (event) => {
       event.preventDefault();
-      if (v) {
-        v.setFormAlert(
-          filterAlert,
-          'info',
-          'No student records are available yet. Search and filter queries require a connected backend database.'
-        );
-      }
+      const result = dataService.filterStudents();
+      validation.setFormAlert(filterAlert, 'info', result.message);
     });
 
-    onEvent(searchForm, 'reset', () => {
+    dom.onEvent(searchForm, 'reset', () => {
       window.requestAnimationFrame(() => {
-        if (v) {
-          v.clearFormFeedback(searchForm, filterAlert);
-        }
+        validation.clearFormFeedback(searchForm, filterAlert);
       });
     });
   };
@@ -519,8 +350,8 @@
     const bound = bindValidatedForm(
       '#add-student-form',
       '#add-student-alert',
-      (form, v) => buildStudentRules('', form, v),
-      'Frontend validation passed. Backend integration is not yet connected, so no student record was saved.'
+      (form) => buildStudentRules('', form),
+      dataService.createStudent
     );
 
     if (!bound) {
@@ -528,12 +359,11 @@
       return;
     }
 
-    const studentIdInput = selectOne('#student-id');
-    onEvent(bound.form, 'reset', () => {
+    const studentIdInput = dom.selectOne('#student-id');
+    dom.onEvent(bound.form, 'reset', () => {
       window.requestAnimationFrame(() => {
-        if (elementExists(studentIdInput) && typeof studentIdInput.focus === 'function') {
+        if (dom.elementExists(studentIdInput) && typeof studentIdInput.focus === 'function') {
           studentIdInput.focus();
-          console.info('[SMS] Add Student form reset; focus moved to #student-id.');
         }
       });
     });
@@ -543,8 +373,8 @@
     const bound = bindValidatedForm(
       '#edit-student-form',
       '#edit-student-alert',
-      (form, v) => buildStudentRules('edit-', form, v),
-      'Frontend validation passed. Backend integration is not yet connected, so student changes cannot be saved.'
+      (form) => buildStudentRules('edit-', form),
+      dataService.updateStudent
     );
 
     if (!bound) {
@@ -553,23 +383,25 @@
   };
 
   const initDepartmentsPage = () => {
-    const departmentsTable = selectOne('#departments-table');
+    const departmentsTable = dom.selectOne('#departments-table');
+    bindSortableTableHeaders('#departments-table', '#department-table-alert', 'departments');
+
     const bound = bindValidatedForm(
       '#department-form',
       '#department-form-alert',
-      (form, v) => {
-        const code = selectOne('#department-code', form);
-        const name = selectOne('#department-name', form);
-        const head = selectOne('#department-head', form);
-        const email = selectOne('#department-email', form);
-        const status = selectOne('#department-status', form);
+      (form) => {
+        const code = dom.selectOne('#department-code', form);
+        const name = dom.selectOne('#department-name', form);
+        const head = dom.selectOne('#department-head', form);
+        const email = dom.selectOne('#department-email', form);
+        const status = dom.selectOne('#department-status', form);
 
         return [
           {
             control: code,
             validate: () => {
-              if (!v.isRequired(code?.value)) return 'Department Code is required.';
-              return v.isValidCode(code.value)
+              if (!validation.isRequired(code?.value)) return 'Department Code is required.';
+              return validation.isValidCode(code.value)
                 ? ''
                 : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
             },
@@ -577,57 +409,57 @@
           {
             control: name,
             validate: () => {
-              if (!v.isRequired(name?.value)) return 'Department Name is required.';
-              return name.value.trim().length >= 2 ? '' : 'Department Name must be at least 2 characters.';
+              if (!validation.isRequired(name?.value)) return 'Department Name is required.';
+              return name.value.trim().length >= 2
+                ? ''
+                : 'Department Name must be at least 2 characters.';
             },
           },
           {
             control: head,
             validate: () => {
-              if (!v.isRequired(head?.value)) return 'Head of Department is required.';
+              if (!validation.isRequired(head?.value)) return 'Head of Department is required.';
               return head.value.trim().length >= 2 ? '' : 'Enter a valid faculty name.';
             },
           },
           {
             control: email,
             validate: () => {
-              if (!v.isRequired(email?.value)) return 'Office Email is required.';
-              return v.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
+              if (!validation.isRequired(email?.value)) return 'Office Email is required.';
+              return validation.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
             },
           },
           {
             control: status,
-            validate: () => (v.isRequired(status?.value) ? '' : 'Please select a status.'),
+            validate: () => (validation.isRequired(status?.value) ? '' : 'Please select a status.'),
           },
         ];
       },
-      'Frontend validation passed for department input. Backend integration is not yet connected, so no record was saved.'
+      dataService.createDepartment
     );
 
-    if (!elementExists(departmentsTable) || !bound) {
+    if (!dom.elementExists(departmentsTable) || !bound) {
       console.warn('[SMS] Department management sections were not found.');
     }
   };
 
   const initCoursesPage = () => {
-    const coursesTable = selectOne('#courses-table');
-    const courseFilterForm = selectOne('#course-search-form');
-    const courseFilterAlert = selectOne('#course-filter-alert');
-    const v = getValidator();
+    const coursesTable = dom.selectOne('#courses-table');
+    const courseFilterForm = dom.selectOne('#course-search-form');
+    const courseFilterAlert = dom.selectOne('#course-filter-alert');
 
-    if (elementExists(courseFilterForm) && v) {
-      onEvent(courseFilterForm, 'submit', (event) => {
+    bindSortableTableHeaders('#courses-table', '#course-filter-alert', 'courses');
+
+    if (dom.elementExists(courseFilterForm)) {
+      dom.onEvent(courseFilterForm, 'submit', (event) => {
         event.preventDefault();
-        v.setFormAlert(
-          courseFilterAlert,
-          'info',
-          'No courses are available yet. Course filtering requires a connected backend database.'
-        );
+        const result = dataService.filterCourses();
+        validation.setFormAlert(courseFilterAlert, 'info', result.message);
       });
 
-      onEvent(courseFilterForm, 'reset', () => {
+      dom.onEvent(courseFilterForm, 'reset', () => {
         window.requestAnimationFrame(() => {
-          v.clearFormFeedback(courseFilterForm, courseFilterAlert);
+          validation.clearFormFeedback(courseFilterForm, courseFilterAlert);
         });
       });
     }
@@ -635,21 +467,21 @@
     const bound = bindValidatedForm(
       '#course-form',
       '#course-form-alert',
-      (form, validator) => {
-        const code = selectOne('#course-code', form);
-        const name = selectOne('#course-name', form);
-        const department = selectOne('#course-department', form);
-        const level = selectOne('#course-level', form);
-        const duration = selectOne('#course-duration', form);
-        const credits = selectOne('#course-credits', form);
-        const status = selectOne('#course-status', form);
+      (form) => {
+        const code = dom.selectOne('#course-code', form);
+        const name = dom.selectOne('#course-name', form);
+        const department = dom.selectOne('#course-department', form);
+        const level = dom.selectOne('#course-level', form);
+        const duration = dom.selectOne('#course-duration', form);
+        const credits = dom.selectOne('#course-credits', form);
+        const status = dom.selectOne('#course-status', form);
 
         return [
           {
             control: code,
             validate: () => {
-              if (!validator.isRequired(code?.value)) return 'Course Code is required.';
-              return validator.isValidCode(code.value)
+              if (!validation.isRequired(code?.value)) return 'Course Code is required.';
+              return validation.isValidCode(code.value)
                 ? ''
                 : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
             },
@@ -657,8 +489,10 @@
           {
             control: name,
             validate: () => {
-              if (!validator.isRequired(name?.value)) return 'Course Name is required.';
-              return name.value.trim().length >= 2 ? '' : 'Course Name must be at least 2 characters.';
+              if (!validation.isRequired(name?.value)) return 'Course Name is required.';
+              return name.value.trim().length >= 2
+                ? ''
+                : 'Course Name must be at least 2 characters.';
             },
           },
           {
@@ -667,37 +501,39 @@
               if (department && department.options.length <= 1) {
                 return 'Department options will populate once backend data is connected.';
               }
-              return validator.isRequired(department?.value) ? '' : 'Please select a department.';
+              return validation.isRequired(department?.value) ? '' : 'Please select a department.';
             },
           },
           {
             control: level,
-            validate: () => (validator.isRequired(level?.value) ? '' : 'Please select a program level.'),
+            validate: () =>
+              validation.isRequired(level?.value) ? '' : 'Please select a program level.',
           },
           {
             control: duration,
             validate: () =>
-              validator.isValidIntegerInRange(duration?.value, 1, 6)
+              validation.isValidIntegerInRange(duration?.value, 1, 6)
                 ? ''
                 : 'Duration must be a whole number from 1 to 6 years.',
           },
           {
             control: credits,
             validate: () =>
-              validator.isValidIntegerInRange(credits?.value, 10, 300)
+              validation.isValidIntegerInRange(credits?.value, 10, 300)
                 ? ''
                 : 'Total Credits must be a whole number from 10 to 300.',
           },
           {
             control: status,
-            validate: () => (validator.isRequired(status?.value) ? '' : 'Please select a course status.'),
+            validate: () =>
+              validation.isRequired(status?.value) ? '' : 'Please select a course status.',
           },
         ];
       },
-      'Frontend validation passed. Backend integration is not yet connected, so no course record was saved.'
+      dataService.createCourse
     );
 
-    if (!elementExists(coursesTable) || !bound) {
+    if (!dom.elementExists(coursesTable) || !bound) {
       console.warn('[SMS] Course management sections were not found.');
     }
   };
@@ -706,32 +542,38 @@
     const bound = bindValidatedForm(
       '#admin-login-form',
       '#login-form-alert',
-      (form, v) => {
-        const email = selectOne('#login-email', form);
-        const password = selectOne('#login-password', form);
+      (form) => {
+        const identifier = dom.selectOne('#login-email', form);
+        const password = dom.selectOne('#login-password', form);
 
         return [
           {
-            control: email,
+            control: identifier,
             validate: () => {
-              if (!v.isRequired(email?.value)) return 'Email Address is required.';
-              return v.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
+              if (!validation.isRequired(identifier?.value)) {
+                return 'Email address or username is required.';
+              }
+              return validation.isValidEmailOrUsername(identifier.value)
+                ? ''
+                : 'Enter a valid email address or username (3–64 characters).';
             },
           },
           {
             control: password,
             validate: () => {
-              if (!v.isRequired(password?.value)) return 'Password is required.';
-              return password.value.length >= 8 ? '' : 'Password must be at least 8 characters long.';
+              if (!validation.isRequired(password?.value)) return 'Password is required.';
+              return password.value.length >= 8
+                ? ''
+                : 'Password must be at least 8 characters long.';
             },
           },
         ];
       },
-      'Frontend input validation passed. Backend authentication is not yet connected, so sign-in cannot be verified.'
+      dataService.authenticate
     );
 
     if (!bound) {
-      console.warn('[SMS] Admin login form (#admin-login-form) was not found.');
+      console.warn('[SMS] Login form (#admin-login-form) was not found.');
     }
   };
 
@@ -739,19 +581,21 @@
     const bound = bindValidatedForm(
       '#forgot-password-form',
       '#forgot-form-alert',
-      (form, v) => {
-        const email = selectOne('#forgot-email', form);
+      (form) => {
+        const email = dom.selectOne('#forgot-email', form);
         return [
           {
             control: email,
             validate: () => {
-              if (!v.isRequired(email?.value)) return 'Institutional Email Address is required.';
-              return v.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
+              if (!validation.isRequired(email?.value)) {
+                return 'Institutional Email Address is required.';
+              }
+              return validation.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
             },
           },
         ];
       },
-      'Frontend validation passed. Backend integration is not yet connected, so password recovery emails cannot be sent.'
+      dataService.requestPasswordReset
     );
 
     if (!bound) {
@@ -763,36 +607,44 @@
     const bound = bindValidatedForm(
       '#reset-password-form',
       '#reset-form-alert',
-      (form, v) => {
-        const code = selectOne('#reset-code', form);
-        const newPassword = selectOne('#reset-new-password', form);
-        const confirmPassword = selectOne('#reset-confirm-password', form);
+      (form) => {
+        const code = dom.selectOne('#reset-code', form);
+        const newPassword = dom.selectOne('#reset-new-password', form);
+        const confirmPassword = dom.selectOne('#reset-confirm-password', form);
 
         return [
           {
             control: code,
             validate: () => {
-              if (!v.isRequired(code?.value)) return 'Verification Code is required.';
-              return /^\d{4,12}$/.test(code.value.trim()) ? '' : 'Enter a valid numeric verification code.';
+              if (!validation.isRequired(code?.value)) return 'Verification Code is required.';
+              return /^\d{4,12}$/.test(code.value.trim())
+                ? ''
+                : 'Enter a valid numeric verification code.';
             },
           },
           {
             control: newPassword,
             validate: () => {
-              if (!v.isRequired(newPassword?.value)) return 'New Password is required.';
-              return newPassword.value.length >= 8 ? '' : 'New Password must be at least 8 characters long.';
+              if (!validation.isRequired(newPassword?.value)) return 'New Password is required.';
+              return newPassword.value.length >= 8
+                ? ''
+                : 'New Password must be at least 8 characters long.';
             },
           },
           {
             control: confirmPassword,
             validate: () => {
-              if (!v.isRequired(confirmPassword?.value)) return 'Please confirm your new password.';
-              return confirmPassword.value === newPassword?.value ? '' : 'Passwords do not match.';
+              if (!validation.isRequired(confirmPassword?.value)) {
+                return 'Please confirm your new password.';
+              }
+              return confirmPassword.value === newPassword?.value
+                ? ''
+                : 'Passwords do not match.';
             },
           },
         ];
       },
-      'Frontend validation passed. Backend integration is not yet connected, so credentials cannot be updated.'
+      dataService.confirmPasswordReset
     );
 
     if (!bound) {
@@ -819,11 +671,12 @@
 
     try {
       isAppInitialized = true;
-      initResponsiveDrawer();
-      initPopoverTriggerAria();
+      dom.initResponsiveDrawer();
+      dom.initPopoverTriggerAria();
+      dom.initPasswordToggles();
 
       const currentPage = detectCurrentPage();
-      console.info('[SMS] Application initialized successfully (pure frontend mode).');
+      console.info(`[SMS] Application initialized (${config.BACKEND.mode}).`);
 
       if (!currentPage) {
         console.warn('[SMS] Unrecognized page identifier; skipping page-specific setup.');

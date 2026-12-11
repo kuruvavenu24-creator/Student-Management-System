@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="../frontend/css/forms.css">
   <link rel="stylesheet" href="../frontend/css/tables.css">
   <link rel="stylesheet" href="../frontend/css/responsive.css">
+  <script src="../frontend/js/config.js" defer></script>
+  <script src="../frontend/js/dom.js" defer></script>
+  <script src="../frontend/js/services/api.service.js" defer></script>
   <script src="../frontend/js/validators.js" defer></script>
   <script src="../frontend/js/main.js" defer></script>
 </head>
@@ -48,7 +51,7 @@
             </span>
             <strong>Student Management System</strong>
           </a>
-          <span class="brand-subtitle">Enterprise Academic Admin</span>
+          <span class="brand-subtitle">Institutional Academic Portal</span>
         </div>
       </div>
 
@@ -122,7 +125,7 @@
             <span class="dropdown-subtitle">Not signed in (backend required)</span>
           </div>
           <ul class="dropdown-list">
-            <li><a href="login.html" class="dropdown-item">Admin Sign In</a></li>
+            <li><a href="login.html" class="dropdown-item">Sign In</a></li>
             <li><a href="forgot-password.html" class="dropdown-item">Password Recovery</a></li>
             <li><span class="dropdown-item">Settings <span class="badge badge-neutral">Planned</span></span></li>
           </ul>
@@ -148,7 +151,7 @@
           <a href="courses.html" class="nav-link">Courses</a>
         </li>
         <li class="nav-item">
-          <a href="login.html" class="nav-link">Admin Login</a>
+          <a href="login.html" class="nav-link">Sign In</a>
         </li>
       </ul>
     </nav>
@@ -267,7 +270,7 @@
             <li class="sidebar-item">
               <a href="login.html" class="sidebar-link">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                <span>Admin Sign In</span>
+                <span>Sign In</span>
               </a>
             </li>
           </ul>
@@ -321,6 +324,8 @@
       <section id="departments-table-section" class="table-section" aria-labelledby="dept-table-heading">
         <h2 id="dept-table-heading" class="section-title">Department Directory</h2>
 
+        <div id="department-table-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="departments-table-caption">
           <table id="departments-table" class="data-table">
             <caption id="departments-table-caption">
@@ -328,13 +333,13 @@
             </caption>
             <thead>
               <tr>
-                <th scope="col">Department Code</th>
-                <th scope="col">Department Name</th>
-                <th scope="col">Head of Department</th>
-                <th scope="col">Office Email</th>
-                <th scope="col">Courses</th>
-                <th scope="col">Enrolled Students</th>
-                <th scope="col">Status</th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="department_code" data-sort-label="Department Code">Department Code <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="department_name" data-sort-label="Department Name">Department Name <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="department_head" data-sort-label="Head of Department">Head of Department <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="department_email" data-sort-label="Office Email">Office Email <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="courses_count" data-sort-label="Courses">Courses <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="students_count" data-sort-label="Enrolled Students">Enrolled Students <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="status" data-sort-label="Status">Status <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
                 <th scope="col">Actions</th>
               </tr>
             </thead>
@@ -444,7 +449,7 @@
 
   <!-- Application Footer -->
   <footer id="app-footer" class="site-footer">
-    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Academic Administration Portal.</p>
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Institutional Management Portal.</p>
     <nav class="footer-nav" aria-label="Footer">
       <ul class="footer-links">
         <li><a href="../index.html">Dashboard</a></li>

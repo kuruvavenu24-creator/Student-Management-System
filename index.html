@@ -11,10 +11,14 @@
   <link rel="stylesheet" href="frontend/css/reset.css">
   <link rel="stylesheet" href="frontend/css/layout.css">
   <link rel="stylesheet" href="frontend/css/components.css">
+  <link rel="stylesheet" href="frontend/css/forms.css">
   <link rel="stylesheet" href="frontend/css/dashboard.css">
   <link rel="stylesheet" href="frontend/css/tables.css">
   <link rel="stylesheet" href="frontend/css/reports.css">
   <link rel="stylesheet" href="frontend/css/responsive.css">
+  <script src="frontend/js/config.js" defer></script>
+  <script src="frontend/js/dom.js" defer></script>
+  <script src="frontend/js/services/api.service.js" defer></script>
   <script src="frontend/js/validators.js" defer></script>
   <script src="frontend/js/main.js" defer></script>
 </head>
@@ -48,7 +52,7 @@
             </span>
             <strong>Student Management System</strong>
           </a>
-          <span class="brand-subtitle">Enterprise Academic Admin</span>
+          <span class="brand-subtitle">Institutional Academic Portal</span>
         </div>
       </div>
 
@@ -122,7 +126,7 @@
             <span class="dropdown-subtitle">Not signed in (backend required)</span>
           </div>
           <ul class="dropdown-list">
-            <li><a href="pages/login.html" class="dropdown-item">Admin Sign In</a></li>
+            <li><a href="pages/login.html" class="dropdown-item">Sign In</a></li>
             <li><a href="pages/forgot-password.html" class="dropdown-item">Password Recovery</a></li>
             <li><span class="dropdown-item">Settings <span class="badge badge-neutral">Planned</span></span></li>
           </ul>
@@ -148,7 +152,7 @@
           <a href="pages/courses.html" class="nav-link">Courses</a>
         </li>
         <li class="nav-item">
-          <a href="pages/login.html" class="nav-link">Admin Login</a>
+          <a href="pages/login.html" class="nav-link">Sign In</a>
         </li>
       </ul>
     </nav>
@@ -267,7 +271,7 @@
             <li class="sidebar-item">
               <a href="pages/login.html" class="sidebar-link">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                <span>Admin Sign In</span>
+                <span>Sign In</span>
               </a>
             </li>
           </ul>
@@ -284,7 +288,7 @@
       </nav>
 
       <section id="dashboard-overview" class="page-header" aria-labelledby="main-heading">
-        <h1 id="main-heading" class="page-title" tabindex="-1">Admin Dashboard</h1>
+        <h1 id="main-heading" class="page-title" tabindex="-1">Dashboard</h1>
         <p class="page-subtitle">
           Centralized control panel for managing student enrollments, academic departments, and course offerings.
         </p>
@@ -344,6 +348,8 @@
           <a href="pages/students.html" class="section-link">View Full Directory</a>
         </div>
 
+        <div id="recent-students-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="recent-students-caption">
           <table id="recent-students-table" class="data-table">
             <caption id="recent-students-caption">
@@ -351,13 +357,13 @@
             </caption>
             <thead>
               <tr>
-                <th scope="col">Student ID</th>
-                <th scope="col">Registration Number</th>
-                <th scope="col">Student Name</th>
-                <th scope="col">Email</th>
-                <th scope="col">Department</th>
-                <th scope="col">Course</th>
-                <th scope="col">Status</th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="student_id" data-sort-label="Student ID">Student ID <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="registration_number" data-sort-label="Registration Number">Registration Number <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="full_name" data-sort-label="Student Name">Student Name <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="email" data-sort-label="Email">Email <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="department" data-sort-label="Department">Department <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="course" data-sort-label="Course">Course <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-key="status" data-sort-label="Status">Status <span class="sort-indicator" aria-hidden="true">&#8597;</span></button></th>
                 <th scope="col">Actions</th>
               </tr>
             </thead>
@@ -368,7 +374,7 @@
                     <span class="empty-state-icon" aria-hidden="true">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </span>
-                    <p class="empty-state-title">No students found.</p>
+                    <p class="empty-state-title">No student data available.</p>
                     <p class="empty-state-description">
                       Recent student records will appear here once added and connected to the backend database.
                     </p>
@@ -383,7 +389,7 @@
         </div>
       </section>
 
-      <!-- Academic Summary & Distribution Empty States -->
+      <!-- Academic Summary, Analytics & Recent Activity Empty States -->
       <div class="dashboard-grid">
         <section id="department-summary" class="summary-section" aria-labelledby="summary-heading">
           <div class="section-header">
@@ -392,7 +398,7 @@
           </div>
           <dl id="department-summary-list" class="summary-list" hidden></dl>
           <div class="empty-state empty-state--compact">
-            <p class="empty-state-title">No data available yet.</p>
+            <p class="empty-state-title">No student data available.</p>
             <p class="empty-state-description">
               Department enrollment breakdowns will appear here once departments and students are loaded from the backend.
             </p>
@@ -408,9 +414,22 @@
             <a href="pages/students.html" class="section-link">Directory</a>
           </div>
           <div class="empty-state empty-state--compact">
-            <p class="empty-state-title">No data available yet.</p>
+            <p class="empty-state-title">Analytics will appear when records are available.</p>
             <p class="empty-state-description">
               Status analytics will display automatically once live student records are connected.
+            </p>
+          </div>
+        </section>
+
+        <section id="recent-activity" class="summary-section" aria-labelledby="recent-activity-heading">
+          <div class="section-header">
+            <h2 id="recent-activity-heading" class="section-title">Recent Academic Activity</h2>
+            <a href="pages/students.html" class="section-link">Directory</a>
+          </div>
+          <div class="empty-state empty-state--compact">
+            <p class="empty-state-title">No academic activity available.</p>
+            <p class="empty-state-description">
+              Enrollment updates, academic milestones, and record changes will appear here once backend events are connected.
             </p>
           </div>
         </section>
@@ -420,7 +439,7 @@
 
   <!-- Application Footer -->
   <footer id="app-footer" class="site-footer">
-    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Academic Administration Portal.</p>
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Institutional Management Portal.</p>
     <nav class="footer-nav" aria-label="Footer">
       <ul class="footer-links">
         <li><a href="index.html">Dashboard</a></li>
