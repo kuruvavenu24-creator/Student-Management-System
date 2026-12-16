@@ -23,6 +23,7 @@
     const department = dom.selectOne(`#${prefix}department`, form);
     const course = dom.selectOne(`#${prefix}course`, form);
     const admissionDate = dom.selectOne(`#${prefix}admission-date`, form);
+    const academicYear = dom.selectOne(`#${prefix}academic-year`, form);
     const status = dom.selectOne(`#${prefix}student-status`, form);
 
     return [
@@ -116,6 +117,15 @@
         },
       },
       {
+        control: academicYear,
+        validate: () => {
+          if (academicYear && academicYear.options.length <= 1) {
+            return 'Academic Year options will populate once backend data is connected.';
+          }
+          return v.isRequired(academicYear?.value) ? '' : 'Please select an academic year.';
+        },
+      },
+      {
         control: status,
         validate: () => (v.isRequired(status?.value) ? '' : 'Please select a student status.'),
       },
@@ -126,12 +136,59 @@
     shell.bindSortableTableHeaders('#recent-students-table', '#recent-students-alert', 'students');
   };
 
+  const bindPhotoInputPreview = (inputSelector, previewSelector) => {
+    const fileInput = dom.selectOne(inputSelector);
+    const previewEl = dom.selectOne(previewSelector);
+
+    if (!dom.elementExists(fileInput) || !dom.elementExists(previewEl)) {
+      return;
+    }
+
+    dom.onEvent(fileInput, 'change', () => {
+      const file = fileInput.files?.[0];
+      if (!file) {
+        validation.clearFieldError(fileInput);
+        previewEl.textContent = 'No image file selected. Supported formats: JPG, PNG, WebP (max 2 MB).';
+        return;
+      }
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        validation.setFieldError(fileInput, 'Select a valid JPG, PNG, or WebP image file.');
+        previewEl.textContent = 'Unsupported file type selected.';
+        return;
+      }
+
+      const maxBytes = 2 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        validation.setFieldError(fileInput, 'Selected image exceeds the 2 MB limit.');
+        previewEl.textContent = 'Selected file is larger than 2 MB.';
+        return;
+      }
+
+      validation.clearFieldError(fileInput);
+      const sizeKb = Math.max(1, Math.round(file.size / 1024));
+      previewEl.textContent = `Selected image ready for validation: ${file.name} (${sizeKb} KB). File upload requires backend storage integration.`;
+    });
+  };
+
   const initStudentsPage = () => {
     const searchForm = dom.selectOne('#student-search-form');
     const filterAlert = dom.selectOne('#student-filter-alert');
     const searchInput = dom.selectOne('#student-search');
+    const pageSizeSelect = dom.selectOne('#students-page-size');
 
     shell.bindSortableTableHeaders('#students-table', '#student-filter-alert', 'students');
+
+    if (dom.elementExists(pageSizeSelect)) {
+      dom.onEvent(pageSizeSelect, 'change', () => {
+        validation.setFormAlert(
+          filterAlert,
+          'info',
+          `Page size preference set to ${pageSizeSelect.value} rows per page. Pagination activates once backend records are loaded.`
+        );
+      });
+    }
 
     const params = new URLSearchParams(window.location.search);
     const queryParam = params.get('q');
@@ -167,9 +224,15 @@
 
     if (!bound) return;
 
+    bindPhotoInputPreview('#student-photo', '#student-photo-preview');
+
     const studentIdInput = dom.selectOne('#student-id');
     dom.onEvent(bound.form, 'reset', () => {
       window.requestAnimationFrame(() => {
+        const previewEl = dom.selectOne('#student-photo-preview');
+        if (dom.elementExists(previewEl)) {
+          previewEl.textContent = 'No image file selected. Supported formats: JPG, PNG, WebP (max 2 MB).';
+        }
         if (dom.elementExists(studentIdInput) && typeof studentIdInput.focus === 'function') {
           studentIdInput.focus();
         }
@@ -178,12 +241,40 @@
   };
 
   const initEditStudentPage = () => {
+    bindPhotoInputPreview('#edit-student-photo', '#edit-student-photo-preview');
     validation.bindValidatedForm(
       '#edit-student-form',
       '#edit-student-alert',
       (form, v) => buildStudentRules('edit-', form, v),
       dataService.updateStudent
     );
+  };
+
+  const initStudentDetailsPage = () => {
+    shell.bindSortableTableHeaders('#student-enrollments-table', '#student-details-alert', 'enrollments');
+    shell.bindSortableTableHeaders('#student-records-table', '#student-details-alert', 'academicRecords');
+
+    const deleteBtn = dom.selectOne('#delete-student-confirm-btn');
+    const detailsAlert = dom.selectOne('#student-details-alert');
+
+    if (dom.elementExists(deleteBtn)) {
+      dom.onEvent(deleteBtn, 'click', async () => {
+        const confirmed = await dom.openConfirmDialog({
+          title: 'Delete Student Record',
+          message: 'No student record is loaded yet. In production, confirming here will permanently delete or archive the selected student record.',
+          confirmLabel: 'Confirm Action',
+          cancelLabel: 'Cancel',
+          destructive: true,
+        });
+
+        if (confirmed) {
+          const result = dataService.deleteStudent();
+          validation.setFormAlert(detailsAlert, 'info', result.message);
+        } else {
+          validation.setFormAlert(detailsAlert, 'info', 'Delete action cancelled.');
+        }
+      });
+    }
   };
 
   const initDepartmentsPage = () => {
@@ -510,6 +601,7 @@
     students: initStudentsPage,
     addStudent: initAddStudentPage,
     editStudent: initEditStudentPage,
+    studentDetails: initStudentDetailsPage,
     departments: initDepartmentsPage,
     courses: initCoursesPage,
     faculty: initFacultyPage,

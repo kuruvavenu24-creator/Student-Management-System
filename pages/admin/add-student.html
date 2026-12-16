@@ -213,6 +213,12 @@
               </a>
             </li>
             <li class="sidebar-item">
+              <a href="student-details.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><circle cx="12" cy="11" r="2"/><path d="M9 17c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5"/></svg>
+                <span>Student Details</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
               <a href="departments.html" class="sidebar-link">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
                 <span>Departments</span>
@@ -400,6 +406,12 @@
                   <label for="gender-prefer-not">Prefer not to say</label>
                 </div>
               </fieldset>
+
+              <div class="form-group form-group--full">
+                <label for="student-photo">Profile Image (Optional)</label>
+                <input type="file" id="student-photo" name="profile_photo" accept="image/jpeg,image/png,image/webp">
+                <p id="student-photo-preview" class="file-upload-preview">No image file selected. Supported formats: JPG, PNG, WebP (max 2 MB).</p>
+              </div>
             </div>
           </fieldset>
 
@@ -487,6 +499,13 @@
                   name="admission_date"
                   required
                 >
+              </div>
+
+              <div class="form-group">
+                <label for="academic-year">Academic Year</label>
+                <select id="academic-year" name="academic_year" required>
+                  <option value="">-- Select Academic Year --</option>
+                </select>
               </div>
 
               <div class="form-group">
