@@ -173,21 +173,24 @@
   };
 
   const initStudentsPage = () => {
-    const searchForm = dom.selectOne('#student-search-form');
     const filterAlert = dom.selectOne('#student-filter-alert');
     const searchInput = dom.selectOne('#student-search');
-    const pageSizeSelect = dom.selectOne('#students-page-size');
 
-    shell.bindSortableTableHeaders('#students-table', '#student-filter-alert', 'students');
-
-    if (dom.elementExists(pageSizeSelect)) {
-      dom.onEvent(pageSizeSelect, 'change', () => {
-        validation.setFormAlert(
-          filterAlert,
-          'info',
-          `Page size preference set to ${pageSizeSelect.value} rows per page. Pagination activates once backend records are loaded.`
-        );
+    if (window.SMSTableEngine?.attach) {
+      window.SMSTableEngine.attach({
+        tableSelector: '#students-table',
+        alertSelector: '#student-filter-alert',
+        summarySelector: '#students-table-section .record-summary',
+        filterFormSelector: '#student-search-form',
+        searchInputSelector: '#student-search',
+        filterSelectors: ['#filter-department', '#filter-course', '#filter-status'],
+        pageSizeSelector: '#students-page-size',
+        paginationSelector: '#students-pagination',
+        resourceKey: 'students',
+        emptyFilterMessage: dataService.filterStudents().message,
       });
+    } else {
+      shell.bindSortableTableHeaders('#students-table', '#student-filter-alert', 'students');
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -199,18 +202,6 @@
         'info',
         `No student records are loaded yet for "${queryParam}". Search filtering activates once backend data is connected.`
       );
-    }
-
-    if (dom.elementExists(searchForm)) {
-      dom.onEvent(searchForm, 'submit', (event) => {
-        event.preventDefault();
-        const result = dataService.filterStudents();
-        validation.setFormAlert(filterAlert, 'info', result.message);
-      });
-
-      dom.onEvent(searchForm, 'reset', () => {
-        window.requestAnimationFrame(() => validation.clearFormFeedback(searchForm, filterAlert));
-      });
     }
   };
 

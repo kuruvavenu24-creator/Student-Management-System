@@ -68,17 +68,65 @@
   };
 
   /**
-   * Bind sortable table headers so empty tables respond honestly via role="status".
+   * Bind keyboard shortcuts: '/' focuses search input outside form fields;
+   * Left/Right arrow keys navigate filter tab groups.
+   */
+  const initKeyboardNavigation = () => {
+    dom.onEvent(document, 'keydown', (event) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+
+      const activeTag = document.activeElement?.tagName?.toLowerCase();
+      if (['input', 'textarea', 'select'].includes(activeTag) || document.activeElement?.isContentEditable) {
+        return;
+      }
+
+      const searchEl = dom.selectOne('#student-search') || dom.selectOne('#global-search-input');
+      if (dom.elementExists(searchEl) && typeof searchEl.focus === 'function') {
+        event.preventDefault();
+        searchEl.focus();
+      }
+    });
+
+    const tabGroups = dom.selectAll('.filter-tabs[role="group"]');
+    for (const group of tabGroups) {
+      dom.onEvent(group, 'keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+          return;
+        }
+        const buttons = dom.selectAll('button.filter-tab', group);
+        const index = buttons.indexOf(document.activeElement);
+        if (index === -1 || buttons.length < 2) {
+          return;
+        }
+        event.preventDefault();
+        const delta = event.key === 'ArrowRight' ? 1 : -1;
+        const nextBtn = buttons[(index + delta + buttons.length) % buttons.length];
+        nextBtn?.focus();
+      });
+    }
+  };
+
+  /**
+   * Bind sortable table headers via SMSTableEngine when available or fallback notice.
    * @param {string} tableSelector
    * @param {string} alertSelector
    * @param {string} resourceKey
    */
   const bindSortableTableHeaders = (tableSelector, alertSelector, resourceKey) => {
+    if (window.SMSTableEngine?.attach) {
+      return window.SMSTableEngine.attach({
+        tableSelector,
+        alertSelector,
+        resourceKey,
+      });
+    }
+
     const table = dom.selectOne(tableSelector);
     const alertEl = dom.selectOne(alertSelector);
-
     if (!dom.elementExists(table)) {
-      return;
+      return null;
     }
 
     const sortButtons = dom.selectAll('.sort-btn', table);
@@ -89,6 +137,7 @@
         validation.setFormAlert(alertEl, 'info', `Cannot sort by ${columnLabel}: ${result.message}`);
       });
     }
+    return null;
   };
 
   /**
@@ -114,6 +163,11 @@
 
       if (!confirmed) {
         validation.setFormAlert(logoutAlert, 'info', 'Sign-out cancelled.');
+        window.SMSFeedback?.showToast?.({
+          variant: 'info',
+          title: 'Session Unchanged',
+          message: 'Sign-out was cancelled.',
+        });
         return;
       }
 
@@ -126,6 +180,7 @@
     dom.initPopoverTriggerAria();
     dom.initPasswordToggles();
     initPrintButtons();
+    initKeyboardNavigation();
     if (currentPage) {
       initGlobalSearch(currentPage.key);
     }
