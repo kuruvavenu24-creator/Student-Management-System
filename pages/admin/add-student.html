@@ -3,26 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Edit an existing student record in the Enterprise Student Management System.">
+  <meta name="description" content="Register a new student record in the Admin Portal.">
   <meta name="author" content="Student Management System Internship Project">
-  <title>Edit Student | Student Management System</title>
-  <link rel="icon" type="image/svg+xml" href="../frontend/assets/favicon.svg">
-  <link rel="stylesheet" href="../frontend/css/variables.css">
-  <link rel="stylesheet" href="../frontend/css/reset.css">
-  <link rel="stylesheet" href="../frontend/css/layout.css">
-  <link rel="stylesheet" href="../frontend/css/components.css">
-  <link rel="stylesheet" href="../frontend/css/forms.css">
-  <link rel="stylesheet" href="../frontend/css/responsive.css">
-  <script src="../frontend/js/config.js" defer></script>
-  <script src="../frontend/js/dom.js" defer></script>
-  <script src="../frontend/js/services/api.service.js" defer></script>
-  <script src="../frontend/js/validators.js" defer></script>
-  <script src="../frontend/js/main.js" defer></script>
+  <title>Add Student | Admin Portal | Student Management System</title>
+  <link rel="icon" type="image/svg+xml" href="../../frontend/assets/favicon.svg">
+  <link rel="stylesheet" href="../../frontend/css/variables.css">
+  <link rel="stylesheet" href="../../frontend/css/reset.css">
+  <link rel="stylesheet" href="../../frontend/css/layout.css">
+  <link rel="stylesheet" href="../../frontend/css/components.css">
+  <link rel="stylesheet" href="../../frontend/css/forms.css">
+  <link rel="stylesheet" href="../../frontend/css/tables.css">
+  <link rel="stylesheet" href="../../frontend/css/portals/admin.css">
+  <link rel="stylesheet" href="../../frontend/css/responsive.css">
+  <script src="../../frontend/js/config.js" defer></script>
+  <script src="../../frontend/js/dom.js" defer></script>
+  <script src="../../frontend/js/services/api.service.js" defer></script>
+  <script src="../../frontend/js/validators.js" defer></script>
+  <script src="../../frontend/js/portals/shell.js" defer></script>
+  <script src="../../frontend/js/portals/admin.js" defer></script>
+  <script src="../../frontend/js/main.js" defer></script>
 </head>
-<body id="page-edit-student" class="app-body">
+<body id="page-admin-add-student" class="app-body portal-admin">
   <a href="#main-heading" class="skip-link">Skip to main content</a>
 
-  <!-- Top Application Header -->
   <header id="app-header" class="site-header">
     <div class="header-inner">
       <div class="header-start">
@@ -40,7 +43,7 @@
         </button>
 
         <div class="header-brand">
-          <a href="../index.html" class="brand-link">
+          <a href="dashboard.html" class="brand-link">
             <span class="brand-mark" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
@@ -49,7 +52,7 @@
             </span>
             <strong>Student Management System</strong>
           </a>
-          <span class="brand-subtitle">Institutional Academic Portal</span>
+          <span class="brand-subtitle">Admin Portal</span>
         </div>
       </div>
 
@@ -88,13 +91,13 @@
 
         <div id="notifications-popover" popover="auto" class="dropdown-panel" aria-label="Notifications panel">
           <div class="dropdown-header">
-            <span class="dropdown-title">System Notifications</span>
-            <span class="dropdown-subtitle">Activity updates</span>
+            <span class="dropdown-title">Administrative Notices</span>
+            <span class="dropdown-subtitle">System updates</span>
           </div>
           <ul class="dropdown-list">
             <li class="dropdown-notice-item">
               No notifications available.
-              <span class="dropdown-notice-meta">System notifications will appear once backend integration is connected.</span>
+              <span class="dropdown-notice-meta">Administrative alerts will appear once backend services are connected.</span>
             </li>
           </ul>
         </div>
@@ -119,28 +122,25 @@
 
         <div id="profile-menu-popover" popover="auto" class="dropdown-panel" aria-label="Account menu">
           <div class="dropdown-header">
-            <span class="dropdown-title">Account Session</span>
-            <span class="dropdown-subtitle">Not signed in (backend required)</span>
+            <span class="dropdown-title">Admin Workspace</span>
+            <span class="dropdown-subtitle">Frontend session view (backend pending)</span>
           </div>
           <ul class="dropdown-list">
-            <li><a href="login.html" class="dropdown-item">Sign In</a></li>
-            <li><a href="forgot-password.html" class="dropdown-item">Password Recovery</a></li>
-            <li><span class="dropdown-item">Settings <span class="badge badge-neutral">Planned</span></span></li>
+            <li><a href="profile.html" class="dropdown-item">Admin Profile</a></li>
+            <li><a href="settings.html" class="dropdown-item">System Settings</a></li>
+            <li><a href="logout.html" class="dropdown-item">Sign Out</a></li>
           </ul>
         </div>
       </div>
     </div>
 
-    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary Admin Navigation">
       <ul class="nav-list">
         <li class="nav-item">
-          <a href="../index.html" class="nav-link">Dashboard</a>
+          <a href="dashboard.html" class="nav-link">Dashboard</a>
         </li>
         <li class="nav-item">
-          <a href="students.html" class="nav-link">Students</a>
-        </li>
-        <li class="nav-item">
-          <a href="add-student.html" class="nav-link">Add Student</a>
+          <a href="students.html" class="nav-link is-active" aria-current="page">Students</a>
         </li>
         <li class="nav-item">
           <a href="departments.html" class="nav-link">Departments</a>
@@ -149,20 +149,27 @@
           <a href="courses.html" class="nav-link">Courses</a>
         </li>
         <li class="nav-item">
-          <a href="login.html" class="nav-link">Sign In</a>
+          <a href="faculty.html" class="nav-link">Faculty</a>
+        </li>
+        <li class="nav-item">
+          <a href="reports.html" class="nav-link">Reports</a>
+        </li>
+        <li class="nav-item">
+          <a href="users.html" class="nav-link">Users</a>
+        </li>
+        <li class="nav-item">
+          <a href="settings.html" class="nav-link">Settings</a>
         </li>
       </ul>
     </nav>
   </header>
 
-  <!-- Main Workspace Layout -->
   <div id="app-layout" class="app-layout">
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+    <aside id="sidebar" class="sidebar" aria-label="Admin Sidebar">
       <div class="sidebar-drawer-header">
-        <span class="sidebar-drawer-title">Workspace Navigation</span>
+        <span class="sidebar-drawer-title">Admin Navigation</span>
         <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"/>
@@ -170,66 +177,66 @@
         </button>
       </div>
 
-      <p id="sidebar-heading" class="sidebar-title"><strong>Workspace Modules</strong></p>
+      <p id="sidebar-heading" class="sidebar-title"><strong>Administration</strong></p>
       <nav id="sidebar-nav" class="sidebar-nav" aria-labelledby="sidebar-heading">
         <div class="sidebar-group">
-          <p class="sidebar-group-label">Core Overview</p>
+          <p class="sidebar-group-label">Overview</p>
           <ul class="sidebar-list">
             <li class="sidebar-item">
-              <a href="../index.html" class="sidebar-link">
+              <a href="dashboard.html" class="sidebar-link">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-                <span>Dashboard Overview</span>
+                <span>Admin Dashboard</span>
               </a>
             </li>
           </ul>
         </div>
 
         <div class="sidebar-group">
-          <p class="sidebar-group-label">Student &amp; Academics</p>
+          <p class="sidebar-group-label">Academic Operations</p>
           <ul class="sidebar-list">
             <li class="sidebar-item">
               <a href="students.html" class="sidebar-link">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                <span>Student Directory</span>
+                <span>Students Directory</span>
               </a>
             </li>
             <li class="sidebar-item">
-              <a href="add-student.html" class="sidebar-link">
+              <a href="add-student.html" class="sidebar-link is-active" aria-current="page">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-                <span>Register New Student</span>
+                <span>Add Student</span>
               </a>
             </li>
             <li class="sidebar-item">
-              <a href="edit-student.html" class="sidebar-link is-active" aria-current="page">
-                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                <span>Update Student Record</span>
+              <a href="edit-student.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+                <span>Edit Student</span>
               </a>
             </li>
             <li class="sidebar-item">
               <a href="departments.html" class="sidebar-link">
-                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
-                <span>Manage Departments</span>
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                <span>Departments</span>
               </a>
             </li>
             <li class="sidebar-item">
               <a href="courses.html" class="sidebar-link">
                 <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-                <span>Manage Courses</span>
+                <span>Courses</span>
               </a>
             </li>
-          </ul>
-        </div>
-
-        <div class="sidebar-group">
-          <p class="sidebar-group-label">Upcoming Modules</p>
-          <ul class="sidebar-list">
+            <li class="sidebar-item">
+              <a href="faculty.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Faculty Management</span>
+              </a>
+            </li>
             <li class="sidebar-item">
               <span class="sidebar-link is-upcoming" aria-disabled="true">
                 <span class="sidebar-link-main">
-                  <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                   <span>Enrollments</span>
                 </span>
-                <span class="badge badge-neutral">Planned</span>
+                <span class="badge badge-neutral">Next</span>
               </span>
             </li>
             <li class="sidebar-item">
@@ -238,26 +245,32 @@
                   <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                   <span>Academic Records</span>
                 </span>
-                <span class="badge badge-neutral">Planned</span>
+                <span class="badge badge-neutral">Next</span>
               </span>
             </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Governance</p>
+          <ul class="sidebar-list">
             <li class="sidebar-item">
-              <span class="sidebar-link is-upcoming" aria-disabled="true">
-                <span class="sidebar-link-main">
-                  <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                  <span>Reports &amp; Analytics</span>
-                </span>
-                <span class="badge badge-neutral">Planned</span>
-              </span>
+              <a href="reports.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Reports</span>
+              </a>
             </li>
             <li class="sidebar-item">
-              <span class="sidebar-link is-upcoming" aria-disabled="true">
-                <span class="sidebar-link-main">
-                  <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                  <span>Settings</span>
-                </span>
-                <span class="badge badge-neutral">Planned</span>
-              </span>
+              <a href="users.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>User Management</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a href="settings.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Settings</span>
+              </a>
             </li>
           </ul>
         </div>
@@ -266,9 +279,15 @@
           <p class="sidebar-group-label">Account</p>
           <ul class="sidebar-list">
             <li class="sidebar-item">
-              <a href="login.html" class="sidebar-link">
-                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                <span>Sign In</span>
+              <a href="profile.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Admin Profile</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a href="logout.html" class="sidebar-link">
+                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Sign Out</span>
               </a>
             </li>
           </ul>
@@ -276,75 +295,69 @@
       </nav>
     </aside>
 
-    <!-- Main Edit Student Form Content -->
     <main id="main-content" class="main-content">
       <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <ol class="breadcrumb-list">
-          <li><a href="../index.html">Dashboard</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
           <li><a href="students.html">Students</a></li>
-          <li aria-current="page">Edit Student</li>
+          <li aria-current="page">Add Student</li>
         </ol>
       </nav>
-
-      <section id="edit-student-section" class="form-section" aria-labelledby="main-heading">
-        <h1 id="main-heading" class="page-title" tabindex="-1">Edit Student Record</h1>
+<section id="add-student-section" class="form-section" aria-labelledby="main-heading">
+        <h1 id="main-heading" class="page-title" tabindex="-1">Add New Student</h1>
         <p class="page-subtitle">
-          Load an existing student record from the directory once backend integration is connected.
+          Enter the student's identification, personal, contact, and academic enrollment information.
         </p>
 
-        <div class="empty-state empty-state--compact">
-          <p class="empty-state-title">No student record selected.</p>
-          <p class="empty-state-description">
-            Student data cannot be preloaded until backend records are connected. Use the form below to test frontend field validation.
-          </p>
-          <div class="empty-state-actions">
-            <a href="students.html" class="btn btn-secondary btn-sm">Back to Student Directory</a>
-          </div>
-        </div>
+        <div id="add-student-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
 
-        <div id="edit-student-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
-
-        <form id="edit-student-form" class="student-form" action="students.html" method="POST">
+        <form id="add-student-form" class="student-form" action="students.html" method="POST">
           <!-- Group 1: Identification & Personal Information -->
           <fieldset class="form-fieldset">
             <legend class="form-legend">Identification &amp; Personal Details</legend>
 
             <div class="form-grid">
               <div class="form-group">
-                <label for="edit-student-id">Student ID</label>
-                <p id="edit-student-id-hint" class="field-hint">
-                  System primary identifier (read-only when loaded from backend).
+                <label for="student-id">Student ID</label>
+                <p id="student-id-hint" class="field-hint">
+                  Unique institutional student identifier.
                 </p>
                 <input
                   type="text"
-                  id="edit-student-id"
+                  id="student-id"
                   name="student_id"
-                  placeholder="Loaded from backend record"
-                  aria-describedby="edit-student-id-hint"
-                  readonly
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="Enter student ID"
+                  aria-describedby="student-id-hint"
                   required
                 >
               </div>
 
               <div class="form-group">
-                <label for="edit-registration-number">Registration Number</label>
+                <label for="registration-number">Registration Number</label>
+                <p id="reg-number-hint" class="field-hint">
+                  Official academic registration code.
+                </p>
                 <input
                   type="text"
-                  id="edit-registration-number"
+                  id="registration-number"
                   name="registration_number"
                   autocorrect="off"
                   autocapitalize="characters"
                   spellcheck="false"
                   placeholder="Enter registration number"
+                  aria-describedby="reg-number-hint"
                   required
                 >
               </div>
 
               <div class="form-group">
-                <label for="edit-full-name">Full Name</label>
+                <label for="full-name">Full Name</label>
                 <input
                   type="text"
-                  id="edit-full-name"
+                  id="full-name"
                   name="full_name"
                   autocomplete="name"
                   maxlength="100"
@@ -354,10 +367,10 @@
               </div>
 
               <div class="form-group">
-                <label for="edit-date-of-birth">Date of Birth</label>
+                <label for="date-of-birth">Date of Birth</label>
                 <input
                   type="date"
-                  id="edit-date-of-birth"
+                  id="date-of-birth"
                   name="date_of_birth"
                   autocomplete="bday"
                   required
@@ -368,23 +381,23 @@
                 <legend class="form-legend">Gender</legend>
 
                 <div class="radio-option">
-                  <input type="radio" id="edit-gender-male" name="gender" value="Male" required>
-                  <label for="edit-gender-male">Male</label>
+                  <input type="radio" id="gender-male" name="gender" value="Male" required>
+                  <label for="gender-male">Male</label>
                 </div>
 
                 <div class="radio-option">
-                  <input type="radio" id="edit-gender-female" name="gender" value="Female">
-                  <label for="edit-gender-female">Female</label>
+                  <input type="radio" id="gender-female" name="gender" value="Female">
+                  <label for="gender-female">Female</label>
                 </div>
 
                 <div class="radio-option">
-                  <input type="radio" id="edit-gender-non-binary" name="gender" value="Non-binary">
-                  <label for="edit-gender-non-binary">Non-binary</label>
+                  <input type="radio" id="gender-non-binary" name="gender" value="Non-binary">
+                  <label for="gender-non-binary">Non-binary</label>
                 </div>
 
                 <div class="radio-option">
-                  <input type="radio" id="edit-gender-prefer-not" name="gender" value="Prefer not to say">
-                  <label for="edit-gender-prefer-not">Prefer not to say</label>
+                  <input type="radio" id="gender-prefer-not" name="gender" value="Prefer not to say">
+                  <label for="gender-prefer-not">Prefer not to say</label>
                 </div>
               </fieldset>
             </div>
@@ -396,10 +409,10 @@
 
             <div class="form-grid">
               <div class="form-group">
-                <label for="edit-email-address">Email Address</label>
+                <label for="email-address">Email Address</label>
                 <input
                   type="email"
-                  id="edit-email-address"
+                  id="email-address"
                   name="email"
                   inputmode="email"
                   autocomplete="email"
@@ -410,22 +423,26 @@
               </div>
 
               <div class="form-group">
-                <label for="edit-phone-number">Phone Number</label>
+                <label for="phone-number">Phone Number</label>
+                <p id="phone-hint" class="field-hint">
+                  Include country code if applicable.
+                </p>
                 <input
                   type="tel"
-                  id="edit-phone-number"
+                  id="phone-number"
                   name="phone"
                   inputmode="tel"
                   autocomplete="tel"
                   placeholder="Enter phone number"
+                  aria-describedby="phone-hint"
                   required
                 >
               </div>
 
               <div class="form-group form-group--full">
-                <label for="edit-address">Address</label>
+                <label for="address">Address</label>
                 <textarea
-                  id="edit-address"
+                  id="address"
                   name="address"
                   rows="3"
                   maxlength="300"
@@ -443,32 +460,38 @@
 
             <div class="form-grid">
               <div class="form-group">
-                <label for="edit-department">Department</label>
-                <select id="edit-department" name="department" required>
+                <label for="department">Department</label>
+                <p id="department-hint" class="field-hint">
+                  Departments load automatically once backend data is connected.
+                </p>
+                <select id="department" name="department" aria-describedby="department-hint" required>
                   <option value="">-- Select Department --</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label for="edit-course">Course</label>
-                <select id="edit-course" name="course" required>
+                <label for="course">Course</label>
+                <p id="course-hint" class="field-hint">
+                  Courses load automatically once backend data is connected.
+                </p>
+                <select id="course" name="course" aria-describedby="course-hint" required>
                   <option value="">-- Select Course --</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label for="edit-admission-date">Admission Date</label>
+                <label for="admission-date">Admission Date</label>
                 <input
                   type="date"
-                  id="edit-admission-date"
+                  id="admission-date"
                   name="admission_date"
                   required
                 >
               </div>
 
               <div class="form-group">
-                <label for="edit-student-status">Student Status</label>
-                <select id="edit-student-status" name="status" required>
+                <label for="student-status">Student Status</label>
+                <select id="student-status" name="status" required>
                   <option value="">-- Select Status --</option>
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
@@ -481,24 +504,24 @@
           </fieldset>
 
           <div class="form-actions">
-            <button type="submit" id="update-student-btn" class="btn btn-primary">Update Student</button>
-            <button type="reset" id="reset-changes-btn" class="btn btn-secondary">Reset Changes</button>
-            <a href="students.html" id="back-to-students-link" class="btn btn-link">Back to Students</a>
+            <button type="submit" id="save-student-btn" class="btn btn-primary">Save Student</button>
+            <button type="reset" id="reset-student-btn" class="btn btn-secondary">Reset Form</button>
+            <a href="students.html" id="cancel-add-link" class="btn btn-link">Cancel</a>
           </div>
         </form>
       </section>
     </main>
   </div>
 
-  <!-- Application Footer -->
   <footer id="app-footer" class="site-footer">
-    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Institutional Management Portal.</p>
+    <p>&copy; 2026 Student Management System (Enterprise CRUD System). Administrative Workspace.</p>
     <nav class="footer-nav" aria-label="Footer">
       <ul class="footer-links">
-        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="students.html">Students</a></li>
         <li><a href="departments.html">Departments</a></li>
         <li><a href="courses.html">Courses</a></li>
+        <li><a href="reports.html">Reports</a></li>
       </ul>
     </nav>
   </footer>

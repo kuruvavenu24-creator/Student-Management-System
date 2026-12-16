@@ -1,12 +1,11 @@
 'use strict';
 
 (() => {
-  const dom = window.SMSDom;
   const config = window.SMSConfig;
-  const dataService = window.SMSDataService;
-  const validation = window.SMSValidation;
+  const dom = window.SMSDom;
+  const shell = window.SMSShell;
 
-  if (!dom || !config || !dataService || !validation) {
+  if (!config || !dom) {
     console.error('[SMS] Required core modules failed to load before main.js.');
     return;
   }
@@ -19,459 +18,37 @@
       return config.PAGE_REGISTRY[bodyId];
     }
 
-    const fileName = window.location.pathname.split('/').pop() || 'index.html';
-    const fallbackId = Object.hasOwn(config.PATH_TO_PAGE_ID, fileName)
-      ? config.PATH_TO_PAGE_ID[fileName]
-      : '';
-
-    return Object.hasOwn(config.PAGE_REGISTRY, fallbackId)
-      ? config.PAGE_REGISTRY[fallbackId]
-      : null;
-  };
-
-  const bindValidatedForm = (formSelector, alertSelector, buildRules, serviceAction) =>
-    validation.bindValidatedForm(formSelector, alertSelector, buildRules, serviceAction);
-
-  /**
-   * Bind sortable table column buttons so they remain interactive and provide
-   * honest feedback while backend data is unconnected.
-   * @param {string} tableSelector
-   * @param {string} alertSelector
-   * @param {string} resourceKey
-   */
-  const bindSortableTableHeaders = (tableSelector, alertSelector, resourceKey) => {
-    const table = dom.selectOne(tableSelector);
-    const alertEl = dom.selectOne(alertSelector);
-
-    if (!dom.elementExists(table)) {
-      return;
-    }
-
-    const sortButtons = dom.selectAll('.sort-btn', table);
-    for (const button of sortButtons) {
-      dom.onEvent(button, 'click', () => {
-        const columnLabel = button.dataset.sortLabel || button.textContent?.trim() || 'column';
-        const result = dataService.sortTable(resourceKey);
-        const notice = `Cannot sort by ${columnLabel}: ${result.message}`;
-        validation.setFormAlert(alertEl, 'info', notice);
-      });
-    }
-  };
-
-  /**
-   * Synchronize global search header bar behavior across workspace pages.
-   * @param {string} currentPageKey
-   */
-  const initGlobalSearch = (currentPageKey) => {
-    const globalSearchForm = dom.selectOne('#global-search-form');
-    const globalSearchInput = dom.selectOne('#global-search-input');
-
-    if (!dom.elementExists(globalSearchForm) || !dom.elementExists(globalSearchInput)) {
-      return;
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const queryParam = params.get('q');
-    if (queryParam && !globalSearchInput.value) {
-      globalSearchInput.value = queryParam;
-    }
-
-    dom.onEvent(globalSearchForm, 'submit', (event) => {
-      const term = globalSearchInput.value.trim();
-
-      if (!term) {
-        event.preventDefault();
-        globalSearchInput.focus();
-        return;
+    const normalizedPath = window.location.pathname.replace(/\\/g, '/').toLowerCase();
+    for (const [suffix, pageId] of Object.entries(config.PATH_SUFFIX_TO_PAGE_ID)) {
+      if (normalizedPath.endsWith(`/${suffix}`) || normalizedPath.endsWith(suffix)) {
+        return config.PAGE_REGISTRY[pageId] ?? null;
       }
+    }
 
-      if (currentPageKey === 'students') {
-        event.preventDefault();
-        const directorySearch = dom.selectOne('#student-search');
-        const filterAlert = dom.selectOne('#student-filter-alert');
+    if (normalizedPath.endsWith('/index.html') || normalizedPath.endsWith('/')) {
+      return config.PAGE_REGISTRY['page-portal-index'] ?? null;
+    }
 
-        if (dom.elementExists(directorySearch)) {
-          directorySearch.value = term;
-        }
-        validation.setFormAlert(
-          filterAlert,
-          'info',
-          `No student records are loaded yet for "${term}". Search filtering activates once backend data is connected.`
-        );
-      }
-    });
+    return null;
   };
 
-  const buildStudentRules = (prefix, form) => {
-    const studentId = dom.selectOne(`#${prefix}student-id`, form);
-    const regNo = dom.selectOne(`#${prefix}registration-number`, form);
-    const fullName = dom.selectOne(`#${prefix}full-name`, form);
-    const dob = dom.selectOne(`#${prefix}date-of-birth`, form);
-    const genderPrimary = dom.selectOne(`#${prefix}gender-male`, form);
-    const checkedGender = dom.selectOne('input[name="gender"]:checked', form);
-    const email = dom.selectOne(`#${prefix}email-address`, form);
-    const phone = dom.selectOne(`#${prefix}phone-number`, form);
-    const address = dom.selectOne(`#${prefix}address`, form);
-    const department = dom.selectOne(`#${prefix}department`, form);
-    const course = dom.selectOne(`#${prefix}course`, form);
-    const admissionDate = dom.selectOne(`#${prefix}admission-date`, form);
-    const status = dom.selectOne(`#${prefix}student-status`, form);
-
-    return [
-      {
-        control: studentId,
-        validate: () => {
-          if (studentId?.hasAttribute('readonly') && !validation.isRequired(studentId.value)) {
-            return 'A student record must be loaded from the backend before editing.';
-          }
-          if (!validation.isRequired(studentId?.value)) return 'Student ID is required.';
-          return validation.isValidCode(studentId.value)
-            ? ''
-            : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
-        },
-      },
-      {
-        control: regNo,
-        validate: () => {
-          if (!validation.isRequired(regNo?.value)) return 'Registration Number is required.';
-          return validation.isValidCode(regNo.value)
-            ? ''
-            : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
-        },
-      },
-      {
-        control: fullName,
-        validate: () => {
-          if (!validation.isRequired(fullName?.value)) return 'Full Name is required.';
-          return fullName.value.trim().length >= 2 ? '' : 'Full Name must be at least 2 characters.';
-        },
-      },
-      {
-        control: dob,
-        validate: () => {
-          if (!validation.isRequired(dob?.value)) return 'Date of Birth is required.';
-          return validation.isValidDateString(dob.value) ? '' : 'Enter a valid Date of Birth.';
-        },
-      },
-      {
-        control: genderPrimary,
-        validate: () => (checkedGender ? '' : 'Please select a gender option.'),
-      },
-      {
-        control: email,
-        validate: () => {
-          if (!validation.isRequired(email?.value)) return 'Email Address is required.';
-          return validation.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
-        },
-      },
-      {
-        control: phone,
-        validate: () => {
-          if (!validation.isRequired(phone?.value)) return 'Phone Number is required.';
-          return validation.isValidPhone(phone.value)
-            ? ''
-            : 'Enter a valid phone number (7–15 digits).';
-        },
-      },
-      {
-        control: address,
-        validate: () => {
-          if (!validation.isRequired(address?.value)) return 'Address is required.';
-          return address.value.trim().length >= 5
-            ? ''
-            : 'Enter a complete residential address.';
-        },
-      },
-      {
-        control: department,
-        validate: () => {
-          if (department && department.options.length <= 1) {
-            return 'Department options will populate once backend data is connected.';
-          }
-          return validation.isRequired(department?.value) ? '' : 'Please select a department.';
-        },
-      },
-      {
-        control: course,
-        validate: () => {
-          if (course && course.options.length <= 1) {
-            return 'Course options will populate once backend data is connected.';
-          }
-          return validation.isRequired(course?.value) ? '' : 'Please select a course.';
-        },
-      },
-      {
-        control: admissionDate,
-        validate: () => {
-          if (!validation.isRequired(admissionDate?.value)) return 'Admission Date is required.';
-          if (!validation.isValidDateString(admissionDate.value)) {
-            return 'Enter a valid Admission Date.';
-          }
-          if (validation.isValidDateString(dob?.value) && admissionDate.value <= dob.value) {
-            return 'Admission Date must be later than Date of Birth.';
-          }
-          return '';
-        },
-      },
-      {
-        control: status,
-        validate: () => (validation.isRequired(status?.value) ? '' : 'Please select a student status.'),
-      },
-    ];
-  };
-
-  const initDashboardPage = () => {
-    const statsCards = dom.selectAll('#stats-grid .stat-card');
-    const recentStudentsTable = dom.selectOne('#recent-students-table');
-
-    if (statsCards.length === 0 || !dom.elementExists(recentStudentsTable)) {
-      console.warn('[SMS] Dashboard containers were not found.');
+  const dispatchPortalInitializer = (currentPage) => {
+    if (!currentPage) {
       return;
     }
 
-    bindSortableTableHeaders('#recent-students-table', '#recent-students-alert', 'students');
-  };
-
-  const initStudentsPage = () => {
-    const searchForm = dom.selectOne('#student-search-form');
-    const studentsTable = dom.selectOne('#students-table');
-    const filterAlert = dom.selectOne('#student-filter-alert');
-    const searchInput = dom.selectOne('#student-search');
-
-    if (!dom.elementExists(searchForm) || !dom.elementExists(studentsTable)) {
-      console.warn('[SMS] Student directory sections were not found.');
-      return;
-    }
-
-    bindSortableTableHeaders('#students-table', '#student-filter-alert', 'students');
-
-    const params = new URLSearchParams(window.location.search);
-    const queryParam = params.get('q');
-    if (queryParam && dom.elementExists(searchInput)) {
-      searchInput.value = queryParam;
-      validation.setFormAlert(
-        filterAlert,
-        'info',
-        `No student records are loaded yet for "${queryParam}". Search filtering activates once backend data is connected.`
-      );
-    }
-
-    dom.onEvent(searchForm, 'submit', (event) => {
-      event.preventDefault();
-      const result = dataService.filterStudents();
-      validation.setFormAlert(filterAlert, 'info', result.message);
+    const portalMap = Object.freeze({
+      auth: () => window.SMSAuth?.[currentPage.key]?.(),
+      admin: () => window.SMSAdmin?.init?.(currentPage.key),
+      faculty: () => window.SMSFaculty?.init?.(currentPage.key),
+      student: () => window.SMSStudent?.init?.(currentPage.key),
     });
 
-    dom.onEvent(searchForm, 'reset', () => {
-      window.requestAnimationFrame(() => {
-        validation.clearFormFeedback(searchForm, filterAlert);
-      });
-    });
-  };
-
-  const initAddStudentPage = () => {
-    const bound = bindValidatedForm(
-      '#add-student-form',
-      '#add-student-alert',
-      (form) => buildStudentRules('', form),
-      dataService.createStudent
-    );
-
-    if (!bound) {
-      console.warn('[SMS] Add Student form (#add-student-form) was not found.');
-      return;
-    }
-
-    const studentIdInput = dom.selectOne('#student-id');
-    dom.onEvent(bound.form, 'reset', () => {
-      window.requestAnimationFrame(() => {
-        if (dom.elementExists(studentIdInput) && typeof studentIdInput.focus === 'function') {
-          studentIdInput.focus();
-        }
-      });
-    });
-  };
-
-  const initEditStudentPage = () => {
-    const bound = bindValidatedForm(
-      '#edit-student-form',
-      '#edit-student-alert',
-      (form) => buildStudentRules('edit-', form),
-      dataService.updateStudent
-    );
-
-    if (!bound) {
-      console.warn('[SMS] Edit Student form (#edit-student-form) was not found.');
+    const runner = portalMap[currentPage.portal];
+    if (typeof runner === 'function') {
+      runner();
     }
   };
-
-  const initDepartmentsPage = () => {
-    const departmentsTable = dom.selectOne('#departments-table');
-    bindSortableTableHeaders('#departments-table', '#department-table-alert', 'departments');
-
-    const bound = bindValidatedForm(
-      '#department-form',
-      '#department-form-alert',
-      (form) => {
-        const code = dom.selectOne('#department-code', form);
-        const name = dom.selectOne('#department-name', form);
-        const head = dom.selectOne('#department-head', form);
-        const email = dom.selectOne('#department-email', form);
-        const status = dom.selectOne('#department-status', form);
-
-        return [
-          {
-            control: code,
-            validate: () => {
-              if (!validation.isRequired(code?.value)) return 'Department Code is required.';
-              return validation.isValidCode(code.value)
-                ? ''
-                : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
-            },
-          },
-          {
-            control: name,
-            validate: () => {
-              if (!validation.isRequired(name?.value)) return 'Department Name is required.';
-              return name.value.trim().length >= 2
-                ? ''
-                : 'Department Name must be at least 2 characters.';
-            },
-          },
-          {
-            control: head,
-            validate: () => {
-              if (!validation.isRequired(head?.value)) return 'Head of Department is required.';
-              return head.value.trim().length >= 2 ? '' : 'Enter a valid faculty name.';
-            },
-          },
-          {
-            control: email,
-            validate: () => {
-              if (!validation.isRequired(email?.value)) return 'Office Email is required.';
-              return validation.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
-            },
-          },
-          {
-            control: status,
-            validate: () => (validation.isRequired(status?.value) ? '' : 'Please select a status.'),
-          },
-        ];
-      },
-      dataService.createDepartment
-    );
-
-    if (!dom.elementExists(departmentsTable) || !bound) {
-      console.warn('[SMS] Department management sections were not found.');
-    }
-  };
-
-  const initCoursesPage = () => {
-    const coursesTable = dom.selectOne('#courses-table');
-    const courseFilterForm = dom.selectOne('#course-search-form');
-    const courseFilterAlert = dom.selectOne('#course-filter-alert');
-
-    bindSortableTableHeaders('#courses-table', '#course-filter-alert', 'courses');
-
-    if (dom.elementExists(courseFilterForm)) {
-      dom.onEvent(courseFilterForm, 'submit', (event) => {
-        event.preventDefault();
-        const result = dataService.filterCourses();
-        validation.setFormAlert(courseFilterAlert, 'info', result.message);
-      });
-
-      dom.onEvent(courseFilterForm, 'reset', () => {
-        window.requestAnimationFrame(() => {
-          validation.clearFormFeedback(courseFilterForm, courseFilterAlert);
-        });
-      });
-    }
-
-    const bound = bindValidatedForm(
-      '#course-form',
-      '#course-form-alert',
-      (form) => {
-        const code = dom.selectOne('#course-code', form);
-        const name = dom.selectOne('#course-name', form);
-        const department = dom.selectOne('#course-department', form);
-        const level = dom.selectOne('#course-level', form);
-        const duration = dom.selectOne('#course-duration', form);
-        const credits = dom.selectOne('#course-credits', form);
-        const status = dom.selectOne('#course-status', form);
-
-        return [
-          {
-            control: code,
-            validate: () => {
-              if (!validation.isRequired(code?.value)) return 'Course Code is required.';
-              return validation.isValidCode(code.value)
-                ? ''
-                : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
-            },
-          },
-          {
-            control: name,
-            validate: () => {
-              if (!validation.isRequired(name?.value)) return 'Course Name is required.';
-              return name.value.trim().length >= 2
-                ? ''
-                : 'Course Name must be at least 2 characters.';
-            },
-          },
-          {
-            control: department,
-            validate: () => {
-              if (department && department.options.length <= 1) {
-                return 'Department options will populate once backend data is connected.';
-              }
-              return validation.isRequired(department?.value) ? '' : 'Please select a department.';
-            },
-          },
-          {
-            control: level,
-            validate: () =>
-              validation.isRequired(level?.value) ? '' : 'Please select a program level.',
-          },
-          {
-            control: duration,
-            validate: () =>
-              validation.isValidIntegerInRange(duration?.value, 1, 6)
-                ? ''
-                : 'Duration must be a whole number from 1 to 6 years.',
-          },
-          {
-            control: credits,
-            validate: () =>
-              validation.isValidIntegerInRange(credits?.value, 10, 300)
-                ? ''
-                : 'Total Credits must be a whole number from 10 to 300.',
-          },
-          {
-            control: status,
-            validate: () =>
-              validation.isRequired(status?.value) ? '' : 'Please select a course status.',
-          },
-        ];
-      },
-      dataService.createCourse
-    );
-
-    if (!dom.elementExists(coursesTable) || !bound) {
-      console.warn('[SMS] Course management sections were not found.');
-    }
-  };
-
-  const PAGE_INITIALIZERS = Object.freeze({
-    dashboard: initDashboardPage,
-    students: initStudentsPage,
-    addStudent: initAddStudentPage,
-    editStudent: initEditStudentPage,
-    departments: initDepartmentsPage,
-    courses: initCoursesPage,
-    login: () => window.SMSAuth?.login?.(),
-    forgotPassword: () => window.SMSAuth?.forgotPassword?.(),
-    resetPassword: () => window.SMSAuth?.resetPassword?.(),
-  });
 
   const initializeApp = () => {
     if (isAppInitialized) {
@@ -480,11 +57,16 @@
 
     try {
       isAppInitialized = true;
-      dom.initResponsiveDrawer();
-      dom.initPopoverTriggerAria();
-      dom.initPasswordToggles();
-
       const currentPage = detectCurrentPage();
+
+      if (shell) {
+        shell.init(currentPage);
+      } else {
+        dom.initResponsiveDrawer();
+        dom.initPopoverTriggerAria();
+        dom.initPasswordToggles();
+      }
+
       console.info(`[SMS] Application initialized (${config.BACKEND.mode}).`);
 
       if (!currentPage) {
@@ -492,16 +74,8 @@
         return;
       }
 
-      initGlobalSearch(currentPage.key);
       console.info(`[SMS] Active page detected: ${currentPage.label} (#${currentPage.id}).`);
-
-      const initPage = Object.hasOwn(PAGE_INITIALIZERS, currentPage.key)
-        ? PAGE_INITIALIZERS[currentPage.key]
-        : null;
-
-      if (typeof initPage === 'function') {
-        initPage();
-      }
+      dispatchPortalInitializer(currentPage);
     } catch (error) {
       console.error('[SMS] Application initialization failed:', error);
     }
