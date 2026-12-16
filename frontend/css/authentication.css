@@ -248,6 +248,15 @@
     gap: 0.25rem;
   }
 
+  .auth-requirement-item {
+    transition: color var(--transition-fast);
+  }
+
+  .auth-requirement-item.is-met {
+    color: var(--color-success-text);
+    font-weight: 600;
+  }
+
   .auth-help {
     margin-block-start: var(--space-6);
     padding-block-start: var(--space-4);

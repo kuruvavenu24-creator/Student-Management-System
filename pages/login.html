@@ -17,6 +17,7 @@
   <script src="../frontend/js/dom.js" defer></script>
   <script src="../frontend/js/services/api.service.js" defer></script>
   <script src="../frontend/js/validators.js" defer></script>
+  <script src="../frontend/js/portals/auth.js" defer></script>
   <script src="../frontend/js/main.js" defer></script>
 </head>
 <body id="page-login" class="auth-body">
@@ -37,17 +38,17 @@
       <span class="brand-subtitle">Institutional Academic Portal</span>
     </div>
 
-    <a href="../index.html" class="auth-topbar-link">Return to Dashboard</a>
+    <a href="../index.html" class="auth-topbar-link">Return to Portal Entry</a>
   </header>
 
   <!-- Main Authentication Card -->
   <main id="main-content" class="auth-main">
-    <section id="admin-login-section" class="auth-section" aria-labelledby="main-heading">
+    <section id="login-section" class="auth-section" aria-labelledby="main-heading">
       <div class="auth-card-header">
-        <span class="auth-eyebrow">Portal Access</span>
+        <span class="auth-eyebrow">Unified Portal Sign In</span>
         <h1 id="main-heading" class="page-title" tabindex="-1">Sign In</h1>
         <p class="auth-subtitle">
-          Sign in with your institutional email address or username to access the system.
+          Enter your institutional credentials to sign in. Your assigned portal and permissions are determined after authentication.
         </p>
       </div>
 
@@ -58,13 +59,13 @@
           <path d="M12 8h.01"/>
         </svg>
         <span>
-          <strong>Backend Authentication Pending:</strong> This form validates input formatting on the frontend only. Account authentication and role assignment require a connected backend service.
+          <strong>Backend Authentication Pending:</strong> This form validates input formatting on the frontend only. Account authentication and role routing require a connected backend service.
         </span>
       </div>
 
       <div id="login-form-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
 
-      <form id="admin-login-form" class="auth-form" action="login.html" method="POST">
+      <form id="login-form" class="auth-form" action="login.html" method="POST">
         <fieldset class="form-fieldset">
           <legend class="form-legend">Account Credentials</legend>
 

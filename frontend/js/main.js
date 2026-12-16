@@ -29,85 +29,8 @@
       : null;
   };
 
-  /**
-   * Bind live error clearing on input/change events across a form.
-   * @param {HTMLFormElement} form
-   * @param {Element | null} alertEl
-   */
-  const bindLiveErrorClear = (form, alertEl) => {
-    const controls = dom.selectAll('input, select, textarea', form);
-
-    for (const control of controls) {
-      const clearHandler = () => {
-        if (control.getAttribute('type') === 'radio' && control.getAttribute('name')) {
-          const groupRadios = dom.selectAll(
-            `input[type="radio"][name="${control.getAttribute('name')}"]`,
-            form
-          );
-          for (const radio of groupRadios) {
-            validation.clearFieldError(radio);
-          }
-        } else {
-          validation.clearFieldError(control);
-        }
-
-        if (alertEl?.classList.contains('form-alert--error')) {
-          validation.setFormAlert(alertEl, '', '');
-        }
-      };
-
-      dom.onEvent(control, 'input', clearHandler);
-      dom.onEvent(control, 'change', clearHandler);
-    }
-  };
-
-  /**
-   * Shared HTML5 + JS validation binder that stops unimplemented form submissions
-   * and delegates to the backend service adapter for honest status messaging.
-   * @param {string} formSelector
-   * @param {string} alertSelector
-   * @param {(form: HTMLFormElement) => Array} buildRules
-   * @param {() => { ok: boolean, message: string }} serviceAction
-   */
-  const bindValidatedForm = (formSelector, alertSelector, buildRules, serviceAction) => {
-    const form = dom.selectOne(formSelector);
-    const alertEl = dom.selectOne(alertSelector);
-
-    if (!dom.elementExists(form)) {
-      return null;
-    }
-
-    form.setAttribute('novalidate', '');
-    bindLiveErrorClear(form, alertEl);
-
-    dom.onEvent(form, 'submit', (event) => {
-      event.preventDefault();
-
-      const { valid, firstInvalidControl } = validation.validateRules(buildRules(form));
-      if (!valid) {
-        validation.setFormAlert(
-          alertEl,
-          'error',
-          'Please correct the highlighted validation errors before continuing.'
-        );
-        if (firstInvalidControl && typeof firstInvalidControl.focus === 'function') {
-          firstInvalidControl.focus();
-        }
-        return;
-      }
-
-      const result = serviceAction();
-      validation.setFormAlert(alertEl, result.ok ? 'success' : 'info', result.message);
-    });
-
-    dom.onEvent(form, 'reset', () => {
-      window.requestAnimationFrame(() => {
-        validation.clearFormFeedback(form, alertEl);
-      });
-    });
-
-    return { form, alertEl };
-  };
+  const bindValidatedForm = (formSelector, alertSelector, buildRules, serviceAction) =>
+    validation.bindValidatedForm(formSelector, alertSelector, buildRules, serviceAction);
 
   /**
    * Bind sortable table column buttons so they remain interactive and provide
@@ -538,120 +461,6 @@
     }
   };
 
-  const initLoginPage = () => {
-    const bound = bindValidatedForm(
-      '#admin-login-form',
-      '#login-form-alert',
-      (form) => {
-        const identifier = dom.selectOne('#login-email', form);
-        const password = dom.selectOne('#login-password', form);
-
-        return [
-          {
-            control: identifier,
-            validate: () => {
-              if (!validation.isRequired(identifier?.value)) {
-                return 'Email address or username is required.';
-              }
-              return validation.isValidEmailOrUsername(identifier.value)
-                ? ''
-                : 'Enter a valid email address or username (3–64 characters).';
-            },
-          },
-          {
-            control: password,
-            validate: () => {
-              if (!validation.isRequired(password?.value)) return 'Password is required.';
-              return password.value.length >= 8
-                ? ''
-                : 'Password must be at least 8 characters long.';
-            },
-          },
-        ];
-      },
-      dataService.authenticate
-    );
-
-    if (!bound) {
-      console.warn('[SMS] Login form (#admin-login-form) was not found.');
-    }
-  };
-
-  const initForgotPasswordPage = () => {
-    const bound = bindValidatedForm(
-      '#forgot-password-form',
-      '#forgot-form-alert',
-      (form) => {
-        const email = dom.selectOne('#forgot-email', form);
-        return [
-          {
-            control: email,
-            validate: () => {
-              if (!validation.isRequired(email?.value)) {
-                return 'Institutional Email Address is required.';
-              }
-              return validation.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
-            },
-          },
-        ];
-      },
-      dataService.requestPasswordReset
-    );
-
-    if (!bound) {
-      console.warn('[SMS] Forgot Password form (#forgot-password-form) was not found.');
-    }
-  };
-
-  const initResetPasswordPage = () => {
-    const bound = bindValidatedForm(
-      '#reset-password-form',
-      '#reset-form-alert',
-      (form) => {
-        const code = dom.selectOne('#reset-code', form);
-        const newPassword = dom.selectOne('#reset-new-password', form);
-        const confirmPassword = dom.selectOne('#reset-confirm-password', form);
-
-        return [
-          {
-            control: code,
-            validate: () => {
-              if (!validation.isRequired(code?.value)) return 'Verification Code is required.';
-              return /^\d{4,12}$/.test(code.value.trim())
-                ? ''
-                : 'Enter a valid numeric verification code.';
-            },
-          },
-          {
-            control: newPassword,
-            validate: () => {
-              if (!validation.isRequired(newPassword?.value)) return 'New Password is required.';
-              return newPassword.value.length >= 8
-                ? ''
-                : 'New Password must be at least 8 characters long.';
-            },
-          },
-          {
-            control: confirmPassword,
-            validate: () => {
-              if (!validation.isRequired(confirmPassword?.value)) {
-                return 'Please confirm your new password.';
-              }
-              return confirmPassword.value === newPassword?.value
-                ? ''
-                : 'Passwords do not match.';
-            },
-          },
-        ];
-      },
-      dataService.confirmPasswordReset
-    );
-
-    if (!bound) {
-      console.warn('[SMS] Reset Password form (#reset-password-form) was not found.');
-    }
-  };
-
   const PAGE_INITIALIZERS = Object.freeze({
     dashboard: initDashboardPage,
     students: initStudentsPage,
@@ -659,9 +468,9 @@
     editStudent: initEditStudentPage,
     departments: initDepartmentsPage,
     courses: initCoursesPage,
-    login: initLoginPage,
-    forgotPassword: initForgotPasswordPage,
-    resetPassword: initResetPasswordPage,
+    login: () => window.SMSAuth?.login?.(),
+    forgotPassword: () => window.SMSAuth?.forgotPassword?.(),
+    resetPassword: () => window.SMSAuth?.resetPassword?.(),
   });
 
   const initializeApp = () => {

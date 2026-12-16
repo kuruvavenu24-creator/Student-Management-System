@@ -256,6 +256,96 @@
     };
   };
 
+  /**
+   * Bind live error clearing on input/change events across a form.
+   * @param {HTMLFormElement} form
+   * @param {Element | null} alertEl
+   */
+  const bindLiveErrorClear = (form, alertEl) => {
+    if (!(form instanceof HTMLFormElement)) {
+      return;
+    }
+
+    const dom = window.SMSDom;
+    const attach = dom?.onEvent ?? ((target, type, fn) => target.addEventListener(type, fn));
+    const controls = Array.from(form.querySelectorAll('input, select, textarea'));
+
+    for (const control of controls) {
+      const clearHandler = () => {
+        if (control.getAttribute('type') === 'radio' && control.getAttribute('name')) {
+          const radios = Array.from(
+            form.querySelectorAll(`input[type="radio"][name="${control.getAttribute('name')}"]`)
+          );
+          for (const radio of radios) {
+            clearFieldError(radio);
+          }
+        } else {
+          clearFieldError(control);
+        }
+
+        if (alertEl?.classList.contains('form-alert--error')) {
+          setFormAlert(alertEl, '', '');
+        }
+      };
+
+      attach(control, 'input', clearHandler);
+      attach(control, 'change', clearHandler);
+    }
+  };
+
+  /**
+   * Bind client-side validation to an HTML5 form and invoke actionCallback on valid submit.
+   * Prevents unimplemented HTTP submissions and keeps feedback honest.
+   * @param {string} formSelector
+   * @param {string} alertSelector
+   * @param {(form: HTMLFormElement, validation: object) => Array} buildRules
+   * @param {(form: HTMLFormElement) => { ok: boolean, message: string }} serviceAction
+   */
+  const bindValidatedForm = (formSelector, alertSelector, buildRules, serviceAction) => {
+    const form = document.querySelector(formSelector);
+    const alertEl = document.querySelector(alertSelector);
+
+    if (!(form instanceof HTMLFormElement)) {
+      return null;
+    }
+
+    const dom = window.SMSDom;
+    const attach = dom?.onEvent ?? ((target, type, fn) => target.addEventListener(type, fn));
+
+    form.setAttribute('novalidate', '');
+    bindLiveErrorClear(form, alertEl);
+
+    attach(form, 'submit', (event) => {
+      event.preventDefault();
+
+      const { valid, firstInvalidControl } = validateRules(buildRules(form, window.SMSValidation));
+      if (!valid) {
+        setFormAlert(
+          alertEl,
+          'error',
+          'Please correct the highlighted validation errors before continuing.'
+        );
+        if (firstInvalidControl && typeof firstInvalidControl.focus === 'function') {
+          firstInvalidControl.focus();
+        }
+        return;
+      }
+
+      const result = typeof serviceAction === 'function' ? serviceAction(form) : null;
+      if (result && typeof result.message === 'string') {
+        setFormAlert(alertEl, result.ok ? 'success' : 'info', result.message);
+      }
+    });
+
+    attach(form, 'reset', () => {
+      window.requestAnimationFrame(() => {
+        clearFormFeedback(form, alertEl);
+      });
+    });
+
+    return { form, alertEl };
+  };
+
   window.SMSValidation = Object.freeze({
     isRequired,
     isValidEmail,
@@ -270,5 +360,7 @@
     setFormAlert,
     clearFormFeedback,
     validateRules,
+    bindLiveErrorClear,
+    bindValidatedForm,
   });
 })();
