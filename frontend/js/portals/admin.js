@@ -277,57 +277,135 @@
     }
   };
 
+  const buildDepartmentRules = (prefix, form, v) => {
+    const code = dom.selectOne(`#${prefix}department-code`, form);
+    const name = dom.selectOne(`#${prefix}department-name`, form);
+    const head = dom.selectOne(`#${prefix}department-head`, form);
+    const email = dom.selectOne(`#${prefix}department-email`, form);
+    const status = dom.selectOne(`#${prefix}department-status`, form);
+
+    return [
+      {
+        control: code,
+        validate: () => {
+          if (code?.hasAttribute('readonly') && !v.isRequired(code.value)) {
+            return 'Department record must load from the backend before editing.';
+          }
+          if (!v.isRequired(code?.value)) return 'Department Code is required.';
+          return v.isValidCode(code.value)
+            ? ''
+            : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
+        },
+      },
+      {
+        control: name,
+        validate: () => {
+          if (!v.isRequired(name?.value)) return 'Department Name is required.';
+          return name.value.trim().length >= 2 ? '' : 'Department Name must be at least 2 characters.';
+        },
+      },
+      {
+        control: head,
+        validate: () => {
+          if (!v.isRequired(head?.value)) return 'Head of Department is required.';
+          return head.value.trim().length >= 2 ? '' : 'Enter a valid faculty name.';
+        },
+      },
+      {
+        control: email,
+        validate: () => {
+          if (!v.isRequired(email?.value)) return 'Office Email is required.';
+          return v.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
+        },
+      },
+      {
+        control: status,
+        validate: () => (v.isRequired(status?.value) ? '' : 'Please select a status.'),
+      },
+    ];
+  };
+
   const initDepartmentsPage = () => {
     shell.bindSortableTableHeaders('#departments-table', '#department-table-alert', 'departments');
     validation.bindValidatedForm(
       '#department-form',
       '#department-form-alert',
-      (form, v) => {
-        const code = dom.selectOne('#department-code', form);
-        const name = dom.selectOne('#department-name', form);
-        const head = dom.selectOne('#department-head', form);
-        const email = dom.selectOne('#department-email', form);
-        const status = dom.selectOne('#department-status', form);
-
-        return [
-          {
-            control: code,
-            validate: () => {
-              if (!v.isRequired(code?.value)) return 'Department Code is required.';
-              return v.isValidCode(code.value)
-                ? ''
-                : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
-            },
-          },
-          {
-            control: name,
-            validate: () => {
-              if (!v.isRequired(name?.value)) return 'Department Name is required.';
-              return name.value.trim().length >= 2 ? '' : 'Department Name must be at least 2 characters.';
-            },
-          },
-          {
-            control: head,
-            validate: () => {
-              if (!v.isRequired(head?.value)) return 'Head of Department is required.';
-              return head.value.trim().length >= 2 ? '' : 'Enter a valid faculty name.';
-            },
-          },
-          {
-            control: email,
-            validate: () => {
-              if (!v.isRequired(email?.value)) return 'Office Email is required.';
-              return v.isValidEmail(email.value) ? '' : 'Enter a valid email address.';
-            },
-          },
-          {
-            control: status,
-            validate: () => (v.isRequired(status?.value) ? '' : 'Please select a status.'),
-          },
-        ];
-      },
+      (form, v) => buildDepartmentRules('', form, v),
       dataService.createDepartment
     );
+  };
+
+  const initDepartmentDetailsPage = () => {
+    shell.bindSortableTableHeaders('#dept-courses-table', '#department-details-alert', 'courses');
+    validation.bindValidatedForm(
+      '#edit-department-form',
+      '#edit-department-alert',
+      (form, v) => buildDepartmentRules('edit-', form, v),
+      dataService.updateDepartment
+    );
+  };
+
+  const buildCourseRules = (prefix, form, v) => {
+    const code = dom.selectOne(`#${prefix}course-code`, form);
+    const name = dom.selectOne(`#${prefix}course-name`, form);
+    const department = dom.selectOne(`#${prefix}course-department`, form);
+    const level = dom.selectOne(`#${prefix}course-level`, form);
+    const duration = dom.selectOne(`#${prefix}course-duration`, form);
+    const credits = dom.selectOne(`#${prefix}course-credits`, form);
+    const status = dom.selectOne(`#${prefix}course-status`, form);
+
+    return [
+      {
+        control: code,
+        validate: () => {
+          if (code?.hasAttribute('readonly') && !v.isRequired(code.value)) {
+            return 'Course record must load from the backend before editing.';
+          }
+          if (!v.isRequired(code?.value)) return 'Course Code is required.';
+          return v.isValidCode(code.value)
+            ? ''
+            : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
+        },
+      },
+      {
+        control: name,
+        validate: () => {
+          if (!v.isRequired(name?.value)) return 'Course Name is required.';
+          return name.value.trim().length >= 2 ? '' : 'Course Name must be at least 2 characters.';
+        },
+      },
+      {
+        control: department,
+        validate: () => {
+          if (department && department.options.length <= 1) {
+            return 'Department options will populate once backend data is connected.';
+          }
+          return v.isRequired(department?.value) ? '' : 'Please select a department.';
+        },
+      },
+      {
+        control: level,
+        validate: () => (v.isRequired(level?.value) ? '' : 'Please select a program level.'),
+      },
+      {
+        control: duration,
+        validate: () =>
+          v.isValidIntegerInRange(duration?.value, 1, 6)
+            ? ''
+            : 'Duration must be a whole number from 1 to 6 years.',
+      },
+      {
+        control: credits,
+        validate: () =>
+          v.isValidIntegerInRange(credits?.value, 10, 300)
+            ? ''
+            : 'Total Credits must be a whole number from 10 to 300.',
+      },
+      {
+        control: status,
+        validate: () => (v.isRequired(status?.value) ? '' : 'Please select a course status.'),
+      },
+    ];
   };
 
   const initCoursesPage = () => {
@@ -351,66 +429,168 @@
     validation.bindValidatedForm(
       '#course-form',
       '#course-form-alert',
+      (form, v) => buildCourseRules('', form, v),
+      dataService.createCourse
+    );
+  };
+
+  const initCourseDetailsPage = () => {
+    shell.bindSortableTableHeaders('#course-enrollments-table', '#course-details-alert', 'enrollments');
+    validation.bindValidatedForm(
+      '#edit-course-form',
+      '#edit-course-alert',
+      (form, v) => buildCourseRules('edit-', form, v),
+      dataService.updateCourse
+    );
+  };
+
+  const initEnrollmentsPage = () => {
+    const filterForm = dom.selectOne('#enrollment-search-form');
+    const filterAlert = dom.selectOne('#enrollment-filter-alert');
+
+    shell.bindSortableTableHeaders('#enrollments-table', '#enrollment-filter-alert', 'enrollments');
+
+    if (dom.elementExists(filterForm)) {
+      dom.onEvent(filterForm, 'submit', (event) => {
+        event.preventDefault();
+        validation.setFormAlert(
+          filterAlert,
+          'info',
+          'No enrollment records available yet. Filtering activates once backend records are connected.'
+        );
+      });
+
+      dom.onEvent(filterForm, 'reset', () => {
+        window.requestAnimationFrame(() => validation.clearFormFeedback(filterForm, filterAlert));
+      });
+    }
+
+    validation.bindValidatedForm(
+      '#enrollment-form',
+      '#enrollment-form-alert',
       (form, v) => {
-        const code = dom.selectOne('#course-code', form);
-        const name = dom.selectOne('#course-name', form);
-        const department = dom.selectOne('#course-department', form);
-        const level = dom.selectOne('#course-level', form);
-        const duration = dom.selectOne('#course-duration', form);
-        const credits = dom.selectOne('#course-credits', form);
-        const status = dom.selectOne('#course-status', form);
+        const student = dom.selectOne('#enrollment-student', form);
+        const course = dom.selectOne('#enrollment-course', form);
+        const year = dom.selectOne('#enrollment-year', form);
+        const semester = dom.selectOne('#enrollment-semester', form);
+        const enrollDate = dom.selectOne('#enrollment-date', form);
+        const status = dom.selectOne('#enrollment-status', form);
 
         return [
           {
-            control: code,
+            control: student,
             validate: () => {
-              if (!v.isRequired(code?.value)) return 'Course Code is required.';
-              return v.isValidCode(code.value)
-                ? ''
-                : 'Use 2 to 32 letters, numbers, hyphens, or underscores.';
-            },
-          },
-          {
-            control: name,
-            validate: () => {
-              if (!v.isRequired(name?.value)) return 'Course Name is required.';
-              return name.value.trim().length >= 2 ? '' : 'Course Name must be at least 2 characters.';
-            },
-          },
-          {
-            control: department,
-            validate: () => {
-              if (department && department.options.length <= 1) {
-                return 'Department options will populate once backend data is connected.';
+              if (student && student.options.length <= 1) {
+                return 'Student options populate once backend records are connected.';
               }
-              return v.isRequired(department?.value) ? '' : 'Please select a department.';
+              return v.isRequired(student?.value) ? '' : 'Please select a student.';
             },
           },
           {
-            control: level,
-            validate: () => (v.isRequired(level?.value) ? '' : 'Please select a program level.'),
+            control: course,
+            validate: () => {
+              if (course && course.options.length <= 1) {
+                return 'Course options populate once backend records are connected.';
+              }
+              return v.isRequired(course?.value) ? '' : 'Please select a course.';
+            },
           },
           {
-            control: duration,
-            validate: () =>
-              v.isValidIntegerInRange(duration?.value, 1, 6)
-                ? ''
-                : 'Duration must be a whole number from 1 to 6 years.',
+            control: year,
+            validate: () => {
+              if (year && year.options.length <= 1) {
+                return 'Academic Year options populate once backend records are connected.';
+              }
+              return v.isRequired(year?.value) ? '' : 'Please select an academic year.';
+            },
           },
           {
-            control: credits,
+            control: semester,
+            validate: () => (v.isRequired(semester?.value) ? '' : 'Please select a semester.'),
+          },
+          {
+            control: enrollDate,
             validate: () =>
-              v.isValidIntegerInRange(credits?.value, 10, 300)
-                ? ''
-                : 'Total Credits must be a whole number from 10 to 300.',
+              v.isValidDateString(enrollDate?.value) ? '' : 'Enter a valid Enrollment Date.',
           },
           {
             control: status,
-            validate: () => (v.isRequired(status?.value) ? '' : 'Please select a course status.'),
+            validate: () => (v.isRequired(status?.value) ? '' : 'Please select an enrollment status.'),
           },
         ];
       },
-      dataService.createCourse
+      dataService.createEnrollment
+    );
+  };
+
+  const initAcademicRecordsPage = () => {
+    const filterForm = dom.selectOne('#academic-filter-form');
+    const filterAlert = dom.selectOne('#academic-filter-alert');
+
+    shell.bindSortableTableHeaders('#academic-records-table', '#academic-filter-alert', 'academicRecords');
+
+    if (dom.elementExists(filterForm)) {
+      dom.onEvent(filterForm, 'submit', (event) => {
+        event.preventDefault();
+        validation.setFormAlert(
+          filterAlert,
+          'info',
+          'No academic records available yet. Term filtering activates once backend integration is connected.'
+        );
+      });
+
+      dom.onEvent(filterForm, 'reset', () => {
+        window.requestAnimationFrame(() => validation.clearFormFeedback(filterForm, filterAlert));
+      });
+    }
+
+    validation.bindValidatedForm(
+      '#academic-record-form',
+      '#academic-record-alert',
+      (form, v) => {
+        const student = dom.selectOne('#record-student', form);
+        const course = dom.selectOne('#record-course', form);
+        const marks = dom.selectOne('#record-marks', form);
+        const grade = dom.selectOne('#record-grade', form);
+        const resultStatus = dom.selectOne('#record-result-status', form);
+
+        return [
+          {
+            control: student,
+            validate: () => {
+              if (student && student.options.length <= 1) {
+                return 'Student options populate once backend records are connected.';
+              }
+              return v.isRequired(student?.value) ? '' : 'Please select a student.';
+            },
+          },
+          {
+            control: course,
+            validate: () => {
+              if (course && course.options.length <= 1) {
+                return 'Course options populate once backend records are connected.';
+              }
+              return v.isRequired(course?.value) ? '' : 'Please select a course.';
+            },
+          },
+          {
+            control: marks,
+            validate: () =>
+              v.isValidIntegerInRange(marks?.value, 0, 100)
+                ? ''
+                : 'Marks must be a whole percentage from 0 to 100.',
+          },
+          {
+            control: grade,
+            validate: () => (v.isRequired(grade?.value) ? '' : 'Please select a grade.'),
+          },
+          {
+            control: resultStatus,
+            validate: () => (v.isRequired(resultStatus?.value) ? '' : 'Please select a result status.'),
+          },
+        ];
+      },
+      dataService.recordGrades
     );
   };
 
@@ -603,7 +783,11 @@
     editStudent: initEditStudentPage,
     studentDetails: initStudentDetailsPage,
     departments: initDepartmentsPage,
+    departmentDetails: initDepartmentDetailsPage,
     courses: initCoursesPage,
+    courseDetails: initCourseDetailsPage,
+    enrollments: initEnrollmentsPage,
+    academicRecords: initAcademicRecordsPage,
     faculty: initFacultyPage,
     reports: initReportsPage,
     settings: initSettingsPage,
