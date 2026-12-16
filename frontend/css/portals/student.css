@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Student Portal Layout & Theme Extensions
+   Scope: Dedicated student self-service learning workspace (pages/student/*)
+   ========================================================================== */
+
+body.portal-student {
+  --portal-accent: #0284C7;
+  --portal-accent-strong: #0369A1;
+  --portal-accent-subtle: color-mix(in oklab, #0284C7 9%, var(--color-surface));
+  --portal-accent-border: color-mix(in oklab, #0284C7 36%, var(--color-surface));
+}
+
+@layer components {
+  .portal-student .brand-mark {
+    background-color: var(--portal-accent);
+  }
+
+  .portal-student .sidebar-link:is(.is-active, [aria-current="page"]) {
+    background-color: var(--portal-accent-subtle);
+    color: var(--portal-accent-strong);
+    border-color: var(--portal-accent-border);
+  }
+
+  .portal-student .sidebar-link:is(.is-active, [aria-current="page"]) .sidebar-icon {
+    color: var(--portal-accent);
+  }
+
+  /* Three-Pillar Student Standing Overview */
+  .student-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-4);
+  }
+
+  .student-pillar-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-inline-start: 4px solid var(--portal-accent);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Student Split Focus Workspace (Courses + Advisories) */
+  .student-focus-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .student-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-inline-size: 0;
+  }
+
+  .self-service-list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .self-service-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .self-service-link:hover {
+    border-color: var(--portal-accent-border);
+    background-color: var(--portal-accent-subtle);
+    color: var(--portal-accent-strong);
+  }
+}
+
+@media (max-width: 1024px) {
+  .student-focus-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

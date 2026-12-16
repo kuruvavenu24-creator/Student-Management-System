@@ -207,6 +207,10 @@
       dialog.setAttribute('aria-labelledby', 'sms-confirm-title');
       dialog.setAttribute('aria-describedby', 'sms-confirm-message');
 
+      const dialogForm = document.createElement('form');
+      dialogForm.method = 'dialog';
+      dialogForm.className = 'modal-dialog-form';
+
       const header = document.createElement('div');
       header.className = 'modal-header';
 
@@ -215,7 +219,8 @@
       heading.className = 'modal-title';
 
       const closeIconBtn = document.createElement('button');
-      closeIconBtn.type = 'button';
+      closeIconBtn.type = 'submit';
+      closeIconBtn.value = 'cancel';
       closeIconBtn.className = 'btn btn-secondary btn-sm';
       closeIconBtn.textContent = 'Close';
       closeIconBtn.dataset.dialogAction = 'cancel';
@@ -232,25 +237,28 @@
       footer.className = 'modal-footer';
 
       const cancelBtn = document.createElement('button');
-      cancelBtn.type = 'button';
+      cancelBtn.type = 'submit';
+      cancelBtn.value = 'cancel';
       cancelBtn.className = 'btn btn-secondary';
       cancelBtn.dataset.dialogAction = 'cancel';
+      cancelBtn.setAttribute('autofocus', '');
 
       const confirmBtn = document.createElement('button');
-      confirmBtn.type = 'button';
+      confirmBtn.type = 'submit';
+      confirmBtn.value = 'confirm';
       confirmBtn.className = 'btn btn-danger';
       confirmBtn.dataset.dialogAction = 'confirm';
 
       footer.append(cancelBtn, confirmBtn);
-      dialog.append(header, body, footer);
+      dialogForm.append(header, body, footer);
+      dialog.appendChild(dialogForm);
       document.body.appendChild(dialog);
     }
 
     const titleEl = selectOne('#sms-confirm-title', dialog);
     const messageEl = selectOne('#sms-confirm-message', dialog);
-    const cancelButtons = selectAll('[data-dialog-action="cancel"]', dialog);
-    const confirmBtn = selectOne('[data-dialog-action="confirm"]', dialog);
-    const cancelBtn = cancelButtons.find((btn) => btn.closest('.modal-footer'));
+    const cancelBtn = selectOne('.modal-footer [data-dialog-action="cancel"]', dialog);
+    const confirmBtn = selectOne('.modal-footer [data-dialog-action="confirm"]', dialog);
 
     if (titleEl) titleEl.textContent = settings.title;
     if (messageEl) messageEl.textContent = settings.message;
@@ -260,10 +268,19 @@
       confirmBtn.className = `btn ${settings.destructive ? 'btn-danger' : 'btn-primary'}`;
     }
 
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const isOutsideDialog = (event) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
 
     return new Promise((resolve) => {
       let settled = false;
+      let pressedOutside = false;
 
       const finish = (accepted) => {
         if (settled) {
@@ -271,48 +288,32 @@
         }
         settled = true;
 
-        dialog.removeEventListener('cancel', handleCancel);
-        dialog.removeEventListener('click', handleBackdropClick);
-        for (const btn of cancelButtons) {
-          btn.removeEventListener('click', handleCancel);
-        }
-        if (confirmBtn) {
-          confirmBtn.removeEventListener('click', handleConfirm);
-        }
-
-        if (dialog.open) {
-          dialog.close();
-        }
-        if (opener && typeof opener.focus === 'function') {
-          opener.focus();
-        }
+        dialog.removeEventListener('close', handleClose);
+        dialog.removeEventListener('pointerdown', handlePointerDown);
+        dialog.removeEventListener('pointerup', handlePointerUp);
+        dialog.returnValue = '';
         resolve(accepted);
       };
 
-      const handleCancel = (event) => {
-        if (event.type === 'cancel') {
-          event.preventDefault();
-        }
-        finish(false);
+      const handleClose = () => {
+        finish(dialog.returnValue === 'confirm');
       };
 
-      const handleConfirm = () => finish(true);
+      const handlePointerDown = (event) => {
+        pressedOutside = isOutsideDialog(event);
+      };
 
-      const handleBackdropClick = (event) => {
-        if (event.target === dialog) {
-          finish(false);
+      const handlePointerUp = (event) => {
+        if (pressedOutside && isOutsideDialog(event)) {
+          dialog.close('cancel');
         }
       };
 
-      dialog.addEventListener('cancel', handleCancel);
-      dialog.addEventListener('click', handleBackdropClick);
-      for (const btn of cancelButtons) {
-        btn.addEventListener('click', handleCancel);
-      }
-      if (confirmBtn) {
-        confirmBtn.addEventListener('click', handleConfirm);
-      }
+      dialog.addEventListener('close', handleClose);
+      dialog.addEventListener('pointerdown', handlePointerDown);
+      dialog.addEventListener('pointerup', handlePointerUp);
 
+      dialog.returnValue = '';
       dialog.showModal();
       if (cancelBtn && typeof cancelBtn.focus === 'function') {
         cancelBtn.focus();

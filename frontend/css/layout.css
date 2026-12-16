@@ -34,7 +34,7 @@
     inset-block-start: 0;
     z-index: var(--z-header);
     background-color: var(--color-header-bg);
-    border-block-start: 3px solid var(--color-primary);
+    border-block-start: 3px solid var(--portal-accent);
     border-block-end: 1px solid var(--color-border);
     box-shadow: var(--shadow-xs);
   }
@@ -271,13 +271,13 @@
 
   .nav-link:hover {
     background-color: var(--color-surface);
-    color: var(--color-primary);
+    color: var(--portal-accent);
   }
 
   .nav-link:is(.is-active, [aria-current="page"]) {
     background-color: var(--color-surface);
-    color: var(--color-secondary);
-    border-color: var(--color-primary-border);
+    color: var(--portal-accent-strong);
+    border-color: var(--portal-accent-border);
     font-weight: 600;
     box-shadow: var(--shadow-xs);
   }
@@ -293,6 +293,11 @@
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     align-items: start;
     gap: var(--space-6);
+  }
+
+  .app-layout--single {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 72rem;
   }
 
   /* Sidebar Navigation */

@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Admin Portal Layout & Theme Extensions
+   Scope: Executive institutional governance workspace (pages/admin/*)
+   ========================================================================== */
+
+body.portal-admin {
+  --portal-accent: #1D4ED8;
+  --portal-accent-strong: #1E3A8A;
+  --portal-accent-subtle: color-mix(in oklab, #1D4ED8 8%, var(--color-surface));
+  --portal-accent-border: color-mix(in oklab, #1D4ED8 35%, var(--color-surface));
+}
+
+@layer components {
+  .portal-admin .brand-mark {
+    background-color: var(--portal-accent);
+  }
+
+  .admin-ops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-4);
+  }
+
+  .admin-op-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .admin-op-card-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .admin-op-card-desc {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+  }
+}

@@ -117,12 +117,19 @@
     text-wrap: balance;
   }
 
-  /* Sortable Header Button Foundation (Phase 3/5 Engine Hook) */
+  .data-table thead th:has(> .sort-btn) {
+    padding: 0;
+  }
+
+  /* Sortable Header Button Foundation (Progressive Enhancement Engine) */
   .sort-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 0.35rem;
-    padding: 0;
+    inline-size: 100%;
+    min-block-size: 36px;
+    padding: 0.68rem 0.6rem;
     border: 0;
     background: transparent;
     color: inherit;
@@ -134,7 +141,8 @@
 
   .sort-btn:hover,
   .sort-btn:focus-visible {
-    color: var(--color-primary);
+    color: var(--portal-accent, var(--color-primary));
+    background-color: var(--color-surface-hover);
     border-radius: var(--radius-sm);
   }
 
@@ -205,6 +213,13 @@
   }
 
   /* Numeric & Status Columns */
+  #departments-table thead th:nth-child(5) .sort-btn,
+  #departments-table thead th:nth-child(6) .sort-btn,
+  #courses-table thead th:nth-child(6) .sort-btn,
+  #courses-table thead th:nth-child(7) .sort-btn {
+    justify-content: flex-end;
+  }
+
   #departments-table thead th:nth-child(5),
   #departments-table thead th:nth-child(6),
   #departments-table tbody td:nth-child(5),

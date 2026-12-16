@@ -61,6 +61,12 @@
   --color-neutral-border: #CBD5E1;
   --color-neutral-text: #475569;
 
+  /* Portal Contextual Accent Tokens (overridden cleanly per portal stylesheet) */
+  --portal-accent: var(--color-primary);
+  --portal-accent-strong: var(--color-secondary);
+  --portal-accent-subtle: var(--color-primary-subtle);
+  --portal-accent-border: var(--color-primary-border);
+
   /* Typography Scale */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -71,6 +77,7 @@
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
 
   /* Spacing Scale */
   --space-1: 0.25rem;
@@ -86,6 +93,7 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
+  --radius-pill: 999px;
 
   /* Layered Elevation Shadows */
   --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05);

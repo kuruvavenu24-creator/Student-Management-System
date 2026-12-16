@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Faculty Portal Layout & Theme Extensions
+   Scope: Dedicated instructor teaching & grading workspace (pages/faculty/*)
+   ========================================================================== */
+
+body.portal-faculty {
+  --portal-accent: #0F766E;
+  --portal-accent-strong: #115E59;
+  --portal-accent-subtle: color-mix(in oklab, #0F766E 9%, var(--color-surface));
+  --portal-accent-border: color-mix(in oklab, #0F766E 36%, var(--color-surface));
+}
+
+@layer components {
+  .portal-faculty .brand-mark {
+    background-color: var(--portal-accent);
+  }
+
+  .portal-faculty .sidebar-link:is(.is-active, [aria-current="page"]) {
+    background-color: var(--portal-accent-subtle);
+    color: var(--portal-accent-strong);
+    border-color: var(--portal-accent-border);
+  }
+
+  .portal-faculty .sidebar-link:is(.is-active, [aria-current="page"]) .sidebar-icon {
+    color: var(--portal-accent);
+  }
+
+  /* Distinct Asymmetric Teaching Workspace Grid */
+  .faculty-workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .faculty-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-inline-size: 0;
+  }
+
+  .faculty-term-banner {
+    background-color: var(--color-surface);
+    border: 1px solid var(--portal-accent-border);
+    border-inline-start: 4px solid var(--portal-accent);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faculty-term-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .faculty-term-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+}
+
+@media (max-width: 1024px) {
+  .faculty-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
