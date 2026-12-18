@@ -1,6 +1,8 @@
 import express from 'express';
 import { env } from './config/env.js';
+import { logger } from './config/logger.js';
 import { HTTP_STATUS } from './constants/http-status.js';
+import { createRequestLogger } from './middleware/request-logger.middleware.js';
 import { sendSuccess } from './utils/response.js';
 
 /**
@@ -8,18 +10,21 @@ import { sendSuccess } from './utils/response.js';
  * @param {object} [options]
  * @param {string} [options.bodyLimit]
  * @param {number} [options.trustProxy]
+ * @param {import('pino').Logger} [options.appLogger]
  * @returns {import('express').Express}
  */
 export const createApp = (options = {}) => {
   const app = express();
   const bodyLimit = options.bodyLimit ?? env.BODY_LIMIT;
   const trustProxy = options.trustProxy ?? env.TRUST_PROXY;
+  const appLogger = options.appLogger ?? logger;
 
   app.disable('x-powered-by');
   if (trustProxy > 0) {
     app.set('trust proxy', trustProxy);
   }
 
+  app.use(createRequestLogger(appLogger));
   app.use(express.json({ limit: bodyLimit }));
   app.use(express.urlencoded({ extended: true, limit: bodyLimit }));
 

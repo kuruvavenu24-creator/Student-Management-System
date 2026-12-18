@@ -1,11 +1,12 @@
 import { createApp } from './app.js';
 import { env, getSafeEnvSummary } from './config/env.js';
+import { logger } from './config/logger.js';
 
-const app = createApp();
+const app = createApp({ appLogger: logger });
 const server = app.listen(env.PORT, env.HOST, () => {
-  console.log(
-    `${env.SERVICE_NAME} listening on http://${env.HOST}:${env.PORT}`,
-    getSafeEnvSummary(env)
+  logger.info(
+    { ...getSafeEnvSummary(env) },
+    `${env.SERVICE_NAME} listening on http://${env.HOST}:${env.PORT}`
   );
 });
 
@@ -20,10 +21,10 @@ const shutdown = (signal) => {
     return;
   }
   isShuttingDown = true;
-  console.log(`Received ${signal}. Closing HTTP server gracefully...`);
+  logger.info({ signal }, 'Closing HTTP server gracefully');
 
   const forceExitTimer = setTimeout(() => {
-    console.error('Graceful shutdown timed out; forcing process exit.');
+    logger.error('Graceful shutdown timed out; forcing process exit');
     process.exit(1);
   }, 10000);
   forceExitTimer.unref();
@@ -31,10 +32,10 @@ const shutdown = (signal) => {
   server.close((error) => {
     clearTimeout(forceExitTimer);
     if (error) {
-      console.error('Error while closing HTTP server:', error.message);
+      logger.error({ err: error.message }, 'Error while closing HTTP server');
       process.exit(1);
     }
-    console.log('HTTP server closed cleanly.');
+    logger.info('HTTP server closed cleanly');
     process.exit(0);
   });
 };
@@ -42,10 +43,13 @@ const shutdown = (signal) => {
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('unhandledRejection', (reason) => {
-  console.error('Unhandled Promise Rejection:', reason instanceof Error ? reason.message : reason);
+  logger.error(
+    { err: reason instanceof Error ? reason.message : String(reason) },
+    'Unhandled Promise Rejection'
+  );
   shutdown('unhandledRejection');
 });
 process.on('uncaughtException', (error) => {
-  console.error('Uncaught Exception:', error.message);
+  logger.error({ err: error.message }, 'Uncaught Exception');
   shutdown('uncaughtException');
 });
