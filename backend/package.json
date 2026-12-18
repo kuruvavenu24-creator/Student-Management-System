@@ -1,0 +1,40 @@
+{
+  "name": "student-management-system-backend",
+  "version": "1.0.0",
+  "description": "Modular Express.js backend foundation for the Enterprise Student Management System (database integration deferred).",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "syntax-check": "node -e \"import('node:fs').then(async fs => { const path = await import('node:path'); const cp = await import('node:child_process'); const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.js') ? [path.join(d, e.name)] : []) : []; for (const f of [...walk('src'), ...walk('tests')]) { cp.execFileSync(process.execPath, ['--check', f], { stdio: 'inherit' }); } console.log('All backend JS files passed syntax check.'); })\""
+  },
+  "keywords": [
+    "student-management-system",
+    "express",
+    "nodejs",
+    "rest-api",
+    "zod"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "argon2": "^0.43.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "pino": "^9.6.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.0",
+    "vitest": "^3.1.1"
+  }
+}
