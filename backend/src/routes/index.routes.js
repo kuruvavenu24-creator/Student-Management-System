@@ -3,6 +3,7 @@ import { env } from '../config/env.js';
 import { HTTP_STATUS } from '../constants/http-status.js';
 import { sendSuccess } from '../utils/response.js';
 import healthRoutes from './health.routes.js';
+import { createFacultyRouter } from './faculty.routes.js';
 import { createStudentRouter } from './student.routes.js';
 
 /**
@@ -29,6 +30,7 @@ export const createV1Router = (options = {}) => {
 
   router.use('/health', healthRoutes);
   router.use('/students', createStudentRouter(options));
+  router.use('/faculty', createFacultyRouter(options));
 
   return router;
 };
