@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { env } from '../config/env.js';
 import { HTTP_STATUS } from '../constants/http-status.js';
 import { sendSuccess } from '../utils/response.js';
+import healthRoutes from './health.routes.js';
 
 /**
  * Create the versioned /api/v1 Express router.
@@ -24,6 +25,8 @@ export const createV1Router = (_options = {}) => {
       meta: null,
     });
   });
+
+  router.use('/health', healthRoutes);
 
   return router;
 };
