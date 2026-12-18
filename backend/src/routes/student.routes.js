@@ -1,6 +1,6 @@
-import { ROLES } from '../constants/roles.js';
+import { RESOURCE_TYPES, ROLES } from '../constants/roles.js';
 import { studentController } from '../controllers/student.controller.js';
-import { authorizeRoles } from '../middleware/authorize.middleware.js';
+import { authorizeResourceAccess, authorizeRoles } from '../middleware/authorize.middleware.js';
 import { idParamSchema } from '../validators/common.validator.js';
 import {
   createStudentBodySchema,
@@ -10,14 +10,15 @@ import {
 import { createResourceRouter } from './resource-router.js';
 
 /**
- * Build router for /api/v1/students endpoints with role guards.
+ * Build router for /api/v1/students endpoints with role and ownership guards.
  * @param {object} [options]
  * @returns {import('express').Router}
  */
 export const createStudentRouter = (options = {}) => {
+  const scopeGuard = authorizeResourceAccess(RESOURCE_TYPES.STUDENT, { ownerField: 'id' });
   const guards = options.guards ?? {
-    list: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY)],
-    getById: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT)],
+    list: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY), scopeGuard],
+    getById: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT), scopeGuard],
     create: [authorizeRoles(ROLES.ADMIN)],
     update: [authorizeRoles(ROLES.ADMIN)],
     remove: [authorizeRoles(ROLES.ADMIN)],

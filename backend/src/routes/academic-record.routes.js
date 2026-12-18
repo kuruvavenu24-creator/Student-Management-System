@@ -1,6 +1,6 @@
-import { ROLES } from '../constants/roles.js';
+import { RESOURCE_TYPES, ROLES } from '../constants/roles.js';
 import { academicRecordController } from '../controllers/academic-record.controller.js';
-import { authorizeRoles } from '../middleware/authorize.middleware.js';
+import { authorizeResourceAccess, authorizeRoles } from '../middleware/authorize.middleware.js';
 import {
   academicRecordListQuerySchema,
   createAcademicRecordBodySchema,
@@ -10,12 +10,16 @@ import { idParamSchema } from '../validators/common.validator.js';
 import { createResourceRouter } from './resource-router.js';
 
 /**
- * Build router for /api/v1/academic-records endpoints with role guards.
+ * Build router for /api/v1/academic-records endpoints with role and scope guards.
  * @param {object} [options]
  * @returns {import('express').Router}
  */
-export const createAcademicRecordRouter = (options = {}) =>
-  createResourceRouter({
+export const createAcademicRecordRouter = (options = {}) => {
+  const scopeGuard = authorizeResourceAccess(RESOURCE_TYPES.ACADEMIC_RECORD, {
+    ownerField: 'studentId',
+  });
+
+  return createResourceRouter({
     controller: academicRecordController,
     schemas: {
       listQuery: academicRecordListQuerySchema,
@@ -24,11 +28,12 @@ export const createAcademicRecordRouter = (options = {}) =>
       updateBody: updateAcademicRecordBodySchema,
     },
     guards: options.guards ?? {
-      list: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT)],
-      getById: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT)],
-      create: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY)],
-      update: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY)],
+      list: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT), scopeGuard],
+      getById: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT), scopeGuard],
+      create: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY), scopeGuard],
+      update: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY), scopeGuard],
     },
   });
+};
 
 export default createAcademicRecordRouter;

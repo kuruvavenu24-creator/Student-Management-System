@@ -1,6 +1,6 @@
-import { ROLES } from '../constants/roles.js';
+import { RESOURCE_TYPES, ROLES } from '../constants/roles.js';
 import { attendanceController } from '../controllers/attendance.controller.js';
-import { authorizeRoles } from '../middleware/authorize.middleware.js';
+import { authorizeResourceAccess, authorizeRoles } from '../middleware/authorize.middleware.js';
 import {
   attendanceListQuerySchema,
   createAttendanceBodySchema,
@@ -10,12 +10,16 @@ import { idParamSchema } from '../validators/common.validator.js';
 import { createResourceRouter } from './resource-router.js';
 
 /**
- * Build router for /api/v1/attendance endpoints with role guards.
+ * Build router for /api/v1/attendance endpoints with role and scope guards.
  * @param {object} [options]
  * @returns {import('express').Router}
  */
-export const createAttendanceRouter = (options = {}) =>
-  createResourceRouter({
+export const createAttendanceRouter = (options = {}) => {
+  const scopeGuard = authorizeResourceAccess(RESOURCE_TYPES.ATTENDANCE, {
+    ownerField: 'studentId',
+  });
+
+  return createResourceRouter({
     controller: attendanceController,
     schemas: {
       listQuery: attendanceListQuerySchema,
@@ -24,11 +28,12 @@ export const createAttendanceRouter = (options = {}) =>
       updateBody: updateAttendanceBodySchema,
     },
     guards: options.guards ?? {
-      list: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT)],
-      getById: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT)],
-      create: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY)],
-      update: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY)],
+      list: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT), scopeGuard],
+      getById: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY, ROLES.STUDENT), scopeGuard],
+      create: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY), scopeGuard],
+      update: [authorizeRoles(ROLES.ADMIN, ROLES.FACULTY), scopeGuard],
     },
   });
+};
 
 export default createAttendanceRouter;
