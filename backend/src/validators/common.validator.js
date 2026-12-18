@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const RESOURCE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 export const CODE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{1,31}$/;
 export const USERNAME_PATTERN = /^[A-Za-z0-9._-]{3,64}$/;
