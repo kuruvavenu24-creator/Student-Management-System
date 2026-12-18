@@ -1,3 +1,5 @@
+import { ERROR_CODES, HTTP_STATUS } from '../constants/http-status.js';
+import { AppError } from '../utils/AppError.js';
 import { env } from './env.js';
 
 /**
@@ -33,3 +35,32 @@ export const buildSessionCookieOptions = (config = env) => ({
   path: '/',
   maxAge: 8 * 60 * 60 * 1000,
 });
+
+/**
+ * Build a strict CORS allowlist configuration rejecting unauthorized browser origins.
+ * @param {readonly string[]} [allowedOrigins]
+ * @returns {import('cors').CorsOptions}
+ */
+export const buildCorsOptions = (allowedOrigins = env.corsOrigins) => {
+  const allowSet = new Set(allowedOrigins);
+
+  return {
+    origin(origin, callback) {
+      if (!origin || allowSet.has(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(
+        new AppError('Origin is not allowed by CORS policy', HTTP_STATUS.FORBIDDEN, {
+          code: ERROR_CODES.CORS_ORIGIN_DENIED,
+        })
+      );
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
+    exposedHeaders: ['X-Request-Id'],
+    maxAge: 600,
+  };
+};

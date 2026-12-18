@@ -1,9 +1,11 @@
+import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
-import { helmetOptions } from './config/security.js';
+import { buildCorsOptions, helmetOptions } from './config/security.js';
 import { HTTP_STATUS } from './constants/http-status.js';
+import { createApiRateLimiter } from './middleware/rate-limit.middleware.js';
 import { createRequestLogger } from './middleware/request-logger.middleware.js';
 import { sendSuccess } from './utils/response.js';
 
@@ -12,6 +14,8 @@ import { sendSuccess } from './utils/response.js';
  * @param {object} [options]
  * @param {string} [options.bodyLimit]
  * @param {number} [options.trustProxy]
+ * @param {readonly string[]} [options.corsOrigins]
+ * @param {object | false} [options.rateLimit]
  * @param {import('pino').Logger} [options.appLogger]
  * @returns {import('express').Express}
  */
@@ -19,6 +23,7 @@ export const createApp = (options = {}) => {
   const app = express();
   const bodyLimit = options.bodyLimit ?? env.BODY_LIMIT;
   const trustProxy = options.trustProxy ?? env.TRUST_PROXY;
+  const corsOrigins = options.corsOrigins ?? env.corsOrigins;
   const appLogger = options.appLogger ?? logger;
 
   app.disable('x-powered-by');
@@ -28,6 +33,12 @@ export const createApp = (options = {}) => {
 
   app.use(helmet(helmetOptions));
   app.use(createRequestLogger(appLogger));
+  app.use(cors(buildCorsOptions(corsOrigins)));
+
+  if (options.rateLimit !== false) {
+    app.use(createApiRateLimiter(options.rateLimit));
+  }
+
   app.use(express.json({ limit: bodyLimit }));
   app.use(express.urlencoded({ extended: true, limit: bodyLimit }));
 
