@@ -2,8 +2,10 @@ import { Router } from 'express';
 import { env } from '../config/env.js';
 import { HTTP_STATUS } from '../constants/http-status.js';
 import { sendSuccess } from '../utils/response.js';
+import { createAttendanceRouter } from './attendance.routes.js';
 import { createCourseRouter } from './course.routes.js';
 import { createDepartmentRouter } from './department.routes.js';
+import { createEnrollmentRouter } from './enrollment.routes.js';
 import { createFacultyRouter } from './faculty.routes.js';
 import healthRoutes from './health.routes.js';
 import { createStudentRouter } from './student.routes.js';
@@ -35,6 +37,8 @@ export const createV1Router = (options = {}) => {
   router.use('/faculty', createFacultyRouter(options));
   router.use('/departments', createDepartmentRouter(options));
   router.use('/courses', createCourseRouter(options));
+  router.use('/enrollments', createEnrollmentRouter(options));
+  router.use('/attendance', createAttendanceRouter(options));
 
   return router;
 };
