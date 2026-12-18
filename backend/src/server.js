@@ -1,11 +1,12 @@
 import { createApp } from './app.js';
-
-const PORT = Number.parseInt(process.env.PORT ?? '5000', 10) || 5000;
-const HOST = process.env.HOST || '127.0.0.1';
+import { env, getSafeEnvSummary } from './config/env.js';
 
 const app = createApp();
-const server = app.listen(PORT, HOST, () => {
-  console.log(`Student Management System API listening on http://${HOST}:${PORT}`);
+const server = app.listen(env.PORT, env.HOST, () => {
+  console.log(
+    `${env.SERVICE_NAME} listening on http://${env.HOST}:${env.PORT}`,
+    getSafeEnvSummary(env)
+  );
 });
 
 let isShuttingDown = false;
