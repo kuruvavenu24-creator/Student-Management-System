@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { env } from '../config/env.js';
 import { HTTP_STATUS } from '../constants/http-status.js';
+import { createAuthenticateUser } from '../middleware/authenticate.middleware.js';
 import { sendSuccess } from '../utils/response.js';
 import { createAcademicRecordRouter } from './academic-record.routes.js';
 import { createAttendanceRouter } from './attendance.routes.js';
@@ -22,6 +23,10 @@ import { createStudentRouter } from './student.routes.js';
  */
 export const createV1Router = (options = {}) => {
   const router = Router();
+  const authenticate =
+    options.authenticateMiddleware ??
+    createAuthenticateUser({ sessionResolver: options.sessionResolver });
+  const authOptions = { ...options, authenticateMiddleware: authenticate };
 
   router.get('/', (_req, res) => {
     return sendSuccess(res, {
@@ -37,16 +42,16 @@ export const createV1Router = (options = {}) => {
   });
 
   router.use('/health', healthRoutes);
-  router.use('/auth', createAuthRouter(options));
-  router.use('/students', createStudentRouter(options));
-  router.use('/faculty', createFacultyRouter(options));
-  router.use('/departments', createDepartmentRouter(options));
-  router.use('/courses', createCourseRouter(options));
-  router.use('/enrollments', createEnrollmentRouter(options));
-  router.use('/attendance', createAttendanceRouter(options));
-  router.use('/academic-records', createAcademicRecordRouter(options));
-  router.use('/notifications', createNotificationRouter(options));
-  router.use('/reports', createReportRouter(options));
+  router.use('/auth', createAuthRouter(authOptions));
+  router.use('/students', authenticate, createStudentRouter(options));
+  router.use('/faculty', authenticate, createFacultyRouter(options));
+  router.use('/departments', authenticate, createDepartmentRouter(options));
+  router.use('/courses', authenticate, createCourseRouter(options));
+  router.use('/enrollments', authenticate, createEnrollmentRouter(options));
+  router.use('/attendance', authenticate, createAttendanceRouter(options));
+  router.use('/academic-records', authenticate, createAcademicRecordRouter(options));
+  router.use('/notifications', authenticate, createNotificationRouter(options));
+  router.use('/reports', authenticate, createReportRouter(options));
 
   return router;
 };
