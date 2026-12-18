@@ -3,6 +3,7 @@ import { env } from '../config/env.js';
 import { HTTP_STATUS } from '../constants/http-status.js';
 import { sendSuccess } from '../utils/response.js';
 import healthRoutes from './health.routes.js';
+import { createStudentRouter } from './student.routes.js';
 
 /**
  * Create the versioned /api/v1 Express router.
@@ -10,7 +11,7 @@ import healthRoutes from './health.routes.js';
  * @param {object} [options]
  * @returns {import('express').Router}
  */
-export const createV1Router = (_options = {}) => {
+export const createV1Router = (options = {}) => {
   const router = Router();
 
   router.get('/', (_req, res) => {
@@ -27,6 +28,7 @@ export const createV1Router = (_options = {}) => {
   });
 
   router.use('/health', healthRoutes);
+  router.use('/students', createStudentRouter(options));
 
   return router;
 };
