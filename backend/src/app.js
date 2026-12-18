@@ -1,6 +1,8 @@
 import express from 'express';
+import helmet from 'helmet';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
+import { helmetOptions } from './config/security.js';
 import { HTTP_STATUS } from './constants/http-status.js';
 import { createRequestLogger } from './middleware/request-logger.middleware.js';
 import { sendSuccess } from './utils/response.js';
@@ -24,6 +26,7 @@ export const createApp = (options = {}) => {
     app.set('trust proxy', trustProxy);
   }
 
+  app.use(helmet(helmetOptions));
   app.use(createRequestLogger(appLogger));
   app.use(express.json({ limit: bodyLimit }));
   app.use(express.urlencoded({ extended: true, limit: bodyLimit }));
