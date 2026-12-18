@@ -4,6 +4,7 @@ import { HTTP_STATUS } from '../constants/http-status.js';
 import { sendSuccess } from '../utils/response.js';
 import { createAcademicRecordRouter } from './academic-record.routes.js';
 import { createAttendanceRouter } from './attendance.routes.js';
+import { createAuthRouter } from './auth.routes.js';
 import { createCourseRouter } from './course.routes.js';
 import { createDepartmentRouter } from './department.routes.js';
 import { createEnrollmentRouter } from './enrollment.routes.js';
@@ -36,6 +37,7 @@ export const createV1Router = (options = {}) => {
   });
 
   router.use('/health', healthRoutes);
+  router.use('/auth', createAuthRouter(options));
   router.use('/students', createStudentRouter(options));
   router.use('/faculty', createFacultyRouter(options));
   router.use('/departments', createDepartmentRouter(options));
