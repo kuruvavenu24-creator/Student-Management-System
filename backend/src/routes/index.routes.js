@@ -1,0 +1,29 @@
+import { Router } from 'express';
+import { env } from '../config/env.js';
+import { HTTP_STATUS } from '../constants/http-status.js';
+import { sendSuccess } from '../utils/response.js';
+
+/**
+ * Create the versioned /api/v1 Express router.
+ * Sub-module routers are registered here incrementally as endpoints are mounted.
+ * @param {object} [options]
+ * @returns {import('express').Router}
+ */
+export const createV1Router = (_options = {}) => {
+  const router = Router();
+
+  router.get('/', (_req, res) => {
+    return sendSuccess(res, {
+      statusCode: HTTP_STATUS.OK,
+      message: 'Student Management System API v1',
+      data: {
+        service: env.SERVICE_NAME,
+        version: 'v1',
+        databaseIntegrated: false,
+      },
+      meta: null,
+    });
+  });
+
+  return router;
+};

@@ -9,6 +9,7 @@ import { createErrorHandler } from './middleware/error.middleware.js';
 import { notFoundHandler } from './middleware/not-found.middleware.js';
 import { createApiRateLimiter } from './middleware/rate-limit.middleware.js';
 import { createRequestLogger } from './middleware/request-logger.middleware.js';
+import { createV1Router } from './routes/index.routes.js';
 import { sendSuccess } from './utils/response.js';
 
 /**
@@ -60,6 +61,8 @@ export const createApp = (options = {}) => {
       meta: null,
     });
   });
+
+  app.use(env.API_PREFIX, createV1Router(options));
 
   if (typeof options.mountExtraRoutes === 'function') {
     options.mountExtraRoutes(app);
